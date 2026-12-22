@@ -1,0 +1,16 @@
+# SPEAR Pillars Overview
+
+SPEAR integrates its realism systems into one unified package. Active subsystems can be inspected from **F10 → SPEAR** (**Ctrl+Shift+F8**).
+
+| Pillar | Summary | Full Feature List |
+| --- | --- | --- |
+| **DynamicRCS** | Aspect- and loadout-dependent Radar Cross Section signatures | [DynamicRCS Guide](DynamicRCS) |
+| **DynamicIR** | Dual-band MWIR/LWIR thermal signatures, seekers, and DIRCM | [DynamicIR Guide](DynamicIR) |
+| **CEC** | 4-tier datalink sharing, realistic horizons, 1-hop relay, and battle-damage degradation | [CEC Guide](CEC) |
+| **DynamicEW** | Directional jamming, anti-jam comms relay, counter-ARM, Auto-EW Crew, passive ESM, and live ELINT | [DynamicEW Guide](DynamicEW) |
+| **Seeker** | RF look-down clutter, Doppler notch, multipath, blind 3D INS coast, and physical chaff & active RF decoys | [Seeker Guide](Seeker) |
+| **Radar** | Look-down clutter, Doppler notch, multipath, weather, FCR coast memory, array scan loss, scan cadence, and cone of silence | [Radar Guide](Radar) |
+
+---
+
+[← Back to Docs Index](Home) · [Getting Started](Getting-Started)
