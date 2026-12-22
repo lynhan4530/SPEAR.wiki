@@ -1,54 +1,95 @@
 # Live ELINT Panel & Passive ESM
 
-## Why This Exists
+Tracks hostile radars, jammers, and active datalink relays silently over time—adding progressive emitter identification, a resizable Live/History intercept table, player notes, multi-platform cross-bearing triangulation, and Look-through listening modes.
 
-In modern naval warfare, turning your own radar on is like shining a flashlight in a dark room—everyone sees you first. Real fleets rely heavily on **passive Electronic Support Measures (ESM)** and **ELINT (Electronic Intelligence)** to listen silently, classify enemy emitters over time, and build a picture of the threat before ever radiating.
+## Why This Exists (What Vanilla *Sea Power* Does)
 
-SPEAR adds progressive passive jammer identification, a movable live **ELINT** intercept table, a per-unit mission journal with player notes, and Look-through listening modes.
+In vanilla *Sea Power*, passive listening feels shallow and overly generous: receivers don't progressively classify unknown jammers from raw bearing strobes, there is no persistent mission journal for emitters that go dark, and active jammers never need look-through pauses to listen past their own screaming transmitters.
 
-<!-- Future screenshot: Live ELINT panel side-by-side with 3D Profile -->
+SPEAR turns passive **Electronic Support Measures (ESM)** and **ELINT** into a realistic hunt—staying quiet, watching bearings sharpen, pinning notes on silent contacts, and triangulating jammers across cooperating ships and aircraft.
 
-## Passive Intercepts Card
+## How It Works in the Real World
 
-Select any friendly unit with a passive ESM or RWR receiver and open **Radio Routine → Electronic Warfare**:
+Turning on a search radar is like shining a flashlight in a dark room—everyone spots you first. Real warships and recon aircraft instead rely on **passive receivers** that soak up enemy radio energy silently:
 
-- **Progressive classification:** When your receiver first picks up a hostile jammer, it does not magically know its name. It begins as **Unknown jammer** with a bearing and advances its identification percentage over continued observations until the emitter is classified.
-- **Independent identities:** Identifying an emitter (or getting a triangulated position fix) does not automatically identify the ship or aircraft carrying it—emitter identity and platform identity remain realistically separate.
-- **Huntable hostile relays:** Digital ESM receivers (`Wideband` out to ~80–95 nmi; `Early digital` inside ~30–40 nmi) can detect enemy aircraft or ships that are **actively forwarding** datalink traffic even while radar-silent—starting as **Unknown datalink** and classifying to **Datalink relay** (`State: RELAY`) without leaking platform identity. Idle relays and analog receivers stay silent. See [Comms Relay Guide](EW-Comms-Relay#huntable-relay-emissions-elint).
-- **Receiver summary:** At a glance, the card shows your unit's passive receiver tier, active emitter count, current warning counts, and look-through status. If all receivers are off or damaged, it clearly reports **Receiver inactive**.
+- **Progressive classification:** A fresh intercept doesn't arrive with a magic nameplate. Operators see an **Unknown** bearing first, then match pulse patterns and frequencies against threat libraries as more observations roll in. Modern **LPI** and **AESA** emitters take much longer for older receivers to pin down.
+- **Emitter ID ≠ platform ID:** Identifying a search radar or jammer never magically identifies the hull carrying it—multiple classes mount similar electronics.
+- **Cross-bearing triangulation:** One passive ship only knows a **line of bearing**. When two or more friendly platforms hear the same emitter at a wide enough cross-angle, their bearings intersect into a fuzzy **position fix** that shrinks as geometry improves.
+- **Look-through silence:** An aircraft or ship actively jamming can drown out its own passive ears. Brief periodic **look-through** pauses cut its own transmitter for a heartbeat so its receivers can hear the battlefield cleanly again.
 
-## The Live ELINT Window
+## The Math Behind It
 
-Click **ELINT** beside **3D Profile** to open the full intercept table for the currently selected friendly unit (selecting another friendly unit automatically switches the table to follow that unit):
+### 1. Progressive Identification Speed
 
-| Column | What It Tells You |
+Each observation advances emitter classification progress based on three multiplied factors *(Gameplay Estimate)*:
+
+$$\text{ID Rate} = (\text{Crew ESM ID Speed}) \times (\text{Emitter Base Rate}) \times (\text{Receiver Quality})$$
+
+| Receiver Tier / Condition | Quality Multiplier *(Gameplay Estimate)* |
+| --- | ---: |
+| **Wideband Digital** | **`1.25×`** |
+| **Early Digital** | **`1.00×`** |
+| **Analog** | **`0.85×`** |
+| **Non-Wideband vs. AESA / LPI emitters** | **`0.40×` / `0.75×`** penalty |
+
+### 2. Retention, Table Caps & Look-Through Timing
+
+| Parameter | Calibrated Value *(Gameplay Estimate)* | Notes |
+| --- | ---: | --- |
+| **Default intercept retention** | **`120 s`** *(configurable `1–3600 s`)* | How long a silent contact stays live before moving to History |
+| **Active table caps** | **`32 jammers` / `64 radars` / `32 relays`** | Per-unit live tracking limits |
+| **Session journal cap** | **`256 records`** | Pin important contacts so they aren't evicted |
+| **`Look-through: Auto` window** | Pause **`1.5 s`** every **`12 s`** | Pauses own non-Wideband jamming contributions without toggling unit switches |
+
+### 3. Multi-Platform Triangulation Geometry
+
+| Parameter | Calibrated Value *(Gameplay Estimate)* | Notes |
+| --- | ---: | --- |
+| **Triangulation update cadence** | Every **`1.5 s`** | Shared across friendly cooperative receivers |
+| **Minimum cross-bearing angle** | **`≥ 5°`** | Shallower angles cannot form a valid intersection |
+| **Max receiver baseline** | **`≤ 300 nmi`** | Beyond this range, bearings aren't combined |
+| **Max contributing receivers** | Up to **`8`** | More geometry narrows uncertainty |
+| **Uncertainty ellipse bounds** | **`800–45,000 m`** / **`1.5°–12°`** | Tightest at clean perpendicular geometry |
+
+### Worked Example — `Wideband` vs. `Analog` Receiver Classifying an `AESA` Radar
+
+Suppose two crews of identical skill (same base speed, same emitter rate) listen to a hostile **`AESA`** radar:
+
+1. **Modern `Wideband` receiver:** Gets full **`1.25×`** quality multiplier with no penalty against AESA emitters.
+2. **Cold War `Analog` receiver:** Starts at **`0.85×`**, then takes the **`0.40×`** non-Wideband penalty vs. AESA → $0.85 \times 0.40 = \mathbf{0.34\times}$.
+3. **Comparison:** $1.25 / 0.34 \approx \mathbf{3.68\times}$ faster classification on the modern wideband ship!
+
+And if two friendly ships sit **`40 nmi`** apart catching that jammer at a **`30°`** cross-angle (`≥ 5°`, `≤ 300 nmi`), triangulation refreshes every **`1.5 s`** to publish a shared map fix bounded within **`800–45,000 m`**.
+
+## What to Expect In-Game
+
+- **Passive Intercepts Card** *(select friendly unit → **Radio Routine → Electronic Warfare**)*: Shows your receiver tier, active emitter count, warning counts, and look-through state (or **`Receiver inactive`** if receivers are off/damaged).
+- **Live `ELINT` Window** *(click **`ELINT`** beside **`3D Profile`**)*:
+
+| Column | What It Shows |
 | --- | --- |
-| **Emitter & ID** | Shows **Unknown** while classifying, then the emitter name once identified (RWR-only rows show warnings without ID progress). |
-| **Bearing & Band** | Rounded bearing (`000°–359°`) and confirmed frequency band (or a dash if unavailable). |
-| **State** | Current activity: `SEARCH`, `TRACK`, `LOCK`, `LAUNCH`, `JAM`, or `RELAY` (active hostile datalink relay). |
-| **Strength** | `Weak`, `Medium`, or `Strong` relative to your receiver's threshold. |
-| **Position** | Bearing-only line or a shared triangulated fix. |
+| **Emitter & ID** | **`Unknown`** while classifying, then emitter name once confirmed (`RWR`-only rows show warnings without ID progress). |
+| **Bearing & Band** | Rounded bearing (`000°–359°`) and confirmed frequency band (or `—` if unknown). |
+| **State** | `SEARCH`, `TRACK`, `LOCK`, `LAUNCH`, `JAM`, or **`RELAY`** *(active hostile datalink relay; see [Anti-Jam Comms & Relay](EW-Comms-Relay))*. |
+| **Strength** | `Weak`, `Medium`, or `Strong` relative to receiver sensitivity. |
+| **Position** | Bearing-only strobe or shared triangulated fix. |
 
-### Filtering, Journal & Player Notes
+- **Filters, Journal & Notes:**
+  - Switch between **`Live`**, **`History`** *(frozen silent snapshots—never updated by hidden world changes)*, and **`All`**.
+  - Click **`Warnings only`** to isolate **`LOCK`** and **`LAUNCH`** threats (`Show all` restores everything).
+  - Click any row to open its timeline, **`Pin / Unpin`** priority emitters, and add a **`Personal label`** or **`My note`** (e.g., *"Likely Slava main radar"*).
+  - Drag the lower-right corner to resize (**double-click** to reset); **`ELINT`** and **`3D Profile`** automatically tile side-by-side.
+- **Look-through mode:** **`Continuous`** *(default)* never interrupts jamming; **`Auto`** pauses non-Wideband jamming for **`1.5 s`** every **`12 s`** so your unit listens cleanly through self-interference.
+- **Edge cases:** Idle relays (`0` active links) and analog receivers against relays stay completely silent.
 
-- **Live / History / All:** Switch between currently radiating emitters (**Live**), silent snapshots from earlier in the mission (**History**), or both (**All**). Silent records stay frozen as what your unit actually observed—they never cheat by updating from hidden world changes.
-- **Warnings only:** Click **Warnings only** during hectic battles to filter the table strictly to `LOCK` and `LAUNCH` threats; click **Show all** to restore search, track, and jam rows.
-- **Timeline & Notes drawer:** Click any row to expand its mission-session journal—see first-heard and last-heard times, whether the fix was local or shared, key state milestones, **Pin / Unpin** important contacts so they aren't evicted, and write your own **Personal label** and **My note** (for example, *"Likely Slava main radar"*).
-- **Smart window layout:** Drag the lower-right corner to resize ELINT (double-click the corner to reset). When opened alongside **3D Profile**, SPEAR automatically places them side by side (or stacks them on narrow screens) so they don't cover each other.
+## In-Game Screenshots
 
-## Look-Through Listening Mode
+> **[Screenshot Placeholder]** *Movable `ELINT` window docked side-by-side with `3D Profile`, showing `Unknown` and classified emitters, a `RELAY` row, `Warnings only` toggle, and an expanded row displaying the timeline and `My note` field.*
+<!-- Future screenshot: ew-live-elint-panel-and-notes.png -->
 
-If your unit is actively jamming while trying to listen passively, its own transmitter can drown out faint enemy signals:
-
-- **Continuous** *(default)*: Listens continuously without interrupting your jamming.
-- **Auto:** Periodically pauses your unit's own SPEAR jamming contributions for brief look-through windows so your ESM receivers can listen cleanly through self-interference—without toggling any native ship/aircraft power switches.
-
-## Tactical Takeaways
-
-- **Stay in EMCON and read the ELINT table:** Let your passive receivers classify enemy search radars and jammers before you commit your own radars or launch aircraft.
-- **Use History + Notes to track silent enemies:** When an enemy SAM or warship goes dark, switch to **History** and pin the emitter with a note so you remember its last bearing and band when it lights up again.
-- **Flip to Auto Look-Through on active jammers:** If your escort jammer is struggling to update its passive picture while transmitting, switch its Look-through to **Auto**.
+> **[Screenshot Placeholder]** *Tactical map (`Alt+E`) displaying two friendly units' converging bearing strobes triangulating a hostile jammer into a shared uncertainty ellipse.*
+<!-- Future screenshot: ew-esm-triangulation-fix.png -->
 
 ---
 
-[← Back to DynamicEW Guide](DynamicEW) · [Technical Reference (ELINT Spec & QA)](https://github.com/lynhan4530/SPEAR/blob/main/docs/internal/EW/EPIC_3_ELINT.md)
+[← Back to DynamicEW Overview](DynamicEW) · [Anti-Jam Comms & Relay](EW-Comms-Relay) · [Wiki Home](Home) · [Technical Reference](https://github.com/lynhan4530/SPEAR/blob/main/docs/internal/EW/EPIC_3_ELINT.md)

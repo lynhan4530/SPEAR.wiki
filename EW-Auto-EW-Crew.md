@@ -1,64 +1,79 @@
 # Auto-EW Crew & AI EW Doctrine
 
-## Why This Exists
+Lets player fleets opt into—and runs automatically on eligible enemy AI units—a human-paced Combat Information Center (CIC) crew that adjusts radar postures, jammer focus bands, airborne pods, Quiet Jamming, and thermal-safe Jammer Surge with instant manual overrides.
 
-Managing radar emission postures, jammer focus bands, airborne pod splits, nose-radar silence, and thermal Jammer Surge across a full carrier strike group is rewarding on a single destroyer—but overwhelming in a 30-unit battle. Meanwhile, AI warships and EW aircraft in vanilla *Sea Power* never adjust radar posture, focus their jammers against incoming missile salvos, or protect their pods from overheating.
+## Why This Exists (What Vanilla *Sea Power* Does)
 
-**Auto-EW Crew** solves both sides fairly. Eligible enemy AI units automatically run a realistic, crew-paced EW doctrine, and player units can opt into the **exact same crew automation** with one click—complete with human decision delays, crew-skill scaling, strict fog-of-war rules, and instant per-control player overrides.
+In vanilla *Sea Power*, neither player automation nor AI doctrine adapts electronic warfare mid-battle. Managing radar postures, band focus, nose-radar silence, and thermal Surge across a 30-unit carrier strike group becomes exhausting micromanagement—while enemy warships and EW aircraft passively sit on static defaults even as sea-skimming missiles close in or pods overheat.
 
-<!-- Future screenshot: Electronic Warfare tab header policy row showing Policy: Crew, Auto-EW: ON (amber), Apply Grp, and Unlock -->
+**Auto-EW Crew** puts both sides on the **exact same realistic, crew-paced rules** with zero hidden peeking and instant per-control player lockouts.
 
-## How It Works
+## How It Works in the Real World
 
-### Human-Paced Crew Cadence
+A real warship's **Electronic Warfare Supervisor** in CIC doesn't flip switches at millisecond computer speeds—and doesn't ignore obvious threats either. Crews review the spectrum picture on a steady **routine cadence**, while keeping a faster **urgent safety loop** reserved for sudden crises (an inbound ARM while screaming in Burn-Through, a missile salvo inside terminal range, or a jamming pod about to melt).
 
-Auto-EW Crew never cheats with instant robotic reflexes. Every crew reviews its tactical picture on a realistic Combat Information Center (CIC) cadence scaled by the unit's **Crew Skill**, with a faster urgent reaction loop reserved strictly for safety-critical events (an inbound anti-radiation missile while in Burn-Through, a close-in RF missile salvo inside 15 nmi, or Jammer Surge approaching overheat):
+Experienced crews react more than twice as fast as raw recruits. And if an enemy **Compass Call** aircraft jams the task group's voice and data circuits, that human decision loop visibly slows down just like the ship's native weapon reaction times.
 
-| Crew Skill | Regular CIC Review | Urgent Safety Reaction |
+Crucially, crews only touch hardware their platform actually carries, obey strict **EMCON** above all else, and defer immediately whenever the commanding officer grabs a specific switch.
+
+## The Math Behind It
+
+### 1. Human-Paced Review Cadence
+
+Every crew scales its review interval by **Crew Skill Tier** (`0 = Green`, `1 = Trained`, `2 = Seasoned`, `3 = Veterans`, `4 = Ultra`) and any active C2/OODA reaction **`Delay`** multiplier *(Gameplay Estimate)*:
+
+$$\text{Normal Review (s)} = (30 - 4 \times \text{tier} \pm 1.5) \times \text{Delay}$$
+
+$$\text{Urgent Safety Loop (s)} = (8 - \text{tier}) \times \text{Delay}$$
+
+| Crew Skill (`tier`) | Routine CIC Review *(no C2 jam)* | Urgent Safety Reaction *(no C2 jam)* |
 | --- | ---: | ---: |
-| **Green** | ~30 s | 8 s |
-| **Trained** | ~26 s | 7 s |
-| **Seasoned** | ~22 s | 6 s |
-| **Veterans** | ~18 s | 5 s |
-| **Ultra** | ~14 s | 4 s |
+| **Green** (`0`) | **`~30 s`** *(28.5–31.5 s)* | **`8 s`** |
+| **Trained** (`1`) | **`~26 s`** *(24.5–27.5 s)* | **`7 s`** |
+| **Seasoned** (`2`) | **`~22 s`** *(20.5–23.5 s)* | **`6 s`** |
+| **Veterans** (`3`) | **`~18 s`** *(16.5–19.5 s)* | **`5 s`** |
+| **Ultra** (`4`) | **`~14 s`** *(12.5–15.5 s)* | **`4 s`** |
 
-If a friendly or enemy unit is hit by **Compass Call C2 Attack**, its Auto-EW countdown stretches proportionally—just like its native reaction time—and displays a **C2 disruption slows decisions** notice while jammed.
+### 2. Decision Thresholds Across the Four Controls
 
-### The Four Tactical Controls
-
-Auto-EW Crew only adjusts controls that a platform's real hardware supports, and never initiates a jam order on its own or breaks strict **EMCON**:
-
-| Control Area | Eligible Platforms | Crew Doctrine |
+| Control Area | Eligible Platforms | Trigger Thresholds *(Gameplay Estimate)* |
 | --- | --- | --- |
-| **Radar Emission Posture** | Ships, aircraft, and land sites with PESA, AESA, or LPI radars | Patrols in **Stealth** when the plot is clear, steps up to **Balanced** on contact or RWR warning, and pushes to **Burn-Through** when jammed by ≥ 25%. Immediately steps back down to **Balanced** if an inbound anti-radiation missile is observed or if a hostile contact appears ≥ 45° off the jam corridor (avoiding Burn-Through's flank blind-spot penalty). |
-| **Dynamic Focus Band & Mode** | Warships with noise jammers (including `SLQ-32(V)3` self-screeners) and offensive EW aircraft | Stays in **Wide / Auto** at standoff, narrows to **Spot / Fire Control** when tracking radars or close SAM threats appear, and urgently shifts to **Spot / Seekers** when RF missiles close inside 25 nmi. Yields to active **Cooperative Shot Caller** band splits unless a terminal missile salvo closes inside 12 nmi. Pure **Compass Call C2 Attack** aircraft keep their dedicated comms bands untouched. |
-| **Airborne Pods & Quiet Jamming** | Offensive EW aircraft (such as EA-6B and EA-18G) | Saves fuel in **Eco Loiter** while idle, switches to **Auto Split** against multi-bearing threats with multiple pods, or concentrates into **Full Corridor** when screening friendly strike jets or approaching SAM envelopes. On tactical fighter-bus EW jets, automatically silences active nose radars (**Quiet Jamming**) while jamming outside 15 nmi of enemy aircraft to cut thermal heat, and restores only the radars it silenced once jamming stops or hostile air closes in. |
-| **Thermal-Safe Jammer Surge** | Ships and aircraft with actively radiating offensive/universal jammers | Activates **Jammer Surge** (+85% power) during inbound RF missile salvos (≤ 25 nmi) or while escorting friendly aircraft inside a 55 nmi SAM/AEGIS envelope when thermal load is ≤ 40%. Cuts Surge off early at **85% heat** to avoid tripping the 35-second overheat penalty. |
+| **Radar Emission Posture** | PESA, AESA, or LPI radars | **`Stealth` / `LPI`** when clear → **`Balanced`** on contact/RWR → **`Burn-Through`** at **`≥ 25%`** jamming loss. Steps back down to **`Balanced`** on inbound ARM or hostile contact **`≥ 45°`** off-axis. |
+| **Focus Band & Mode** | Warships with noise jammers (incl. `SLQ-32(V)3`) & EW aircraft | **`Wide / Auto`** at standoff → **`Spot / Fire Control`** vs. tracking radars → **`Spot / Seekers`** at **`≤ 25 nmi`** RF missile range. Yields to **Shot Caller** unless salvo closes **`≤ 12 nmi`**. |
+| **Airborne Pods & Quiet Jamming** | Offensive EW aircraft (`EA-6B`, `EA-18G`, etc.) | **`Eco Loiter`** when idle → **`Auto Split`** multi-bearing → **`Full Corridor`** screening strikers. Silences nose radar (**`Quiet Jamming`**) when jamming **`> 15 nmi`** from hostile aircraft; restores only what it silenced. |
+| **Thermal-Safe Jammer Surge** | Actively radiating offensive/universal jammers | Triggers **`Jammer Surge`** (**+85%** power) for RF salvos **`≤ 25 nmi`** or SAM/AEGIS escort inside **`55 nmi`** when heat **`≤ 40%`**. Cuts off early at **`85%`** heat (avoiding the overheat lockout). |
 
-### Strict Fog-of-War & Precedence
+### Worked Example — `Veterans` Destroyer Under `Heavy` C2 Jamming
 
-- **Zero hidden peeking:** Both player and AI crews rely strictly on their taskforce's live plot, RWR/ESM warnings, and observable kinematics (and drop to local-plot-only when isolated under Severe C2 disruption).
-- **EMCON & Counter-ARM first:** Strict **EMCON** always wins—Auto-EW Crew never turns on a silenced radar or triggers Surge while silent. On land SAM sites, Counter-ARM's dark, blinking, and warm-up phases always take precedence.
-- **Independent AI defaults:** Enemy AI units never inherit your Fleet Default Policy bar; if AI Auto-EW is turned off in settings, AI units stay on a clean **Balanced / Wide / Auto** baseline.
+Suppose a **`Veterans`** (`tier = 3`) Aegis destroyer is taking **Compass Call** jamming that stretches its reaction `Delay` to **`1.5×`**:
 
-## Tactical Impact
+1. **Routine review:** $(30 - 4 \times 3) \times 1.5 = 18 \times 1.5 = \mathbf{27\text{ s}}$ *(±2.25 s jitter)* instead of the normal `18 s`.
+2. **Urgent loop:** $(8 - 3) \times 1.5 = 5 \times 1.5 = \mathbf{7.5\text{ s}}$ instead of `5 s`.
+3. **In-fight decisions:** When an enemy standoff jammer hits **`30%`** loss (`≥ 25%`), the crew shifts to **`Burn-Through`** on its next review. When a sea-skimming missile salvo closes to **`20 nmi`** (`≤ 25 nmi`), the crew shifts to **`Spot / Seekers`**—and fires **`Jammer Surge`** if heat is **`≤ 40%`**, cutting off automatically at **`85%`**.
 
-- **Delegate the busywork, keep the big calls:** In large carrier battles, click **Auto-EW: ON** and **Apply Grp** on your escort screen and EW flight so your crews automatically shift into Burn-Through, focus on inbound sea-skimmers, cool their pods at 85%, and silence Prowler nose radars—while you stay focused on strike timing and maneuvering.
-- **Override any single knob without losing the rest:** Need your flagship locked in **Burn-Through** for a specific corridor? Click **Burn-Through** once—only **Radar Posture** locks to manual, while your CIC crew keeps managing Focus Band and Surge automatically.
-- **Train and target crew quality:** An **Ultra** destroyer reacts more than twice as fast as a **Green** crew, and hitting an enemy task group with **Compass Call** visibly drags down their Auto-EW response loops alongside their weapon fire control.
+## What to Expect In-Game
 
-## In-Game Controls & What You'll See
+- **Delegate busywork without losing control:** Click **`Auto-EW: ON`** and **`Apply Grp`** on your escort screen or EW flight. Need your flagship forced into **`Burn-Through`** anyway? Click **`Burn-Through`** once—only **Radar Posture** locks to manual while the crew keeps managing Focus Band and Surge.
+- **Strict fog-of-war & precedence:** Both player and AI crews use only their taskforce's live plot, RWR/ESM warnings, and observable kinematics (dropping to local-plot-only under Severe C2 disruption). Strict **`EMCON`** and land **Counter-ARM** dark/blink/warm-up phases always override Auto-EW Crew.
+- **Pure C2 platforms stay specialized:** Dedicated **Compass Call** aircraft never let Auto-EW overwrite their comms-attack bands.
+- **Exact UI labels & controls:**
+  - Select an eligible friendly unit → **Radio Routine → Electronic Warfare** → top **Policy** row beside **`Reset to Fleet Policy`**:
+    - **`Auto-EW: OFF / ON`** *(player default: `OFF`)* — Turns amber when active and displays the **`Crew`** badge. Hover for live countdown, last action, **`C2 disruption slows decisions`** notice, and locked controls.
+    - **`Apply Grp`** — Copies `ON`/`OFF` to all eligible friendly units in that formation (skipping ineligible legacy ships without PESA/AESA radars or noise jammers).
+    - **`Unlock`** — Clears manual locks so the crew resumes full control on its next review (`Reset to Fleet Policy` or cycling `OFF → ON` also clears locks).
+  - Diagnostics: **`Ctrl+Shift+F12`** (or **`F10 → Dynamic EW`**) shows live Auto-EW counters, countdown, C2 slowdown state, locks, and last action.
+- **Config toggles** (`BepInEx/config/com.spear.seapower.cfg`, under **`[EW.AutoEwCrew]`**):
+  - `EnableAutoEwCrew` *(default `true`)* — Master switch for player and AI Auto-EW Crew.
+  - `EnableAiAutoEwCrew` *(default `true`)* — Runs human-paced EW doctrine on eligible non-player units (if off, AI stays on a clean `Balanced / Wide / Auto` baseline).
 
-1. Select any eligible friendly ship, aircraft, or land radar site and open **Radio Routine → Electronic Warfare**.
-2. Look in the top **Policy** row right next to **Reset to Fleet Policy**:
-   - **Auto-EW: OFF / ON** *(player default: OFF)* — Turns amber when active and switches the unit badge to **Crew**. Hover over the button to see the live countdown to the next CIC review, last action taken, C2 slowdown notice, and any manually locked controls.
-   - **Apply Grp** *(multi-unit formations)* — Copies your current **ON** or **OFF** setting to all eligible friendly units in that formation or task group (skipping ineligible ships like Cold War frigates without PESA/AESA radars or noise jammers).
-   - **Unlock** *(appears when one or more controls are manually locked)* — Releases all manual locks so the crew resumes full control at its next review. Clicking **Reset to Fleet Policy** or cycling **Auto-EW** OFF → ON also clears locks.
-3. Open **Ctrl+Shift+F12** (or **F10 → Dynamic EW**) to view live Auto-EW counters and the selected unit's countdown, C2 slowdown state, manual locks, and last action.
-4. Optional settings live under `[EW.AutoEwCrew]` in `BepInEx/config/com.spear.seapower.cfg`:
-   - `EnableAutoEwCrew` *(default `true`)* — Master switch for both player and AI Auto-EW Crew.
-   - `EnableAiAutoEwCrew` *(default `true`)* — Automatically runs human-paced EW doctrine on eligible non-player units.
+## In-Game Screenshots
+
+> **[Screenshot Placeholder]** *Electronic Warfare panel top Policy bar showing `Policy: Crew`, amber `Auto-EW: ON`, `Apply Grp`, `Unlock`, and the hover tooltip displaying the next CIC review countdown and a locked `Radar Posture` control.*
+<!-- Future screenshot: ew-auto-ew-crew-policy-bar.png -->
+
+> **[Screenshot Placeholder]** *`Ctrl+Shift+F12` Dynamic EW Diagnostics window displaying live Auto-EW review timers, `C2 disruption slows decisions` state, and last action taken.*
+<!-- Future screenshot: ew-auto-ew-diagnostics.png -->
 
 ---
 
-[← Back to DynamicEW Guide](DynamicEW) · [Technical Reference (Auto-EW Crew Spec)](https://github.com/lynhan4530/SPEAR/blob/main/docs/internal/EW/EPIC_2_AUTO_EW_CREW.md)
+[← Back to DynamicEW Overview](DynamicEW) · [Wiki Home](Home) · [Technical Reference](https://github.com/lynhan4530/SPEAR/blob/main/docs/internal/EW/EPIC_2_AUTO_EW_CREW.md)

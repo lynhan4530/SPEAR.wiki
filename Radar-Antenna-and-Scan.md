@@ -1,97 +1,157 @@
 # Planar Array Scan Loss, Scan Cadence & Cone of Silence
 
-## Why This Exists
+Real radars are constrained by their physical antenna hardware: flat phased-array panels lose gain as beams steer off-boresight, rotating dishes take real seconds to spin around and confirm a track, and antennas cannot look straight up through their own masthead — or straight down underneath an AWACS belly. SPEAR models all three antenna behaviors across nine distinct real-world array topologies.
 
-In vanilla *Sea Power*, every radar radiates evenly across its entire horizontal arc, updates on a one-size-fits-all search cadence, and can detect aircraft flying directly straight overhead at 90° elevation:
+## Why This Exists (What Vanilla *Sea Power* Does)
 
-- A fighter's flat nose-mounted PESA or AESA radar has the exact same detection range at 55° off its nose as straight dead-ahead — ignoring the physics of electronically steering a beam off a flat panel.
-- A 4-face Aegis warship (`AN/SPY-1`) has no range dip along its 45° inter-face seams, and side-looking AWACS platforms (`Erieye`, `E-7 Wedgetail`) radiate uniformly instead of peaking broadside and thinning near nose and tail.
-- Electronic phased arrays wait for two slow mechanical-style sweeps to confirm a track, while mechanically rotating radars can feel disconnected from their real-world rotation rate.
-- Every ship radar sees straight up through its own masthead, and rotodome AWACS aircraft like the `E-2C Hawkeye` and `E-3 Sentry` spot ships and jets directly underneath their own belly at 85° depression.
+In vanilla *Sea Power*, antenna geometry barely exists:
 
-SPEAR models all three physical antenna behaviors directly from each platform's real-world array geometry and scan architecture.
+- **Flat detection across the entire arc:** A fighter's nose-mounted fixed AESA/PESA panel detects targets just as far at the edge of its gimbal/steering arc as straight dead-ahead — zero off-boresight scan loss.
+- **Instant directed sweeps:** Directed search modes update instantaneously (`0 s` effective sweep interval) instead of respecting physical beam-scheduling or dish scan times.
+- **Unfair 2-sweep confirmation on phased arrays:** Modern PESA and AESA radars are forced to wait two slow sweeps to confirm a new track, even though real phased arrays electronically whip a verification beam back onto a fresh echo within milliseconds.
+- **Slow-sweep flicker & stale EMCON paint:** Vanilla's hard-coded `4 s` maximum track age causes legitimate slow-rotating radars (like 10-second AWACS rotodomes) to flicker tracks out between rotations, while flipping a radar OFF leaves stale sweep paint behind.
+- **Missing blind cones:** Every ship radar sees straight overhead at `90°` elevation, and rotodome AWACS aircraft (`E-2C`, `E-3`) see ships and aircraft directly beneath their own belly.
 
-<!-- Future screenshot: SPEAR Radar Diagnostics showing AN/SPY-1A (4-Face, 2.0s/1h) alongside AN/SPS-49 (Dish, 5.0s/2h) and a high-altitude aircraft entering a 2D radar's [ZENITH] cone of silence -->
+## How It Works in the Real World
 
----
+### 1. Planar Phased-Array Off-Boresight Scan Loss
 
-## How Antenna Geometry & Scanning Work
+A mechanically rotating dish physically turns to face every target straight on, so it suffers **zero** electronic off-boresight loss in azimuth. A fixed flat-panel array (`PESA` or `AESA`), however, steers its beam electronically across a stationary flat face.
 
-### 1. Fixed Planar Array Off-Boresight Scan Loss
+As the beam steers angle $\theta$ away from the panel's perpendicular normal (boresight), the effective aperture foreshortens by $\cos\theta$. For real planar arrays, one-way element and projection gain rolls off as $(\cos\theta)^{1.3}$, so two-way radar detection range scales as $(\cos\theta)^{0.65}$ — equally affecting thermal noise range, self-screening jamming (SSJ), and stand-off jamming (SOJ). As the aperture shrinks, the beam also widens horizontally, reducing angular accuracy at high scan angles.
 
-A mechanically rotating dish physically turns to face every target straight on, so it never suffers electronic off-boresight aperture shrinkage. A **fixed flat-panel phased array** (`PESA` or `AESA`), however, steers its beam electronically across a flat plate. As the beam steers away from the panel's perpendicular normal (boresight), the effective aperture shrinks with the cosine of the scan angle — cutting real-world two-way detection range near the edges of each face and going hard-blind past its physical steering limit (~60° off-normal).
+### 2. Electronic Back-Scan vs. Mechanical M-of-N Confirmation
 
-SPEAR models nine distinct real-world array topologies across Vanilla and Workshop units:
+Traditional rotating dishes must physically spin all the way back around before verifying a fresh blip — authentic **two-sweep (`2h`) M-of-N confirmation**. Electronically steered **PESA** and **AESA** radars can instantly flick a confirmation dwell back onto a suspected contact right after detection, allowing realistic **single-sweep (`1h`) confirmation**.
 
-| Array Topology | Real-World Examples | Coverage & Scan-Loss Behavior |
-| --- | --- | --- |
-| **Mechanically Rotating Dish** | `AN/SPS-49`, `AN/SPS-55`, `AN/APG-63`, `Top Steer` | Dish turns directly toward the target — **0% electronic scan loss** across azimuth. |
-| **Rotating Phased Array** | `SAMPSON`, `S1850M`, `AN/APY-1/2` (E-3), `AN/SPY-3` rotators, `SMART-L` | Array spins continuously in azimuth, so horizontal scan loss is **0%**; vertical electronic steering still applies. |
-| **Single Fixed Nose / Mast Face** | `F-22 (AN/APG-77)`, `F-35 (AN/APG-81)`, `F/A-18E (AN/APG-79)`, `Su-35 (Irbis-E)`, `MiG-31 (Zaslon)`, `S-300 (30N6)` | Full range straight ahead; smooth range dropoff as targets crank off-nose (down to ~64% range near ±60°); **hard blind** beyond ±60° (except mechanically repositionable swashplate arrays like `Gripen E`, `Typhoon Captor-E`, and `Su-35`, which steer past ±60° up to ~95–100°). |
-| **Four-Face Fixed (45° Offset)** | `Ticonderoga` / `Arleigh Burke` (`AN/SPY-1`), `Type 052D/055`, `FREMM`, `Atago`, `Hobart` | Four octagonal/square panels aimed at ±45° and ±135° (canted upward ~15°). Peak range sits along the **45° diagonals**; dead-ahead, dead-astern, and dead-abeam sit on the 45° inter-face seams with a realistic ~16% range dip (**~84%** of peak range). |
-| **Four-Face Fixed (0°/90° Cardinal)** | `USS Enterprise` (`AN/SPS-32/33`), `USS Long Beach` | Panels aligned straight forward, aft, port, and starboard — peaking along the cardinal headings and dipping along the 45° diagonals. |
-| **Three-Face Fixed** | `Type 26` / `Hunter` (`CEAFAR` 3-face), `FREMM-IT` (`Kronos` 3-face) | Three faces spaced every 120°; wider per-face sector causes deeper ~30% range dips along the 60° seams. |
-| **Six-Face Fixed** | `CEAFAR` 6-face (`ANZAC` upgrades) | Six faces every 60°; tightest overlap with minimal seam dip (~94% minimum). |
-| **Side-Looking Dual Beam** | `Saab Erieye`, `GlobalEye`, `KJ-200` | Dorsal balance-beam arrays pointing port and starboard (±90°). Peak range is **broadside**; nose and tail sectors beyond ±60° off-beam are **hard blind** (`±30°` nose/tail keyhole). |
-| **Side-Looking + End-Fire (MESA)** | `E-7 Wedgetail`, `KJ-500` | Side arrays cover broadside with full range, while an integrated top-hat end-fire array fills in nose and tail coverage at reduced range (~70%) — eliminating the hard blind keyhole. |
+SPEAR also scales physical track-hold memory to match each radar's true rotation period so slow rotodomes never flicker out between sweeps, and immediately clears previous-sweep paint whenever a radar enters EMCON silence.
 
-> [!NOTE]
-> Land-based SAM radars on rotatable turntables (such as trailer-mounted `S-300` / `Patriot` units modeled with 360° coverage in *Sea Power*) automatically rotate to face their target without false fixed-panel blind arcs, while fixed 120° sector batteries preserve true off-boresight scan loss.
+### 3. Overhead & AWACS Underbelly Cones of Silence
 
-### 2. Physical Scan Speeds & 1-Sweep Electronic Confirmation
+Every antenna pattern has a finite vertical steering ceiling. Surface 2D search radars radiate a tall horizon fan beam with a steep overhead blind zone directly above the mast. Gimbaled fire-control dishes and canted phased-array panels shrink that keyhole dramatically, while airborne early warning (AWACS) radars keep beams flattened along the horizon — producing **symmetric cones of silence** both **above** and **directly underneath** the aircraft (`±30°`).
 
-In vanilla *Sea Power*, search radars require **two consecutive sweeps** to paint and confirm a new contact — which is right for a traditional rotating dish, where an operator or processor wants two consecutive blips to reject random noise, but artificially sluggish for a modern electronically steered phased array.
+## The Math Behind It
 
-SPEAR separates **how fast a radar scans** from **how many sweeps it needs to confirm**:
+### Off-Boresight Scan Loss & Beam Broadening
 
-- **Realistic Sweep Cadences:**
-  - **Fixed Multi-Face PESA / AESA (`AN/SPY-1`, `Type 346A`, `APAR`):** Rapid electronic horizon/volume revisit (~2.0 s) — far faster than a rotating mast dish.
-  - **High-Speed Surface & Horizon Search (`AN/SPQ-9`, CIWS search):** Fast mechanical rotation (~0.7–1.5 s) tuned to catch pop-up sea-skimmers.
-  - **Traditional 2D/3D Rotating Air Search (`AN/SPS-49`, `AN/SPS-48`, `Top Pair`):** Deliberate heavy-antenna rotation (~4.0–10.0 s depending on antenna size and frequency band).
-  - **Rotodome AWACS (`E-2C`, `E-3`):** Classic 10-second full rotation (6 RPM).
-- **1-Sweep Electronic Confirmation (`1h` vs. `2h`):**
-  - **PESA and AESA search radars** can electronically dwell back onto a fresh return within milliseconds to verify it — so they confirm new tracks on the **first paint (`1h`)** instead of waiting an extra full sweep cycle.
-  - **Mechanically rotating 2D and 3D dishes** must wait for the antenna to come back around, so they preserve authentic **two-sweep confirmation (`2h`)**.
-  - **Clean Radar Silence (EMCON):** Turning a radar **OFF** immediately clears its previous-sweep paint memory, so flickering a dish radar off and back on never lets you cheese a 1-sweep confirmation.
+For effective off-boresight angle $\theta_{\text{eff}}$ (combining azimuth offset from panel normal and elevation offset from panel cant):
 
-### 3. Elevation Envelope & Cone of Silence
+$$\text{ScanLossMult} = \bigl(\max(\cos\theta_{\text{eff}},\, 0.05)\bigr)^{0.65}, \qquad \text{BW}_{\text{eff}} = \frac{\text{BW}_0}{\max(\cos\theta_{\text{eff}},\, 0.25)}$$
 
-Real radars cannot paint targets sitting directly above their mast — or directly underneath an AWACS radome — because their antenna beams only reach a finite elevation angle:
+*(One-way gain $\propto (\cos\theta)^{1.3}$ → radar range $\propto (\cos\theta)^{0.65}$, a standard phased-array relation.)*
 
-| Radar Type | Roll-Off Begins | Hard Blind Above | Why |
+| Off-Boresight Angle $\theta_{\text{eff}}$ | $\cos\theta_{\text{eff}}$ | Detection Range Factor | Effective Beamwidth Multiplier |
 | --- | --- | --- | --- |
-| **2D Mechanical Search** (`AN/SPS-49`, `AN/SPS-55`) | 40° | **55°** | Fan beam aimed at the horizon; steep overhead aircraft fly cleanly inside the cone of silence. |
-| **3D Mechanical Search** (`AN/SPS-48`, `Top Steer`, CIWS radars) | 55° | **70°** *(85° for dedicated CIWS)* | Higher elevation scan stack reaches steep diving threats, leaving a smaller overhead cone. |
-| **Rotating Phased Array** (`SAMPSON`, `SMART-L`) | 63° | **78°** | Electronic elevation steering reaches higher than mechanical 3D dishes. |
-| **Fixed Canted Multi-Face PESA / AESA** (`AN/SPY-1`, `Type 346A`) | 65° | **80°** *(83° on BMD-capable faces)* | Upward-canted faces shrink the overhead cone dramatically, though a narrow dead-overhead keyhole remains. |
-| **Independent Fire-Control Trackers** (`AN/SPG-51`, `AN/SPG-62`, CIWS trackers) | 70° | **85°** | Gimbaled dishes pitch nearly vertical to track steep diving missiles and high-altitude bombers. |
-| **AWACS Rotodomes & Side-Lookers** (`E-2C`, `E-3`, `E-7`, `A-50`) | ±20° | **±30°** *(both above AND below)* | Airborne early warning beams are tightly focused near the horizon. Any aircraft **directly above** or any ship/aircraft **directly underneath** the AWACS within its steep ±30° cone sits inside its blind zone. |
+| **`0°`** *(boresight)* | `1.000` | **`1.00`** (`100%`) | `1.00×` |
+| **`30°`** | `0.866` | **`0.91`** (`91%`) | `1.15×` |
+| **`45°`** *(4-face seam)* | `0.707` | **`0.80`** (`80%`) | `1.41×` |
+| **`60°`** *(3-face seam)* | `0.500` | **`0.64`** (`64%`) | `2.00×` |
+| **`70°`** | `0.342` | **`0.50`** (`50%`) | `2.92×` |
+| **`75°`** *(fixed-face limit)* | `0.259` | **`0.42`** (`42%`) | `3.86×` |
 
-Between the roll-off angle and the hard cutoff, detection range tapers smoothly toward zero; past the hard cutoff, the radar goes completely blind (`[ZENITH]`) and cannot hold or acquire tracks inside that cone.
+**Evaluation Order:** Scan loss is applied **after** `SPEAR.EW` jamming and **before** ITU-R P.838-3 rain attenuation, so off-boresight loss correctly degrades both burn-through and noise-limited ranges before atmospheric absorption is integrated along the final path.
+
+### The 9 Real-World Array Topologies
+
+| Array Topology | Real-World Examples | Coverage & Blind-Zone Rule |
+| --- | --- | --- |
+| **Mechanically Rotating / None** | `AN/SPS-49`, `AN/SPS-55`, `AN/APG-63`, `Top Steer` | `0%` electronic azimuth scan loss (elevation limits still apply). |
+| **Single Fixed Face** | `F-22 (AN/APG-77)`, `F-35 (AN/APG-81)`, `F/A-18E`, `MiG-31` | Hard blind past **`> 75°`** off-normal *(bypassed on aircraft static planning-range estimates)*. |
+| **Repositionable Face (Swashplate)** | `Typhoon (Captor-E)`, `Gripen E`, `Su-35 (Irbis-E)` | Mechanical **`-35°`** cant swashplate rotates panel toward target; hard blind past **`> 105°`**. |
+| **Four-Face Fixed** | `AN/SPY-1` (`±45°/±135°`), `Type 052D/055`, `AN/SPS-32/33` (`0°/90°`) | Four flat panels; **`~20%`** range dip (`0.80×`) at `45°` inter-face seams. |
+| **Six-Face Fixed** | `CEAFAR` 6-face (`ANZAC` upgrades) | Six panels every `60°`; tightest overlap with **`~9%`** seam dip (`0.91×` at `30°`). |
+| **Three-Face Fixed** | `Type 26 / Hunter` (`CEAFAR` 3-face), `FREMM-IT` (`Kronos` 3-face) | Three panels every `120°`; deeper **`~36%`** seam dip (`0.64×` at `60°`). |
+| **Side-Looking Dual Beam** | `Saab Erieye ER`, `GlobalEye`, `KJ-200` | Dorsal side arrays peak broadside; **hard blind `±15°`** nose/tail keyhole. |
+| **Side-Looking + End-Fire (MESA)** | `E-7 Wedgetail`, `KJ-500` | Broadside side arrays plus nose/tail end-fire coverage at **`0.68 × (cos el)^0.65`** within **`±35°`** of bow/stern. |
+| **Rotating Phased Array** | `SAMPSON`, `S1850M`, `SMART-L`, `E-3 (AN/APY-1/2)` | Spins `360°` mechanically; **elevation scan loss only** (`0%` azimuth loss). |
+
+### Physical Sweep Periods & Confirmation *(Gameplay Estimate)*
+
+Sweep intervals are clamped to **`[0.5 s, 30 s]`** and scale with native crew OODA difficulty when active:
+
+| Radar Category | Sweep Period | Confirmation Mode |
+| --- | --- | --- |
+| **Fixed AESA** | **`1.5 s`** | `1-sweep` electronic (`1h`) |
+| **Fixed PESA** | **`2.0 s`** | `1-sweep` electronic (`1h`) |
+| **Mechanical Directed Search — MPA** | **`2.0 s`** | `2-sweep` (`2h`) |
+| **Mechanical Directed Search — Fighter** | **`3.5 s`** | `2-sweep` (`2h`) |
+| **Mechanical Rotating Search** | Radar INI rate *(default **`4.0 s`**)* | `2-sweep` (`2h`; `1h` if rotating PESA/AESA) |
+
+### Elevation Roll-Off & Hard Zenith / Underbelly Cones *(Gameplay Estimate)*
+
+| Radar Architecture | Roll-Off Starts | Hard Blind Limit | Notes |
+| --- | --- | --- | --- |
+| **Mechanical 2D Search** (`AN/SPS-49`, `AN/SPS-55`) | **`40°`** | **`55°`** | Wide overhead blind cone above the mast. |
+| **Mechanical 3D Search** (`AN/SPS-48`, `Top Steer`) | **`55°`** | **`70°`** | Smaller overhead keyhole from stacked elevation beams. |
+| **Rotating Phased Array** (`SAMPSON`, `SMART-L`) | **`65°`** | **`78°`** | Electronic elevation steering climbs higher than mechanical 3D. |
+| **Fixed Phased Array** (`AN/SPY-1`, `Type 346A`) | **`72°`** | **`80°`** *(**`83°`** BMD)* | Upward-canted panels leave only a narrow dead-overhead keyhole. |
+| **Independent FCR** (`AN/SPG-51`, `AN/SPG-62`, CIWS) | **`78°`** | **`85°`** | Gimbaled dishes pitch nearly straight up. |
+| **AWACS** *(non-MPA airborne early warning)* | **`±20°`** | **`±30°`** | **Symmetric** blind cone **above and below** the aircraft. |
+
+### Worked Example A — Off-Boresight Fighter AESA Loss at `45°` & `60°`
+
+Consider a fixed nose-mounted AESA fighter (`100 nmi` straight-ahead detection range, `2.0°` boresight beamwidth) tracking an enemy fighter cranking off its nose:
+
+- **Straight dead-ahead (`0°`):** `Range = 100 × 1.00 = 100 nmi`, `BW = 2.0°`.
+- **Cranking at `45°`:** `ScanLossMult = (cos 45°)^0.65 = 0.798` → **`~80 nmi`** (`-20%` range), `BW = 2.0° / 0.707 = 2.83°`.
+- **Cranking at `60°`:** `ScanLossMult = (cos 60°)^0.65 = 0.637` → **`~64 nmi`** (`-36%` range), `BW = 2.0° / 0.500 = 4.00°` (twice as wide!).
+- **Past `75°`:** **Hard blind (`[BLIND]`)** — target drops off the fixed nose array completely.
+
+### Worked Example B — `E-3` Sentry Underbelly Blind Disc at `30,000 ft`
+
+An `E-3` cruising at `30,000 ft` (`9,144 m`) has a symmetric `±30°` blind cone beneath its fuselage. Because `-30°` depression from the horizon equals `60°` out from straight-down nadir:
+
+$$R_{\text{blind}} = 9{,}144\text{ m} \times \tan(60^\circ) = 15{,}838\text{ m} \approx \mathbf{8.55\text{ nmi}}$$
+
+That creates a **~17 nmi-wide blind disc** (`~8.5 nmi` radius) directly beneath the `E-3` where low-flying aircraft and surface ships vanish until the AWACS stands off farther away!
+
+## What to Expect In-Game
+
+### Before vs. After
+
+| Situation | Vanilla *Sea Power* | With SPEAR Radar |
+| --- | --- | --- |
+| Fighter cranking 60° off an enemy AESA nose | Full 100% range | Loses **36%** range; drops off past `75°` |
+| Side-looking `Erieye` flying nose-first toward raid | Sees everything equally | Hard blind inside **`±15°`** nose/tail keyhole |
+| `E-3` / `E-2C` orbiting straight over enemy ships | Sees ships directly underfoot | Ships vanish inside **`~8.5 nmi`** blind radius at `30,000 ft` |
+| Fixed Aegis `AN/SPY-1` vs. rotating `AN/SPS-49` | Both wait 2 sweeps | `SPY-1` confirms in **`1 sweep` (`2.0 s`)** vs. `SPS-49` **`2 sweeps`** |
+| Aircraft diving above a 2D ship radar | Tracked even at `89°` straight up | Drops cleanly inside the **`55°`** overhead cone of silence |
+
+### Tactical Tips
+
+- **Crank into fixed-array edges:** Forcing a fixed-face fighter to track you past `45°–60°` off its nose strips away 20–36% of its detection range — and pushing past `75°` breaks contact entirely.
+- **Orbit side-looking AWACS broadside:** Fly `Erieye` and `KJ-200` racetracks *parallel* to the threat axis so their strong broadside beams face the fight, never their `±15°` bow/stern keyholes.
+- **Stand off your AWACS:** Never park an `E-2C` or `E-3` straight overhead of targets you want to monitor — keep range so the radar looks gently down along the horizon.
+- **Layer 2D search with 3D / FCR:** Pair long-range 2D sets (`55°` ceiling) with 3D/phased arrays (`70–83°`) and FCR/CIWS trackers (`85°`) to close overhead gaps.
+
+### UI, Hotkeys & Config Toggles
+
+- **Diagnostics Overlay (`Ctrl+Shift+F6`):** Displays each radar's topology, sweep/confirm cadence (e.g., `2.0s/1h`), live `Scan` multiplier, elevation angle `El°`, and tags **`[SCAN]`**, **`[BLIND]`**, and **`[ZENITH]`**.
+- **In-Game Menu (`F10 → SPEAR → Radar`):** Toggle each antenna layer live.
+- **Config File (`BepInEx/config/com.spear.seapower.cfg`, `[Radar.Antenna]`):**
+  - `EnableArrayScanLoss` *(default `true`)*
+  - `EnableAntennaScanCadence` *(default `true`)*
+  - `EnableElevationEnvelope` *(default `true`)*
+
+### Scope Limits & Edge Cases
+
+- Land-based SAM radars modeled with `360°` coverage in *Sea Power* represent rotatable turntables and steer toward targets without false fixed-panel blind arcs; fixed sector batteries preserve real off-boresight scan loss.
+- Aircraft static planning-range estimates bypass the single-fixed-face `> 75°` hard blind cutoff so range rings remain usable on the tactical map.
+
+## In-Game Screenshots
+
+> **[Screenshot Placeholder]** *SPEAR Radar Diagnostics (`Ctrl+Shift+F6`) showing `AN/SPY-1` (`4-Face`, `2.0s/1h`) alongside `AN/SPS-49` (`Dish`, `2h`) and a high-altitude aircraft entering the 2D radar's `[ZENITH]` blind cone.*
+<!-- Future screenshot: radar-antenna-scan-and-zenith.png -->
+
+> **[Screenshot Placeholder]** *Tactical map illustration of an `E-3` AWACS orbiting at `30,000 ft` with surface contacts disappearing inside its `~8.5 nmi` underbelly cone of silence.*
+<!-- Future screenshot: radar-antenna-awacs-underbelly-cone.png -->
+
+## Further Details
+
+### Modder Overrides
+
+Customize any radar's array topology, cant angle, elevation roll-off/ceiling, sweep period, or confirmation sweeps (`1` or `2`) via `[Radar:<SectionName>]` in `radar_profiles.ini` or `radar/*.ini` inside a mod folder.
 
 ---
 
-## Tactical Impact
-
-- **Crank fighters into an enemy fighter's array edge:** In a BVR duel against a fixed-panel AESA or PESA fighter (`F-22`, `F-35`, `Su-35`), forcing the enemy to track you 50°–60° off their nose costs them ~25–35% of their detection range — and pushing past 60° drops you completely out of a fixed face's view.
-- **Position side-looking AWACS broadside to the threat:** Keep `Erieye` and `KJ-200` orbits running **parallel** to the threat axis so their strong broadside beams look straight into the fight, never pointing their nose or tail blind keyholes at incoming raids.
-- **Don't fly AWACS straight over the enemy:** Orbiting an `E-2C` or `E-3` right on top of a surface group or fighter cap puts those contacts straight inside the rotodome's ±30° underbelly cone of silence — stand off at range so the radar looks gently down along the horizon.
-- **Layer 2D search with 3D / FCR coverage:** High-altitude reconnaissance aircraft or steep diving missiles can slip into a 2D ship radar's 55° zenith cone. Pair long-range 2D searchers (`AN/SPS-49`) with 3D/phased-array radars (`AN/SPY-1`, `AN/SPS-48`) and high-elevation CIWS/FCR trackers (`+85°`) to close overhead gaps.
-- **Aegis ships react first:** Fixed 4-face phased arrays (`2.0s / 1h`) acquire pop-up sea-skimmers dramatically faster than older rotating 2D dishes (`5.0s / 2h`), giving modern escorts precious extra seconds of engagement window.
-
----
-
-## In-Game Controls & What You'll See
-
-- **Diagnostics Overlay (`Ctrl+Shift+F6`):**
-  - Header counters track live **Scan Loss** and **Zenith Blind** events.
-  - Selected Unit table displays each radar's **Topology** (`4-Face`, `Dish`, `Rot-PA`, `1-Face`, `DualSide`, `Endfire`, `Swash`), **Sweep & Confirmation Cadence** (`2.0s/1h` vs. `5.0s/2h`, or `FCR`), frequency band, notch gate, and coast timer.
-  - Contact evaluation table shows the live **`Scan`** multiplier (or `BLIND`), true elevation angle **`El°`**, and tags:
-    - **`[SCAN]`** — Target is experiencing fixed-panel off-boresight aperture scan loss.
-    - **`[BLIND]`** — Target is outside a fixed planar array's physical steering limit (e.g., behind a nose array or inside a side-looking AWACS nose/tail keyhole).
-    - **`[ZENITH]`** — Target sits inside the radar's overhead (or AWACS underbelly) elevation cone of silence.
-- **Mod Settings (`F10 → SPEAR → Radar`):** Toggle **Array Scan Loss**, **Antenna Scan Cadence**, and **Elevation Envelope** independently at any time.
-
----
-
-[← Back to SPEAR Radar Guide](Radar) · [← Previous: Propagation, Clutter, Weather & FCR Memory](Radar-Propagation-and-Weather) · [Technical Reference (Phase 2 Spec)](https://github.com/lynhan4530/SPEAR/blob/main/docs/internal/Radar/PHASE_2_ANTENNA_AND_SCAN.md)
+[← Back to Radar Overview](Radar) · [Wiki Home](Home) · [Technical Reference](https://github.com/lynhan4530/SPEAR/blob/main/docs/internal/Radar/PHASE_2_ANTENNA_AND_SCAN.md)
