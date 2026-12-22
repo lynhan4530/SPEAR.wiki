@@ -24,7 +24,7 @@ All coefficients below are calibrated **Gameplay Estimates** matching the live p
 
 ### 1. Day/Night Sky Contrast
 
-$$\text{skyFactor} = \operatorname{Lerp}\!\left(1.06,\; 0.98 - 0.03 \cdot W_{\text{MWIR}},\; \text{sun}\right)$$
+$$\text{skyFactor} = \text{Lerp}\!\left(1.06,\; 0.98 - 0.03 \cdot W_{\text{MWIR}},\; \text{sun}\right)$$
 
 At night (`sun = 0`), every sensor gains **`1.06×`** background contrast vs. `0.95–0.96×` at midday (`sun = 1`) — roughly an **`+10–11%`** clear-sky contrast boost.
 

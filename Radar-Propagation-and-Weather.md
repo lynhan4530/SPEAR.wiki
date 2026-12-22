@@ -102,7 +102,7 @@ where $\gamma_{\text{eff}}$ weights precipitation below the live cloud top and m
 
 For vessels, surfaced submarines, and raised periscopes, SPEAR computes size contrast, band sensitivity, grazing angle, and radar rejection (**Gameplay Estimate**):
 
-$$\text{smallTargetWeight} = \operatorname{clamp}_{0..1}\!\left(\frac{3.6 - \log_{10}(\text{RCS})}{3.8}\right)$$
+$$\text{smallTargetWeight} = \text{clamp}_{0..1}\!\left(\frac{3.6 - \log_{10}(\text{RCS})}{3.8}\right)$$
 
 - **Band backscatter factor:** scales from `VHF 0.45` through `S 0.85`, `X 1.12`, up to `Ka 1.38`.
 - **Periscope multiplier:** clutter loss is scaled by **`×1.35`** on ordinary radars, or **`×0.68`** on maritime periscope-optimized radars.

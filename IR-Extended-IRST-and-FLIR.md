@@ -28,7 +28,7 @@ The base detection scale constant (`44.0 nmi`) and sensitivity ratings are calib
 
 Known Workshop IRST/FLIR systems authored as `Type=Visual` are automatically promoted to infrared sensors (**laser designators/rangefinders are excluded**). Their maximum sensor range cap is lifted smoothly from **`50 nmi`** to **`88 nmi`** based on sensor sensitivity:
 
-$$\text{Cap}_{\text{NM}} = \operatorname{Lerp}\!\left(50,\; 88,\; \operatorname{Clamp01}\!\left(\frac{\text{sens} - 0.50}{0.55}\right)\right)$$
+$$\text{Cap}_{\text{NM}} = \text{Lerp}\!\left(50,\; 88,\; \text{Clamp01}\!\left(\frac{\text{sens} - 0.50}{0.55}\right)\right)$$
 
 Dedicated missile approach warning sensors (`AAR-54` / `MAWS`) keep an appropriate minimum cap floor of **`30 nmi`**.
 

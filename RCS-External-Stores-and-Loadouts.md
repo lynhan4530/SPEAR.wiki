@@ -44,9 +44,9 @@ When an aircraft is completely clean, SPEAR uses its curated bare-skin signature
 
 For any **unindexed tactical fighter** whose vanilla profile sits in the `20–80 m²` range, SPEAR converts it to a realistic clean estimate:
 
-$$\sigma_{\text{clean, nose}} = \operatorname{Clamp}(\sigma_{\min} \times 0.22,\ 1.2,\ 5.5)$$
+$$\sigma_{\text{clean, nose}} = \text{Clamp}(\sigma_{\min} \times 0.22,\ 1.2,\ 5.5)$$
 
-$$\sigma_{\text{clean, broad}} = \operatorname{Clamp}(\sigma_{\max} \times 0.28,\ 4.0,\ 16.0)$$
+$$\sigma_{\text{clean, broad}} = \text{Clamp}(\sigma_{\max} \times 0.28,\ 4.0,\ 16.0)$$
 
 For example, an unindexed fighter with vanilla `RCS = 50 m²` normalizes to a clean baseline of **`5.50 m²` nose** (`50 × 0.22 = 11.0`, clamped to `5.5`) and **`14.00 m²` broadside** (`50 × 0.28 = 14.0`).
 

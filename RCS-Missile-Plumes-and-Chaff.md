@@ -38,7 +38,7 @@ All plume multipliers and phase durations below are calibrated **Gameplay Estima
 
 Using the radar direction projected onto the missile's forward axis (`fwdDot = Dot(dir, forward)`):
 
-$$\text{exposure} = \begin{cases} \operatorname{Lerp}(0.08,\ 1.00,\ 1 - \text{fwdDot}^2) & \text{if } \text{fwdDot} \le 0\ (\text{front hemisphere}) \\ \operatorname{Lerp}(1.00,\ 1.15,\ \text{fwdDot}^2) & \text{if } \text{fwdDot} > 0\ (\text{rear hemisphere}) \end{cases}$$
+$$\text{exposure} = \begin{cases} \text{Lerp}(0.08,\ 1.00,\ 1 - \text{fwdDot}^2) & \text{if } \text{fwdDot} \le 0\ (\text{front hemisphere}) \\ \text{Lerp}(1.00,\ 1.15,\ \text{fwdDot}^2) & \text{if } \text{fwdDot} > 0\ (\text{rear hemisphere}) \end{cases}$$
 
 $$\text{effectiveMult} = 1 + (\text{rawPhaseMult} - 1) \times \text{exposure} \times \text{strengthScale}$$
 

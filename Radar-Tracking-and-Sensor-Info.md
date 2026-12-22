@@ -38,7 +38,7 @@ SPEAR links radar precision directly across your entire fleet:
 
 Effective signal-to-noise ratio scales with the fourth-power range margin relative to final SPEAR detection range $R_{\text{final}}$ and target distance $d$:
 
-$$\text{SNR}_{\text{eff}} = \operatorname{clamp}\!\left(12.6 \cdot \left(\frac{R_{\text{final}}}{d}\right)^{4},\; 2,\; 1000\right)$$
+$$\text{SNR}_{\text{eff}} = \text{clamp}\!\left(12.6 \cdot \left(\frac{R_{\text{final}}}{d}\right)^{4},\; 2,\; 1000\right)$$
 
 Bearing (`1σ`, degrees) and range (`1σ`, meters) uncertainties follow Skolnik's monopulse relations combined in quadrature with hardware accuracy floors:
 

@@ -48,11 +48,11 @@ $$\alpha = 1 - e^{-\Delta t / \tau}, \qquad X_{\text{new}} = X_{\text{old}} + (X
 
 Engine scale normalizes total dry thrust across one or more engines (multiplied by `0.35×` for turboprop/piston aircraft, which have no afterburner):
 
-$$\text{EngineScale} = \operatorname{Clamp}\!\left(\left(\frac{N_{\text{engines}} \cdot T_{\text{maxDry,N}}}{130{,}000}\right)^{0.75},\; 0.15,\; 3.50\right)$$
+$$\text{EngineScale} = \text{Clamp}\!\left(\left(\frac{N_{\text{engines}} \cdot T_{\text{maxDry,N}}}{130{,}000}\right)^{0.75},\; 0.15,\; 3.50\right)$$
 
 Dry load rises nonlinearly with throttle (floored at `0.15` when the engine is idling, or `0.04` when shut down):
 
-$$\text{dryLoad} = \operatorname{Clamp}(\text{thrustPct},\; 0.15,\; 1.0)^{1.6}$$
+$$\text{dryLoad} = \text{Clamp}(\text{thrustPct},\; 0.15,\; 1.0)^{1.6}$$
 
 Total MWIR combines the dry turbine/exhaust aspect curve (base nose `0.16`, beam `0.42`, tail `1.00`), the active afterburner plume, and residual glowing-nozzle heat:
 
@@ -62,7 +62,7 @@ $$\text{MWIR} = \text{dryMwir} + \text{abMwir} + \text{residualMwir}$$
 
 Above Mach `0.55`, aerodynamic heating rises sharply with speed and fades gradually in thin upper air — staying strictly positive above 120,000 ft with a `0.15` floor:
 
-$$\text{altSkinFactor} = \operatorname{Clamp}\!\left(\frac{1}{1 + \frac{\max(0,\; \text{alt}_m - 18{,}000)}{25{,}000}},\; 0.15,\; 1.0\right)$$
+$$\text{altSkinFactor} = \text{Clamp}\!\left(\frac{1}{1 + \frac{\max(0,\; \text{alt}_m - 18{,}000)}{25{,}000}},\; 0.15,\; 1.0\right)$$
 
 $$\text{aeroHeat} = 0.72 \cdot \text{SizeFactor} \cdot \text{aeroEmissivity} \cdot \max(0,\; M - 0.55)^{2.2} \cdot \text{altSkinFactor}$$
 

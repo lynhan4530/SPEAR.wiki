@@ -72,7 +72,7 @@ $$\text{MWIR}_{\text{total}} = \text{stackMwir} + 0.90 \cdot \text{fireUnits}, \
 
 Helicopter power load is `0.10` when parked on deck or ground, and rises in flight with airspeed:
 
-$$\text{powerLoad} = 0.78 + 0.22 \cdot \operatorname{Clamp01}\!\left(\frac{\text{speed}}{\text{maxSpeed}}\right)$$
+$$\text{powerLoad} = 0.78 + 0.22 \cdot \text{Clamp01}\!\left(\frac{\text{speed}}{\text{maxSpeed}}\right)$$
 
 | Helicopter Tier | Example Platforms | `tailDryShield` | `skinEmiss` |
 | --- | --- | --- | --- |

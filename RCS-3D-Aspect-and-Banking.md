@@ -32,7 +32,7 @@ $$t_{\text{Az}} = 1 - |\text{fwdDot}|$$
 
 When the radar is behind the aircraft (`fwdDot > 0`), the nose-end baseline blends smoothly upward toward the rear-aspect exhaust signature:
 
-$$\sigma_{\text{end}} = \operatorname{Lerp}\!\left(\sigma_{\text{clean, nose}},\ \sigma_{\text{clean, nose}} \times M_{\text{tail}},\ \text{fwdDot}^2\right)$$
+$$\sigma_{\text{end}} = \text{Lerp}\!\left(\sigma_{\text{clean, nose}},\ \sigma_{\text{clean, nose}} \times M_{\text{tail}},\ \text{fwdDot}^2\right)$$
 
 | Aircraft Class / Model | Tail Aspect Multiplier ($M_{\text{tail}}$) |
 | --- | ---: |
@@ -50,13 +50,13 @@ $$\sigma_{\text{end}} = \operatorname{Lerp}\!\left(\sigma_{\text{clean, nose}},\
 
 Next, SPEAR measures how steeply the radar sees the aircraft's upper or lower wing surface using `elevDeg = asin(|Dot(dir, up)|)`:
 
-$$u = \operatorname{clamp}_{0,1}\!\left(\frac{\text{elevDeg} - 25}{75 - 25}\right)$$
+$$u = \text{clamp}_{0,1}\!\left(\frac{\text{elevDeg} - 25}{75 - 25}\right)$$
 
 $$t_{\text{wing}} = u^2 \times (3 - 2u) \quad \text{(cubic smoothstep)}$$
 
 $$\text{cleanAspectT} = \max(t_{\text{Az}},\ t_{\text{wing}})$$
 
-$$\sigma_{\text{clean, 3D}} = \operatorname{Lerp}(\sigma_{\text{end}},\ \sigma_{\text{clean, broad}},\ \text{cleanAspectT}) \times \begin{cases} 1 + 0.25\,t_{\text{wing}} & \text{if } t_{\text{wing}} > 0 \\ 1 & \text{otherwise} \end{cases}$$
+$$\sigma_{\text{clean, 3D}} = \text{Lerp}(\sigma_{\text{end}},\ \sigma_{\text{clean, broad}},\ \text{cleanAspectT}) \times \begin{cases} 1 + 0.25\,t_{\text{wing}} & \text{if } t_{\text{wing}} > 0 \\ 1 & \text{otherwise} \end{cases}$$
 
 - Below **`25°`** elevation/bank, `tWing = 0` and only nose/beam/tail azimuth applies.
 - Between **`25°`** and **`75°`**, the signature smoothly climbs toward broadside RCS while adding a specular planform boost.
