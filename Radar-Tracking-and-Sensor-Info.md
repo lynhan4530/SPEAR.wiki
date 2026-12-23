@@ -18,7 +18,7 @@ Vanilla *Sea Power* masks several deep tracking bugs and treats almost every und
 
 ### 1. Split-Beam Monopulse Uncertainty
 
-Real radars measure angle and range by splitting the returning echo across beam lobes (monopulse) and timing the received pulse. Uncertainty shrinks linearly with antenna beamwidth (or range resolution) and inversely with $\sqrt{2\,\text{SNR}}$ — weak echoes near the edge of detection, stealthy targets, clutter, or active noise jamming dramatically widen the uncertainty ellipse until signal strength improves or a narrow-beam FCR takes over.
+Real radars measure angle and range by splitting the returning echo across beam lobes (monopulse) and timing the received pulse. Uncertainty shrinks linearly with antenna beamwidth (or range resolution) and inversely with $`\sqrt{2\,\text{SNR}}`$ — weak echoes near the edge of detection, stealthy targets, clutter, or active noise jamming dramatically widen the uncertainty ellipse until signal strength improves or a narrow-beam FCR takes over.
 
 ### 2. True 2D Altitude Blindness
 
@@ -36,19 +36,23 @@ SPEAR links radar precision directly across your entire fleet:
 
 ### Live SNR & Monopulse Uncertainty Formulas
 
-Effective signal-to-noise ratio scales with the fourth-power range margin relative to final SPEAR detection range $R_{\text{final}}$ and target distance $d$:
+Effective signal-to-noise ratio scales with the fourth-power range margin relative to final SPEAR detection range $`R_{\text{final}}`$ and target distance $d$:
 
-$$\text{SNR}_{\text{eff}} = \text{clamp}\!\left(12.6 \cdot \left(\frac{R_{\text{final}}}{d}\right)^{4},\; 2,\; 1000\right)$$
+```math
+\text{SNR}_{\text{eff}} = \text{clamp}\!\left(12.6 \cdot \left(\frac{R_{\text{final}}}{d}\right)^{4}, 2, 1000\right)
+```
 
 Bearing (`1σ`, degrees) and range (`1σ`, meters) uncertainties follow Skolnik's monopulse relations combined in quadrature with hardware accuracy floors:
 
-$$\sigma_\theta = \sqrt{\left(\frac{\text{BW}_{\text{eff}}}{k_m \sqrt{2\,\text{SNR}_{\text{eff}}}}\right)^2 + \sigma_{\theta,\text{floor}}^2}, \qquad \sigma_R = \sqrt{\left(\frac{\Delta R_{\text{res}}}{1.8 \sqrt{2\,\text{SNR}_{\text{eff}}}}\right)^2 + \sigma_{R,\text{floor}}^2}$$
+```math
+\sigma_\theta = \sqrt{\left(\frac{\text{BW}_{\text{eff}}}{k_m \sqrt{2\,\text{SNR}_{\text{eff}}}}\right)^2 + \sigma_{\theta,\text{floor}}^2}, \qquad \sigma_R = \sqrt{\left(\frac{\Delta R_{\text{res}}}{1.8 \sqrt{2\,\text{SNR}_{\text{eff}}}}\right)^2 + \sigma_{R,\text{floor}}^2}
+```
 
-where $\text{BW}_{\text{eff}}$ already includes any fixed-panel off-boresight beam broadening (`BW_0 / max(cos θ, 0.25)`).
+where $`\text{BW}_{\text{eff}}`$ already includes any fixed-panel off-boresight beam broadening (`BW_0 / max(cos θ, 0.25)`).
 
 ### Monopulse Slope & Hardware Floor Table *(Gameplay Estimate)*
 
-| Radar Class | Monopulse Slope $k_m$ | Bearing Floor $\sigma_{\theta,\text{floor}}$ | Range Floor $\sigma_{R,\text{floor}}$ |
+| Radar Class | Monopulse Slope $`k_m`$ | Bearing Floor $`\sigma_{\theta,\text{floor}}`$ | Range Floor $`\sigma_{R,\text{floor}}`$ |
 | --- | --- | --- | --- |
 | **Fire-Control Radar (FCR)** | **`2.2`** | `0.04°` | `10 m` |
 | **AESA** | **`1.9`** | `0.08°` | `20 m` |
@@ -63,29 +67,31 @@ where $\text{BW}_{\text{eff}}$ already includes any fixed-panel off-boresight be
 | **Unjammed Search Track** | `2.5°` / **`4,500 m`** | **`1,500 m`** | Fire-safe cap prevents unusable runaway ellipses. |
 | **Jammed Search Track** | `4.5°` / **`9,000 m`** | **`3,500 m`** | Visibly widens under EW noise jamming until burn-through. |
 | **Active FCR Lock** | **`≤ 15 m`** total ring | **`≤ 15 m`** total ring | Collapses to a crisp pin — **zero yellow ellipse** even at max zoom. |
-| **Coasting FCR** *(fraction $f \in [0, 1]$ of coast timer)* | **`150 + 650 f²` m** | **`60 + 350 f` m** | Opens immediately so you see the lock slipping before it drops. |
+| **Coasting FCR** (fraction $`f \in [0, 1]`$ of coast timer) | **`150 + 650 f²` m** | **`60 + 350 f` m** | Opens immediately so you see the lock slipping before it drops. |
 | **3D / FCR Altitude `1σ`** | — | — | Clamped **`15 – 1,200 m`** (tightens rapidly as range closes). |
 
 ### Live **Sensor Info** Detection Curve
 
 The in-mission **Sensor Info** window plots a **251-point** live SPEAR Signal Excess curve across range:
 
-$$\text{SE (dB)} = 40 \log_{10}\!\left(\frac{R_{\text{final}}}{r}\right), \qquad \text{clamped to } [-60,\; +60]\text{ dB}$$
+```math
+\text{SE (dB)} = 40 \log_{10}\!\left(\frac{R_{\text{final}}}{r}\right), \qquad \text{clamped to } [-60, +60]\text{ dB}
+```
 
-Any range where $\text{SE} < 0\text{ dB}$ falls below detection — letting you see overhead zenith blind cones, multipath dips, rough-sea clutter, and rain attenuation directly in the native UI.
+Any range where $`\text{SE} < 0\text{ dB}`$ falls below detection — letting you see overhead zenith blind cones, multipath dips, rough-sea clutter, and rain attenuation directly in the native UI.
 
 ### Worked Example — `Mech2D` Search Radar at Detection Edge vs. Close-In
 
-Consider a classic `Mech2D` air-search radar ($\text{BW}_{\text{eff}} = 1.8^\circ$, $\Delta R_{\text{res}} = 200\text{ m}$, $k_m = 1.15$, $\sigma_{\theta,\text{floor}} = 0.25^\circ$, $\sigma_{R,\text{floor}} = 60\text{ m}$) with a `150 km` detection range:
+Consider a classic `Mech2D` air-search radar ($`\text{BW}_{\text{eff}} = 1.8^\circ`$, $`\Delta R_{\text{res}} = 200\text{ m}`$, $`k_m = 1.15`$, $`\sigma_{\theta,\text{floor}} = 0.25^\circ`$, $`\sigma_{R,\text{floor}} = 60\text{ m}`$) with a `150 km` detection range:
 
-1. **Right at the detection edge (`d = 150 km`, $\text{SNR}_{\text{eff}} = 12.6$):**
+1. **Right at the detection edge (`d = 150 km`, $`\text{SNR}_{\text{eff}} = 12.6`$):**
    - $\sqrt{2 \times 12.6} = 5.020$
-   - $\sigma_\theta = \sqrt{(1.8 / (1.15 \times 5.020))^2 + 0.25^2} = \sqrt{0.312^2 + 0.25^2} = \mathbf{0.400^\circ}$ (**`~1,046 m` / `0.56 nmi` cross-range** at `150 km`!)
-   - $\sigma_R = \sqrt{(200 / (1.8 \times 5.020))^2 + 60^2} = \sqrt{22.13^2 + 60^2} = \mathbf{64.0\text{ m}}$
-2. **Closing halfway in (`d = 74.9 km`, $\text{SNR}_{\text{eff}} = 200$):**
+   - $`\sigma_\theta = \sqrt{(1.8 / (1.15 \times 5.020))^2 + 0.25^2} = \sqrt{0.312^2 + 0.25^2} = \mathbf{0.400^\circ}`$ (**`~1,046 m` / `0.56 nmi` cross-range** at `150 km`!)
+   - $`\sigma_R = \sqrt{(200 / (1.8 \times 5.020))^2 + 60^2} = \sqrt{22.13^2 + 60^2} = \mathbf{64.0\text{ m}}`$
+2. **Closing halfway in (`d = 74.9 km`, $`\text{SNR}_{\text{eff}} = 200`$):**
    - $\sqrt{2 \times 200} = 20.00$
-   - $\sigma_\theta = \sqrt{(1.8 / (1.15 \times 20.00))^2 + 0.25^2} = \sqrt{0.078^2 + 0.25^2} = \mathbf{0.262^\circ}$ (**`~342 m` / `0.18 nmi` cross-range** at `74.9 km` — **3× tighter**!)
-   - $\sigma_R = \sqrt{(200 / (1.8 \times 20.00))^2 + 60^2} = \mathbf{60.3\text{ m}}$ (hugging the hardware floor).
+   - $`\sigma_\theta = \sqrt{(1.8 / (1.15 \times 20.00))^2 + 0.25^2} = \sqrt{0.078^2 + 0.25^2} = \mathbf{0.262^\circ}`$ (**`~342 m` / `0.18 nmi` cross-range** at `74.9 km` — **3× tighter**!)
+   - $`\sigma_R = \sqrt{(200 / (1.8 \times 20.00))^2 + 60^2} = \mathbf{60.3\text{ m}}`$ (hugging the hardware floor).
 
 ## What to Expect In-Game
 

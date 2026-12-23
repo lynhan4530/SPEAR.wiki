@@ -52,7 +52,9 @@ DynamicEW couples directly with **[Seeker — Physical Chaff](Seeker-Physical-Ch
 - **Pull floor (by seeker tier):** `0.35` (Conical Scan) / `0.26` (Early Monopulse) / `0.16` (Modern Monopulse) / `0.08` (AESA Imaging).
 - **Ship skin-return reduction:**
 
-$$\text{skinReturn} = \max\!\big(0.30,\; (1 - 0.35 \times \text{noise}) \times (1 - 0.40 \times \text{pull})\big)$$
+```math
+\text{skinReturn} = \max\!\big(0.30, (1 - 0.35 \times \text{noise}) \times (1 - 0.40 \times \text{pull})\big)
+```
 
 - **HOJ angular wander:** **2.5°–11.5°** jitter depending on tier, reducing air-to-air / missile hit retention to **18% / 25% / 35% / 45%** *(Conical → AESA Imaging, **Gameplay Estimate**)*.
 
@@ -60,7 +62,9 @@ $$\text{skinReturn} = \max\!\big(0.30,\; (1 - 0.35 \times \text{noise}) \times (
 
 - **Escort bubble:** `3–20 nmi` radius (**6 nmi** default; **1.2 nmi** tight inner core). Protection falls smoothly with distance `d` inside the bubble:
 
-$$\text{coupling} = \left(1 - \left(\frac{d}{\text{cover}}\right)^2\right)^{0.75}$$
+```math
+\text{coupling} = \left(1 - \left(\frac{d}{\text{cover}}\right)^2\right)^{0.75}
+```
 
 - **Jammer Surge:** Grants **+85%** jam/ESM power and **+20%** deception effectiveness while heating up. Cool-clear resumes once heat drops to **≤ 35%**.
 
@@ -70,14 +74,14 @@ $$\text{coupling} = \left(1 - \left(\frac{d}{\text{cover}}\right)^2\right)^{0.75
 | **Spot / Deceptive** | 45 s | 35 s | **2** |
 | **AESA** | 65 s | 22 s | **4–6** |
 
-- **Salvo saturation factor:** $\min(1,\; \text{channels} / \text{missiles})$.
+- **Salvo saturation factor:** $`\min(1, \text{channels} / \text{missiles})`$.
 
 ### Worked Example — 8-Missile Salvo vs. a 2-Channel Ship
 
 Suppose a destroyer armed with a **2-channel** Spot/Deceptive jammer faces a single inbound missile versus an **8-missile** synchronized salvo:
 
-1. **1-missile attack:** $\min(1,\; 2 / 1) = \mathbf{1.00\times}$ — the jammer devotes full per-channel energy to defeating that seeker.
-2. **8-missile salvo:** $\min(1,\; 2 / 8) = \mathbf{0.25\times}$ — each missile receives only **25%** of the jammer's full per-target power!
+1. **1-missile attack:** $`\min(1, 2 / 1) = \mathbf{1.00\times}`$ — the jammer devotes full per-channel energy to defeating that seeker.
+2. **8-missile salvo:** $`\min(1, 2 / 8) = \mathbf{0.25\times}`$ — each missile receives only **25%** of the jammer's full per-target power!
 3. **Adding an escort at `d = 3.0 nmi` (`cover = 6.0 nmi`):** Coupling is $\big(1 - (3/6)^2\big)^{0.75} = (0.75)^{0.75} \approx \mathbf{0.806}$, restoring a healthy chunk of screening energy—while at `d = 5.5 nmi`, coupling drops to **0.253**.
 
 ## What to Expect In-Game

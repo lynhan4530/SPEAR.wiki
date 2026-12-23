@@ -44,11 +44,17 @@ Raw jamming effectiveness (`jamEff`) is attenuated by the radar's jam resistance
 - **Jammer era factors** *(Gameplay Estimate)*: `Barrage = 0.25`, `Spot = 0.55`, `Deceptive = 0.75`, `MultiBeamAESA = 1.00`.
 - **Base residual & era blend:**
 
-$$\text{baseRes} = \min\!\left(1,\; \text{jamEff} \times 10^{-3.2 \times jr}\right)$$
+```math
+\text{baseRes} = \min\!\left(1, \text{jamEff} \times 10^{-3.2 \times jr}\right)
+```
 
-$$\text{blend} = \min(1,\; jr \times 1.4), \qquad \text{eraScale} = 1 + (\text{eraFactor} - 1) \times \text{blend}$$
+```math
+\text{blend} = \min(1, jr \times 1.4), \qquad \text{eraScale} = 1 + (\text{eraFactor} - 1) \times \text{blend}
+```
 
-$$\text{residual} = \min(1,\; \text{baseRes} \times \text{eraScale})$$
+```math
+\text{residual} = \min(1, \text{baseRes} \times \text{eraScale})
+```
 
 Notice how legacy radars (`jr = 0.00`) suffer full jamming regardless of jammer era, whereas modern AESA radars (`jr = 0.74`) crush old barrage noise and force an attacker to bring a modern `MultiBeamAESA` jammer to punch back through.
 
@@ -56,7 +62,9 @@ Notice how legacy radars (`jr = 0.00`) suffer full jamming regardless of jammer 
 
 Each radar's half-beamwidth is clamped from its beamwidth:
 
-$$\text{halfBeam} = \text{clamp}(\text{bw} \times 0.5,\; 0.5^\circ,\; 12^\circ)$$
+```math
+\text{halfBeam} = \text{clamp}(\text{bw} \times 0.5, 0.5^\circ, 12^\circ)
+```
 
 - **Mainlobe edge (`1 × halfBeam`):** −3 dB relative to boresight.
 - **First sidelobe (`4 × halfBeam`):** `1stSL − AdaptiveNull`.
@@ -65,7 +73,7 @@ $$\text{halfBeam} = \text{clamp}(\text{bw} \times 0.5,\; 0.5^\circ,\; 12^\circ)$
 
 ### 4. Band Dilution, Friendly EMI & Radar Postures
 
-- **Band dilution:** Spreading a transmitter across `totalBands` reduces per-band power to $\max\!\left(0.35,\; \sqrt{\text{effSim} / \text{totalBands}}\right)$ (e.g., 1 simultaneous channel across 9 bands clamps to **0.35×**). Choosing **Focused** boosts the target band to **2.2×** while dropping unfocused bands to **0.25×**.
+- **Band dilution:** Spreading a transmitter across `totalBands` reduces per-band power to $`\max\!\left(0.35, \sqrt{\text{effSim} / \text{totalBands}}\right)`$ (e.g., 1 simultaneous channel across 9 bands clamps to **0.35×**). Choosing **Focused** boosts the target band to **2.2×** while dropping unfocused bands to **0.25×**.
 - **Friendly EMI:** Defensive `SLQ-32` emitters never blind their own ship's fire-control radars. Off-band focused jamming receives **−25 dB** isolation against neighboring bands.
 - **Radar emission postures** *(Gameplay Estimate)*:
 

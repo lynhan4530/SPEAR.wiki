@@ -28,7 +28,9 @@ Vanilla *Sea Power* leaves several unrealistic shortcuts inside missile steering
 
 For electronically steered flat-plate arrays, off-boresight detection range drops with steering angle $\theta$ (*Gameplay Estimate* exponent):
 
-$$R(\theta) = R_0 \cdot \big(\max(\cos(\min(\theta, 85°)),\; 0.25)\big)^{0.625}$$
+```math
+R(\theta) = R_0 \cdot \big(\max(\cos(\min(\theta, 85^\circ)), 0.25)\big)^{0.625}
+```
 
 | Off-Boresight Angle `θ` | AESA Range Multiplier | Mechanically Gimbaled Array |
 | --- | --- | --- |
@@ -40,7 +42,9 @@ $$R(\theta) = R_0 \cdot \big(\max(\cos(\min(\theta, 85°)),\; 0.25)\big)^{0.625}
 
 Hard off-boresight tracking edge combines the antenna stop with a narrow track-beam margin:
 
-$$\theta_{\text{hard}} = \min\!\big(75°,\; \theta_{\text{gimbal}} + \text{clamp}(\text{FOV}/2,\, 2°,\, 6°)\big)$$
+```math
+\theta_{\text{hard}} = \min\!\big(75^\circ, \theta_{\text{gimbal}} + \text{clamp}(\text{FOV}/2, 2^\circ, 6^\circ)\big)
+```
 
 Cited gimbal limits:
 
@@ -95,7 +99,9 @@ Collaborative **`LRASM`** salvos use observed radar RCS (never peeking at hidden
 
 At `θ = 60°`, `cos(60°) = 0.500`, so the range multiplier is:
 
-$$0.500^{0.625} = \mathbf{0.648\times}$$
+```math
+0.500^{0.625} = \mathbf{0.648\times}
+```
 
 A target that would be acquired dead ahead at full seeker range drops to **64.8%** of that distance at the `60°` edge—making high off-boresight shots strongly sensitive to target RCS and look-down clutter (`[SCAN LOSS]`).
 

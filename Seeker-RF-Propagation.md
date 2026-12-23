@@ -19,7 +19,7 @@ In vanilla *Sea Power*, airborne and surface-launched RF missiles fly in an idea
 **Clutter-Gated Doppler Notch:** Pulse-Doppler (`PD`) seekers separate moving aircraft from stationary ground/sea clutter using the Doppler frequency shift created by radial velocity (`v_rad`). If a fighter turns roughly 90° perpendicular to the radar ("beaming" / entering the notch), its radial speed matches the ground clutter and gets filtered out along with the noise.
 
 - **Monostatic (`ARH`):** Uses the target's radial speed relative to the missile itself.
-- **Bistatic (`SARH`):** Uses the average of the target's radial speed toward the ship/aircraft illuminator *and* toward the missile: $0.5 \times v \cdot (\hat{u}_{IT} + \hat{u}_{ST})$.
+- **Bistatic (`SARH`):** Uses the average of the target's radial speed toward the ship/aircraft illuminator *and* toward the missile: $`0.5 \times v \cdot (\hat{u}_{IT} + \hat{u}_{ST})`$.
 - **Surface Targets Are Never Notched:** Ships and land vehicles move slowly relative to stationary clutter, so Doppler-notch logic applies strictly to airborne targets.
 
 **Multipath Fading & Wave-Crest Shadowing:** Over calm water, radar waves bounce off the sea like a mirror (Lloyd's mirror effect), creating an image target beneath the waves that interferes with the real echo and pulls tracking elevation downward (glint). As waves grow rougher, specular reflection breaks up into diffuse scatter—and at **Sea State 3+**, tall wave crests physically block low-grazing sightlines to sea-skimmers for fractions of each wave cycle. A steep **diving SAM** increases the grazing angle (`ψ`), cutting both multipath and wave shadowing dramatically.
@@ -28,7 +28,7 @@ In vanilla *Sea Power*, airborne and surface-launched RF missiles fly in an idea
 
 ### WMO Sea State Table
 
-Wave roughness drives both specular scattering (`ρ_s`) and physical wave-crest shadowing. Root-mean-square wave height is $\sigma_h = 0.25 H_s$.
+Wave roughness drives both specular scattering (`ρ_s`) and physical wave-crest shadowing. Root-mean-square wave height is $`\sigma_h = 0.25 H_s`$.
 
 | Sea State | Significant Wave Height `H_s` (m) | RMS Roughness `σ_h` (m) | Wave Period `T_p` (s) |
 | --- | --- | --- | --- |
@@ -58,9 +58,11 @@ Every RF seeker is classified into one of four technology tiers controlling its 
 
 ### Raised-Cosine Doppler Notch
 
-With normalized radial velocity $u = \frac{|v_{\text{rad}}|}{\text{notchWidth}}$:
+With normalized radial velocity $`u = \frac{|v_{\text{rad}}|}{\text{notchWidth}}`$:
 
-$$d_{\text{notch}}(u) = \begin{cases} 1.0 & u \le 0.35 \\ 0.5\left(1 + \cos\!\big(\pi(u - 0.35)\big)\right) & 0.35 < u < 1.35 \\ 0.0 & u \ge 1.35 \end{cases}$$
+```math
+d_{\text{notch}}(u) = \begin{cases} 1.0 & u \le 0.35 \\ 0.5\left(1 + \cos\!\big(\pi(u - 0.35)\big)\right) & 0.35 < u < 1.35 \\ 0.0 & u \ge 1.35 \end{cases}
+```
 
 - **`[NOTCH]`** displays when Doppler is present, clutter weight exceeds `0.25`, and `d_notch ≥ 0.55`.
 - **SARH Lock Block:** Semi-active illumination cannot hold lock during active wave-crest shadowing or when `d_notch ≥ 0.70`.
@@ -70,19 +72,27 @@ $$d_{\text{notch}}(u) = \begin{cases} 1.0 & u \le 0.35 \\ 0.5\left(1 + \cos\!\bi
 
 The Rayleigh surface roughness parameter and specular reflection coefficient are:
 
-$$g = \frac{4\pi \, \sigma_h \, \sin\psi}{\lambda}, \qquad \rho_s = e^{-0.5\, g^2}$$
+```math
+g = \frac{4\pi \, \sigma_h \, \sin\psi}{\lambda}, \qquad \rho_s = e^{-0.5\, g^2}
+```
 
-Lloyd's mirror path-length phase interference uses sensor height $h_s$, target height $h_t$, wavelength $\lambda$, and horizontal range $d$: $\phi = \frac{4\pi h_s h_t}{\lambda d} + \pi$. For rough seas (`SS ≥ 3`), grazing angle $\psi < 3.5^\circ$, and target altitude below the wave-shadow ceiling:
+Lloyd's mirror path-length phase interference uses sensor height $`h_s`$, target height $`h_t`$, wavelength $\lambda$, and horizontal range $d$: $`\phi = \frac{4\pi h_s h_t}{\lambda d} + \pi`$. For rough seas (`SS ≥ 3`), grazing angle $`\psi < 3.5^\circ`$, and target altitude below the wave-shadow ceiling:
 
-$$h_{\text{ceil}} = 2.5 \, H_s + 2.0\text{ m}$$
+```math
+h_{\text{ceil}} = 2.5 \, H_s + 2.0\text{ m}
+```
 
 targets are deterministically occluded by wave crests for a fraction of each wave period (duty cycle capped at **`0.60`**):
 
-$$\text{dutyCycle} = \left(1 - \frac{h_t}{h_{\text{ceil}}}\right)\left(1 - \frac{\psi}{3.5^\circ}\right)\left(\frac{\text{SeaState} - 2}{4}\right) \times 0.60$$
+```math
+\text{dutyCycle} = \left(1 - \frac{h_t}{h_{\text{ceil}}}\right)\left(1 - \frac{\psi}{3.5^\circ}\right)\left(\frac{\text{SeaState} - 2}{4}\right) \times 0.60
+```
 
 Finally, SPEAR replaces vanilla's static low-altitude dice penalty with a physical retention factor computed from clutter degradation and multipath/wave-shadow loss:
 
-$$\text{retention} = \max\!\big(0.15,\; \text{clutterHit} \times \text{multipathHit}\big)$$
+```math
+\text{retention} = \max\!\big(0.15, \text{clutterHit} \times \text{multipathHit}\big)
+```
 
 ### Worked Examples
 

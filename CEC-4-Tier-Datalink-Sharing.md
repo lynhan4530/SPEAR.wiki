@@ -64,8 +64,10 @@ For a cooperative **Launch-on-Remote (LOR)** shot without local radar sight:
 3. **SARH / TVM missiles:** Require one of two valid terminal illumination paths:
    - **Forward Pass:** A compatible `Tier1` consort holds a matching CW illuminator family, a free guidance channel, and current line-of-sight (LOS) to the target.
    - **Own-Ship Terminal LOR:** SPEAR checks whether the firing ship's **own** compatible CW illuminator will have predicted LOS both at terminal start and at intercept:
-     $$t_{\text{illumStart}} = t_{\text{intercept}} - t_{\text{termWindow}}$$
-     where $t_{\text{termWindow}}$ is clamped to **8–20 s** (default **12 s**).
+     ```math
+     t_{\text{illumStart}} = t_{\text{intercept}} - t_{\text{termWindow}}
+     ```
+     where $`t_{\text{termWindow}}`$ is clamped to **8–20 s** (default **12 s**).
 
 ### Polling & Channel Tuning Constants
 
@@ -75,7 +77,7 @@ For a cooperative **Launch-on-Remote (LOR)** shot without local radar sight:
 | Mid-course channel expansion | **32 channels** | Applied to AWACS / MFR radars configured below 32 (**Gameplay Estimate**) |
 | Consort radar poll (unbound) | **0.25 s** | Fast binding while acquiring a cooperative guiding radar |
 | Consort radar poll (bound) | **5.0 s** | Low-overhead verification once a guiding consort is locked in |
-| Own-ship terminal window | **8–20 s** (default **12 s**) | Predicted CW illumination check window before $t_{\text{intercept}}$ |
+| Own-ship terminal window | **8–20 s** (default **12 s**) | Predicted CW illumination check window before $`t_{\text{intercept}}`$ |
 
 ### Worked Example: *Arleigh Burke* / SM-6 vs. *Ticonderoga* / SM-1
 
@@ -89,7 +91,7 @@ Suppose an airborne **E-2D** tracks an incoming sea-skimming missile far beyond 
    - SM-1 fails the missile gate (it is `Tier3`, local guidance only), and a `Tier3` hull also fails the shooter gate.
    - Even on a `Tier1` ship, E-2D carries **no CW illuminator**, so it cannot illuminate a SARH terminal by itself.
    - **Result:** Launch-on-Remote **denied**. Hovering the target shows the yellow **`Cued via ...`** tag—you must close the range for local radar/CW LOS.
-3. **Timing check on Own-Ship Terminal LOR:** If a `Tier1` ship attempts a datalink-capable SARH shot with predicted $t_{\text{intercept}} = 60\text{ s}$ and the default $12\text{ s}$ window, SPEAR checks own-ship CW LOS at $60 - 12 = 48\text{ s}$ and at $60\text{ s}$. If the target stays below the ship's horizon at either point (and no consort offers **Forward Pass**), OTH launch is held.
+3. **Timing check on Own-Ship Terminal LOR:** If a `Tier1` ship attempts a datalink-capable SARH shot with predicted $`t_{\text{intercept}} = 60\text{ s}`$ and the default $12\text{ s}$ window, SPEAR checks own-ship CW LOS at $60 - 12 = 48\text{ s}$ and at $60\text{ s}$. If the target stays below the ship's horizon at either point (and no consort offers **Forward Pass**), OTH launch is held.
 
 ## What to Expect In-Game
 
@@ -115,7 +117,7 @@ Suppose an airborne **E-2D** tracks an incoming sea-skimming missile far beyond 
 | --- | --- | --- | --- |
 | `Tier1` ship + SM-6 (ARH) | Yes | Not needed | **Allowed** (`CEC Track`) |
 | `Tier1` ship + datalink SARH (Forward consort has CW LOS) | Yes | No (consort illuminates) | **Allowed** (`Forward Pass`) |
-| `Tier1` ship + datalink SARH (target climbs into own CW horizon by $t_{\text{intercept}} - 12\text{ s}$) | Yes | No (own ship illuminates) | **Allowed** (`CEC LOR`) |
+| `Tier1` ship + datalink SARH (target climbs into own CW horizon by $`t_{\text{intercept}} - 12\text{ s}`$) | Yes | No (own ship illuminates) | **Allowed** (`CEC LOR`) |
 | `Tier1` ship + `SM-1` (`Tier3`) | Yes (awareness) | No | **Denied** (`Cued via ...`) |
 | `Tier3` ship (`Link 11`) + any missile | Yes (track relay) | No | **Denied** (`Cued via ...`) |
 

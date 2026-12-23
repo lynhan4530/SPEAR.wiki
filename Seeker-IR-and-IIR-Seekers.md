@@ -35,9 +35,11 @@ Parameters marked **`[Gameplay Estimate]`** are calibrated to open-source air-to
 
 ### 2. Zero-Dice Centroid Pull & Capture Ratio
 
-Inside the seeker's track IFOV, effective decoy power $P_{D,\text{eff}}$ is penalized by spectral color mismatch ($k_{\text{color}}$), sudden ignition spike ($k_{\text{rise}}$), and drag/velocity separation ($k_{\text{kin}}$ when $|\vec{v}_D - \vec{v}_T| > 40\text{ m/s}$). The centroid pull weight is:
+Inside the seeker's track IFOV, effective decoy power $`P_{D,\text{eff}}`$ is penalized by spectral color mismatch ($`k_{\text{color}}`$), sudden ignition spike ($`k_{\text{rise}}`$), and drag/velocity separation ($`k_{\text{kin}}`$ when $`|\vec{v}_D - \vec{v}_T| > 40\text{ m/s}`$). The centroid pull weight is:
 
-$$w = \frac{\sum P_{D,\text{eff}}}{P_T + \sum P_{D,\text{eff}}}$$
+```math
+w = \frac{\sum P_{D,\text{eff}}}{P_T + \sum P_{D,\text{eff}}}
+```
 
 - **`0.20 ≤ w < 0.70`:** Aimpoint shifts smoothly off the aircraft toward the flare centroid (`[CENTROID]`).
 - **`w ≥ 0.70`:** Seeker captures the flare/decoy (`[FLARE]` / `[IR DECOY]`) and tracks it until burnout or gimbal exit—after which LOAL/INS missiles (`MICA-IR`, `NSM`, `LRASM`, `R-27ET`) enter **blind 3D INS coast** (up to `10 s` reacquire), while unguided LOBL missiles (`AIM-9`, `R-73`) coast ballistically (`~3.0 s` reacquire only if the target re-enters the slewed FOV).

@@ -18,7 +18,9 @@ SPEAR enforces that same honesty rule in the UI: it **never** claims native per-
 
 Inside **Observed** sensor details, each readable sensor slot resolves to exactly one state using strict precedence:
 
-$$\text{Destroyed} > \text{Inoperable} > \text{On} > \text{Off}$$
+```math
+\text{Destroyed} > \text{Inoperable} > \text{On} > \text{Off}
+```
 
 | State | Meaning |
 | --- | --- |

@@ -44,9 +44,13 @@ When an aircraft is completely clean, SPEAR uses its curated bare-skin signature
 
 For any **unindexed tactical fighter** whose vanilla profile sits in the `20–80 m²` range, SPEAR converts it to a realistic clean estimate:
 
-$$\sigma_{\text{clean, nose}} = \text{Clamp}(\sigma_{\min} \times 0.22,\ 1.2,\ 5.5)$$
+```math
+\sigma_{\text{clean, nose}} = \text{Clamp}(\sigma_{\min} \times 0.22, 1.2, 5.5)
+```
 
-$$\sigma_{\text{clean, broad}} = \text{Clamp}(\sigma_{\max} \times 0.28,\ 4.0,\ 16.0)$$
+```math
+\sigma_{\text{clean, broad}} = \text{Clamp}(\sigma_{\max} \times 0.28, 4.0, 16.0)
+```
 
 For example, an unindexed fighter with vanilla `RCS = 50 m²` normalizes to a clean baseline of **`5.50 m²` nose** (`50 × 0.22 = 11.0`, clamped to `5.5`) and **`14.00 m²` broadside** (`50 × 0.28 = 14.0`).
 
@@ -67,9 +71,13 @@ Each external item uses a Nose, Broadside, and Pylon/Cavity Floor estimate (**Ga
 
 On non-stealth stations, each store's contribution cannot drop below its pylon/cavity hardware floor:
 
-$$\sigma_{\text{store, nose}} = \max(\text{Nose},\ \text{Floor} \times 0.45)$$
+```math
+\sigma_{\text{store, nose}} = \max(\text{Nose}, \text{Floor} \times 0.45)
+```
 
-$$\sigma_{\text{store, broad}} = \max(\text{Broadside},\ \text{Floor} \times 0.90)$$
+```math
+\sigma_{\text{store, broad}} = \max(\text{Broadside}, \text{Floor} \times 0.90)
+```
 
 ### 3. Multi-Store Packing Weights & Empty Pylon Floor
 
@@ -80,11 +88,17 @@ Stores are sorted in descending order by broadside RCS so the largest reflectors
 
 After weapons leave the rail, any remaining visible pylons still impose an **empty pylon floor** (**Gameplay Estimate**):
 
-$$\text{pairCount} = \max\left(1,\ \left\lfloor\frac{\text{visiblePylons} + 1}{2}\right\rfloor\right)$$
+```math
+\text{pairCount} = \max\left(1, \left\lfloor\frac{\text{visiblePylons} + 1}{2}\right\rfloor\right)
+```
 
-$$\sigma_{\text{empty, broad}} = \left(\sum_{i=1}^{\text{pairCount}} w_i\right) \times \text{EmptyPylonPairRcs}, \qquad w = [0.70,\ 0.40,\ 0.30,\ \dots]$$
+```math
+\sigma_{\text{empty, broad}} = \left(\sum_{i=1}^{\text{pairCount}} w_i\right) \times \text{EmptyPylonPairRcs}, \qquad w = [0.70, 0.40, 0.30, \dots]
+```
 
-$$\sigma_{\text{empty, nose}} = \sigma_{\text{empty, broad}} \times 0.35$$
+```math
+\sigma_{\text{empty, nose}} = \sigma_{\text{empty, broad}} \times 0.35
+```
 
 The final external base takes `Max(emptyPylonFloor, loadedStores)` and blends from nose to broadside using `Max(tAz, 0.5 × tWing)`. Crucially, low-band radar scaling (`bandFactor`) applies **only** to the clean airframe — never to external stores or pylons.
 
@@ -93,14 +107,14 @@ The final external base takes `Max(emptyPylonFloor, loadedStores)` and blends fr
 Suppose an F-35C (clean `0.001 m²` nose / `0.015 m²` broadside) flies nose-on with four external LO cruise missiles (using illustrative midpoint values `0.15 / 0.50 / 0.23 m²` from the `0.14–0.16 / 0.45–0.55 / 0.22–0.24` range):
 
 1. **Per-store floor check:**
-   - Nose: $\max(0.15,\ 0.23 \times 0.45) = \max(0.15,\ 0.1035) = 0.150\ \text{m}^2$
-   - Broadside: $\max(0.50,\ 0.23 \times 0.90) = \max(0.50,\ 0.207) = 0.500\ \text{m}^2$
+   - Nose: $`\max(0.15, 0.23 \times 0.45) = \max(0.15, 0.1035) = 0.150\ \text{m}^2`$
+   - Broadside: $`\max(0.50, 0.23 \times 0.90) = \max(0.50, 0.207) = 0.500\ \text{m}^2`$
 2. **Apply packing weights for 4 stores:**
-   - Nose sum: $0.150 \times (1.0 + 1.0 + 0.85 + 0.85) = 0.555\ \text{m}^2$
-   - Broadside sum: $0.500 \times (1.00 + 0.25 + 0.55 + 0.20) = 1.000\ \text{m}^2$
+   - Nose sum: $`0.150 \times (1.0 + 1.0 + 0.85 + 0.85) = 0.555\ \text{m}^2`$
+   - Broadside sum: $`0.500 \times (1.00 + 0.25 + 0.55 + 0.20) = 1.000\ \text{m}^2`$
 3. **Add clean F-35C baseline:**
-   - Nose total: $0.001 + 0.555 = 0.556\ \text{m}^2$
-   - Broadside total: $0.015 + 1.000 = 1.015\ \text{m}^2$
+   - Nose total: $`0.001 + 0.555 = 0.556\ \text{m}^2`$
+   - Broadside total: $`0.015 + 1.000 = 1.015\ \text{m}^2`$
 4. **Detection range jump (fourth-root law):**
    - Nose-on: $(0.556 / 0.001)^{0.25} = 556^{0.25} \approx \mathbf{4.86\times}$ **longer detection range**
    - Broadside: $(1.015 / 0.015)^{0.25} = 67.67^{0.25} \approx \mathbf{2.87\times}$ **longer detection range**

@@ -35,11 +35,17 @@ All class ratios, flash boosts, and damage weights below are calibrated **Gamepl
 
 Ship aspect is evaluated strictly on the horizontal sea plane (`horizFwdDot` from the XZ projection toward the radar):
 
-$$\sigma_{\text{end}} = \text{Lerp}(\sigma_{\text{bow}},\ \sigma_{\text{bow}} \times M_{\text{stern}},\ \text{horizFwdDot}^2)$$
+```math
+\sigma_{\text{end}} = \text{Lerp}(\sigma_{\text{bow}}, \sigma_{\text{bow}} \times M_{\text{stern}}, \text{horizFwdDot}^2)
+```
 
-$$\text{beamFlash} = 1 + \text{boost} \times \sin^6(\text{az})$$
+```math
+\text{beamFlash} = 1 + \text{boost} \times \sin^6(\text{az})
+```
 
-$$\sigma_{\text{intact}} = \text{Lerp}(\sigma_{\text{end}},\ \sigma_{\text{broadside}},\ t_{\text{Az}}) \times \text{beamFlash}$$
+```math
+\sigma_{\text{intact}} = \text{Lerp}(\sigma_{\text{end}}, \sigma_{\text{broadside}}, t_{\text{Az}}) \times \text{beamFlash}
+```
 
 The sixth-power sine term (`sin⁶`) keeps the specular flash tightly concentrated right near dead beam (`90°`) instead of bloating every oblique quarter angle.
 
@@ -51,15 +57,23 @@ Active compartment fires are weighted by severity:
 - `Moderate` = **`0.60`**
 - `SelfExtinguishing` = **`0.25`**
 
-$$\text{fireSeverity} = \text{clamp}_{0,1}\!\left(\frac{\text{fireSum}}{\max(1,\ \text{numCompartments} \times 0.65)}\right)$$
+```math
+\text{fireSeverity} = \text{clamp}_{0,1}\!\left(\frac{\text{fireSum}}{\max(1, \text{numCompartments} \times 0.65)}\right)
+```
 
-$$\text{degrade01} = \text{clamp}_{0,1}(0.70 \times \text{damageFrac} + 0.55 \times \text{fireSeverity})$$
+```math
+\text{degrade01} = \text{clamp}_{0,1}(0.70 \times \text{damageFrac} + 0.55 \times \text{fireSeverity})
+```
 
 *(If the ship is actively **sinking**, `degrade01` is floored at **`0.85`**.)*
 
-$$\text{damageMult} = 1 + (\text{maxDmgMult} - 1) \times \text{degrade01} \times \text{severityScale}$$
+```math
+\text{damageMult} = 1 + (\text{maxDmgMult} - 1) \times \text{degrade01} \times \text{severityScale}
+```
 
-$$\sigma_{\text{final}} = \sigma_{\text{intact}} \times \text{bandFactor} + \sigma_{\text{intact}} \times (\text{damageMult} - 1)$$
+```math
+\sigma_{\text{final}} = \sigma_{\text{intact}} \times \text{bandFactor} + \sigma_{\text{intact}} \times (\text{damageMult} - 1)
+```
 
 Just like stores, bay blooms, and plumes, low-band radar scaling (`bandFactor`) applies **only** to the intact hull — battle damage never gets multiplied a second time by low-frequency shaping.
 

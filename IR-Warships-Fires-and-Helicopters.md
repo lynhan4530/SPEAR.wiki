@@ -48,13 +48,19 @@ SPEAR reads each vessel's main/auxiliary propulsion plant type directly from its
 
 Engine load equals `0.30` when nearly stopped (`< 1.5 kn` and telegraph `≤ 0`), otherwise:
 
-$$\text{load} = 0.35 + 0.65 \cdot \max\!\left(\frac{|\text{telegraph}|}{5},\; \frac{\text{speed}_{\text{kn}}}{30}\right)$$
+```math
+\text{load} = 0.35 + 0.65 \cdot \max\!\left(\frac{|\text{telegraph}|}{5}, \frac{\text{speed}_{\text{kn}}}{30}\right)
+```
 
 Funnel MWIR and hull LWIR (using bow `0.60`, broadside `1.00`, stern `0.65` aspect interpolation) are:
 
-$$\text{stackMwir} = 0.35 \cdot \text{Size} \cdot \text{PlantFactor} \cdot \text{load} \cdot \text{tailDryShield}$$
+```math
+\text{stackMwir} = 0.35 \cdot \text{Size} \cdot \text{PlantFactor} \cdot \text{load} \cdot \text{tailDryShield}
+```
 
-$$\text{hullLwir} = 0.48 \cdot \text{Size} \cdot \text{aspect}(0.60,\; 1.00,\; 0.65) \cdot \text{skinEmiss}$$
+```math
+\text{hullLwir} = 0.48 \cdot \text{Size} \cdot \text{aspect}(0.60, 1.00, 0.65) \cdot \text{skinEmiss}
+```
 
 ### 3. Shipboard Fire Beacons
 
@@ -66,13 +72,17 @@ Active compartment fires add **all-aspect** thermal intensity per burning compar
 | **`Moderate`** | `+0.85` | `+0.765` | `+0.383` |
 | **`Severe`** | `+1.85` | `+1.665` | `+0.833` |
 
-$$\text{MWIR}_{\text{total}} = \text{stackMwir} + 0.90 \cdot \text{fireUnits}, \qquad \text{LWIR}_{\text{total}} = \text{hullLwir} + 0.25 \cdot \text{stackMwir} + 0.45 \cdot \text{fireUnits}$$
+```math
+\text{MWIR}_{\text{total}} = \text{stackMwir} + 0.90 \cdot \text{fireUnits}, \qquad \text{LWIR}_{\text{total}} = \text{hullLwir} + 0.25 \cdot \text{stackMwir} + 0.45 \cdot \text{fireUnits}
+```
 
 ### 4. Helicopter Thermal Model
 
 Helicopter power load is `0.10` when parked on deck or ground, and rises in flight with airspeed:
 
-$$\text{powerLoad} = 0.78 + 0.22 \cdot \text{Clamp01}\!\left(\frac{\text{speed}}{\text{maxSpeed}}\right)$$
+```math
+\text{powerLoad} = 0.78 + 0.22 \cdot \text{Clamp01}\!\left(\frac{\text{speed}}{\text{maxSpeed}}\right)
+```
 
 | Helicopter Tier | Example Platforms | `tailDryShield` | `skinEmiss` |
 | --- | --- | --- | --- |
@@ -84,13 +94,21 @@ $$\text{powerLoad} = 0.78 + 0.22 \cdot \text{Clamp01}\!\left(\frac{\text{speed}}
 Compare three identical-size warships (`Size = 1.0`, full load `load = 1.0`) — first undamaged, then taking **2 severe compartment fires**:
 
 1. **Nuclear vessel (undamaged):**
-   $$\text{stackMwir} = 0.35 \times 1.0 \times 0.22 \times 1.0 \times 1.00 = \mathbf{0.077}$$
+   ```math
+   \text{stackMwir} = 0.35 \times 1.0 \times 0.22 \times 1.0 \times 1.00 = \mathbf{0.077}
+   ```
 2. **Conventional gas-turbine vessel (undamaged):**
-   $$\text{stackMwir} = 0.35 \times 1.0 \times 1.25 \times 1.0 \times 1.00 = \mathbf{0.438} \quad (\mathbf{5.68\times}\text{ hotter stack!})$$
+   ```math
+   \text{stackMwir} = 0.35 \times 1.0 \times 1.25 \times 1.0 \times 1.00 = \mathbf{0.438} \quad (\mathbf{5.68\times}\text{ hotter stack!})
+   ```
 3. **Stealth gas-turbine vessel (`tailDryShield = 0.38`, undamaged):**
-   $$\text{stackMwir} = 0.35 \times 1.0 \times 1.25 \times 1.0 \times 0.38 = \mathbf{0.166}$$
+   ```math
+   \text{stackMwir} = 0.35 \times 1.0 \times 1.25 \times 1.0 \times 0.38 = \mathbf{0.166}
+   ```
 4. **Adding 2 Severe fires** (`2 × 1.85 = 3.70` fire units):
-   $$\text{fireMwir} = 0.90 \times 3.70 = \mathbf{+3.33}, \qquad \text{fireLwir} = 0.45 \times 3.70 = \mathbf{+1.67}$$
+   ```math
+   \text{fireMwir} = 0.90 \times 3.70 = \mathbf{+3.33}, \qquad \text{fireLwir} = 0.45 \times 3.70 = \mathbf{+1.67}
+   ```
 
 Even on the stealthy gas-turbine hull, two severe fires raise MWIR from `0.166` to **`3.50`** — over **21× hotter** than its normal cruising funnel, instantly lighting up IR sensors from beyond **38 nmi**!
 

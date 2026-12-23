@@ -34,13 +34,15 @@ Every antenna pattern has a finite vertical steering ceiling. Surface 2D search 
 
 ### Off-Boresight Scan Loss & Beam Broadening
 
-For effective off-boresight angle $\theta_{\text{eff}}$ (combining azimuth offset from panel normal and elevation offset from panel cant):
+For effective off-boresight angle $`\theta_{\text{eff}}`$ (combining azimuth offset from panel normal and elevation offset from panel cant):
 
-$$\text{ScanLossMult} = \bigl(\max(\cos\theta_{\text{eff}},\, 0.05)\bigr)^{0.65}, \qquad \text{BW}_{\text{eff}} = \frac{\text{BW}_0}{\max(\cos\theta_{\text{eff}},\, 0.25)}$$
+```math
+\text{ScanLossMult} = \bigl(\max(\cos\theta_{\text{eff}}, 0.05)\bigr)^{0.65}, \qquad \text{BW}_{\text{eff}} = \frac{\text{BW}_0}{\max(\cos\theta_{\text{eff}}, 0.25)}
+```
 
-*(One-way gain $\propto (\cos\theta)^{1.3}$ → radar range $\propto (\cos\theta)^{0.65}$, a standard phased-array relation.)*
+(One-way gain $`\propto (\cos\theta)^{1.3}`$ → radar range $`\propto (\cos\theta)^{0.65}`$, a standard phased-array relation.)
 
-| Off-Boresight Angle $\theta_{\text{eff}}$ | $\cos\theta_{\text{eff}}$ | Detection Range Factor | Effective Beamwidth Multiplier |
+| Off-Boresight Angle $`\theta_{\text{eff}}`$ | $`\cos\theta_{\text{eff}}`$ | Detection Range Factor | Effective Beamwidth Multiplier |
 | --- | --- | --- | --- |
 | **`0°`** *(boresight)* | `1.000` | **`1.00`** (`100%`) | `1.00×` |
 | **`30°`** | `0.866` | **`0.91`** (`91%`) | `1.15×` |
@@ -101,7 +103,9 @@ Consider a fixed nose-mounted AESA fighter (`100 nmi` straight-ahead detection r
 
 An `E-3` cruising at `30,000 ft` (`9,144 m`) has a symmetric `±30°` blind cone beneath its fuselage. Because `-30°` depression from the horizon equals `60°` out from straight-down nadir:
 
-$$R_{\text{blind}} = 9{,}144\text{ m} \times \tan(60^\circ) = 15{,}838\text{ m} \approx \mathbf{8.55\text{ nmi}}$$
+```math
+R_{\text{blind}} = 9{,}144\text{ m} \times \tan(60^\circ) = 15{,}838\text{ m} \approx \mathbf{8.55\text{ nmi}}
+```
 
 That creates a **~17 nmi-wide blind disc** (`~8.5 nmi` radius) directly beneath the `E-3` where low-flying aircraft and surface ships vanish until the AWACS stands off farther away!
 

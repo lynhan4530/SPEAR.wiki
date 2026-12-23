@@ -4,7 +4,9 @@ DynamicRCS replaces *Sea Power*'s static spawn-time radar numbers with live, phy
 
 Every factor feeds directly into *Sea Power*'s radar detection math using the classic **fourth-root radar range equation** — so a `16×` jump in radar cross-section doubles a radar's detection range:
 
-$$\frac{R_{\text{new}}}{R_{\text{old}}} = \left(\frac{\sigma_{\text{new}}}{\sigma_{\text{old}}}\right)^{0.25}$$
+```math
+\frac{R_{\text{new}}}{R_{\text{old}}} = \left(\frac{\sigma_{\text{new}}}{\sigma_{\text{old}}}\right)^{0.25}
+```
 
 SPEAR enforces a safe numerical floor of `1e-6 m²` and separates low-frequency radar scaling (`bandFactor`) so it applies **only** to shaped clean airframes and intact stealth hulls — never artificially inflating external stores, open weapon bays, ionized missile plumes, or battle damage.
 

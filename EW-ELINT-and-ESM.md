@@ -23,7 +23,9 @@ Turning on a search radar is like shining a flashlight in a dark room—everyone
 
 Each observation advances emitter classification progress based on three multiplied factors *(Gameplay Estimate)*:
 
-$$\text{ID Rate} = (\text{Crew ESM ID Speed}) \times (\text{Emitter Base Rate}) \times (\text{Receiver Quality})$$
+```math
+\text{ID Rate} = (\text{Crew ESM ID Speed}) \times (\text{Emitter Base Rate}) \times (\text{Receiver Quality})
+```
 
 | Receiver Tier / Condition | Quality Multiplier *(Gameplay Estimate)* |
 | --- | ---: |

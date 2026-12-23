@@ -20,7 +20,9 @@ DynamicIR exports every target's live dual-band output (`MWIR` and `LWIR`) ancho
 
 When an incoming IR/IIR missile evaluates a target and nearby flares in [SPEAR Seeker](Seeker-IR-and-IIR-Seekers), it computes apparent band-weighted power directly from DynamicIR's live heat values:
 
-$$P_{\text{target}} = \frac{w_{\text{MWIR}} \cdot I_{\text{MWIR}} + w_{\text{LWIR}} \cdot I_{\text{LWIR}}}{\max(r_T^2, r_{\min}^2)}$$
+```math
+P_{\text{target}} = \frac{w_{\text{MWIR}} \cdot I_{\text{MWIR}} + w_{\text{LWIR}} \cdot I_{\text{LWIR}}}{\max(r_T^2, r_{\min}^2)}
+```
 
 ### Worked Example: Cutting Afterburner Before Popping Flares
 Compare a conventional fighter defending against a Gen 3 all-aspect MWIR missile (`w_MWIR = 0.72`, `w_LWIR = 0.28`) at the same slant range:

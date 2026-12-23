@@ -27,11 +27,15 @@ All bloom and timing constants below are calibrated **Gameplay Estimates**.
 2. **Minimum bloom hold:** A non-stacking hold window of `BayDoorMinBloomSeconds = 5.0 s` ensures a fast door animation cannot slip invisibly between slow radar sweeps.
 3. **Dorsal shielding check:** When an observing radar looks steeply downward onto the upper fuselage (`upDot < -0.5`, more than `30°` from above), the aircraft body shields much of the belly cavity:
 
-$$\text{dorsalShielding} = \begin{cases} 0.35 & \text{if } \text{upDot} < -0.5\ (\text{>30° from above}) \\ 1.00 & \text{otherwise} \end{cases}$$
+```math
+\text{dorsalShielding} = \begin{cases} 0.35 & \text{if } \text{upDot} < -0.5\ (> 30^\circ\text{ from above}) \\ 1.00 & \text{otherwise} \end{cases}
+```
 
 4. **Additive bloom:** The bay cavity spike is added directly onto the aircraft's live RCS without multiplying by low-band airframe scaling (`bandFactor`):
 
-$$\sigma_{\text{total}} = \sigma_{\text{aircraft}} + 0.50 \times \text{dorsalShielding}$$
+```math
+\sigma_{\text{total}} = \sigma_{\text{aircraft}} + 0.50 \times \text{dorsalShielding}
+```
 
 ### Worked Example: F-35C Launching from Its Internal Bay
 

@@ -16,7 +16,7 @@ Vanilla *Sea Power* strips away almost every environmental and signal-processing
 
 ### 1. Horizon & Sea State
 
-SPEAR preserves the standard `4/3 R_earth` radar horizon for duct-free refraction and drives ocean roughness from the **World Meteorological Organization (WMO) Sea State scale** (Sea State 0 through 9). Significant wave height $H_s$ rises from `0.00 m` at Sea State 0 to `14.00 m` at Sea State 9, with surface RMS height roughness $\sigma_h = 0.25 H_s$ governing multipath scattering and wave blocking.
+SPEAR preserves the standard `4/3 R_earth` radar horizon for duct-free refraction and drives ocean roughness from the **World Meteorological Organization (WMO) Sea State scale** (Sea State 0 through 9). Significant wave height $`H_s`$ rises from `0.00 m` at Sea State 0 to `14.00 m` at Sea State 9, with surface RMS height roughness $`\sigma_h = 0.25 H_s`$ governing multipath scattering and wave blocking.
 
 ### 2. Clutter-Gated Doppler Notching
 
@@ -64,25 +64,27 @@ Each radar is assigned one of four signal-processing generations *(calibrated tu
 
 ### Clutter-Gated Doppler Notch
 
-Define normalized radial speed $u = |V_r| / W_{\text{notch}}$, where $V_r$ is target radial closing velocity and $W_{\text{notch}}$ is the radar's notch half-width from the table above. The raised-cosine notch depth is:
+Define normalized radial speed $`u = |V_r| / W_{\text{notch}}`$, where $`V_r`$ is target radial closing velocity and $`W_{\text{notch}}`$ is the radar's notch half-width from the table above. The raised-cosine notch depth is:
 
 - **$u \le 0.35$:** Full notch (`1.0` — drops range all the way to the clutter-appropriate notch floor).
-- **$0.35 < u < 1.35$:** Smooth raised-cosine taper from `1.0` down to `0.0`.
+- **$`0.35 < u < 1.35`$:** Smooth raised-cosine taper from `1.0` down to `0.0`.
 - **$u \ge 1.35$:** Outside the notch (`0.0` — zero velocity penalty).
 
-### Exact $S / (N + C + J)$ Power-Sum Combining
+### Exact S / (N + C + J) Power-Sum Combining
 
 Rather than crudely multiplying clutter and jamming losses together, SPEAR sums interference noise powers using the fourth-power radar equation:
 
-$$R_{\text{ncj}} = \left( R_{\text{clut}}^{-4} + R_{\text{jam}}^{-4} - R_{\text{ref}}^{-4} \right)^{-1/4}$$
+```math
+R_{\text{ncj}} = \left( R_{\text{clut}}^{-4} + R_{\text{jam}}^{-4} - R_{\text{ref}}^{-4} \right)^{-1/4}
+```
 
-Here $R_{\text{ref}} = \max(R_0, R_{\text{jam}})$. This ensures that `SPEAR.EW`'s active **Burn-Through** radar posture boost (`+15%` unjammed range) is faithfully preserved instead of getting clipped back to baseline $R_0$.
+Here $`R_{\text{ref}} = \max(R_0, R_{\text{jam}})`$. This ensures that `SPEAR.EW`'s active **Burn-Through** radar posture boost (`+15%` unjammed range) is faithfully preserved instead of getting clipped back to baseline $`R_0`$.
 
 ### Exact ITU-R P.838-3 Two-Way Rain Attenuation
 
-Specific one-way rain attenuation (dB/km) follows the ITU-R P.838-3 power law $\gamma_R = k R^\alpha$, where $R$ is rain rate in `mm/hr` inferred from live cloud cover (**Overcast** = `16`, **Broken** = `8`, **Scattered / Clear** = `2.5 mm/hr`; snow scales $\gamma_R$ by `0.30×`):
+Specific one-way rain attenuation (dB/km) follows the ITU-R P.838-3 power law $`\gamma_R = k R^\alpha`$, where $R$ is rain rate in `mm/hr` inferred from live cloud cover (**Overcast** = `16`, **Broken** = `8`, **Scattered / Clear** = `2.5 mm/hr`; snow scales $`\gamma_R`$ by `0.30×`):
 
-| RF Band | $k$ | $\alpha$ | $\gamma_R$ at `16 mm/hr` (dB/km) |
+| RF Band | $k$ | $\alpha$ | $`\gamma_R`$ at `16 mm/hr` (dB/km) |
 | --- | --- | --- | --- |
 | **VHF / UHF / L** | `0` | — | `0.000` |
 | **S-Band** | `0.0004` | `1.000` | `0.0064` |
@@ -94,15 +96,19 @@ Specific one-way rain attenuation (dB/km) follows the ITU-R P.838-3 power law $\
 
 Because two-way loss grows with distance inside the rain column, SPEAR solves the exact implicit range equation using **3 Halley iterations of the Lambert-W function**:
 
-$$R_{\text{eff}}\, e^{a R_{\text{eff}}} = R_{\text{base}}, \qquad a = \frac{\ln 10}{20} \cdot \gamma_{\text{eff}}$$
+```math
+R_{\text{eff}}\, e^{a R_{\text{eff}}} = R_{\text{base}}, \qquad a = \frac{\ln 10}{20} \cdot \gamma_{\text{eff}}
+```
 
-where $\gamma_{\text{eff}}$ weights precipitation below the live cloud top and marine fog below `300 m` ASL.
+where $`\gamma_{\text{eff}}`$ weights precipitation below the live cloud top and marine fog below `300 m` ASL.
 
 ### Surface & Periscope Sea Clutter
 
 For vessels, surfaced submarines, and raised periscopes, SPEAR computes size contrast, band sensitivity, grazing angle, and radar rejection (**Gameplay Estimate**):
 
-$$\text{smallTargetWeight} = \text{clamp}_{0..1}\!\left(\frac{3.6 - \log_{10}(\text{RCS})}{3.8}\right)$$
+```math
+\text{smallTargetWeight} = \text{clamp}_{0..1}\!\left(\frac{3.6 - \log_{10}(\text{RCS})}{3.8}\right)
+```
 
 - **Band backscatter factor:** scales from `VHF 0.45` through `S 0.85`, `X 1.12`, up to `Ka 1.38`.
 - **Periscope multiplier:** clutter loss is scaled by **`×1.35`** on ordinary radars, or **`×0.68`** on maritime periscope-optimized radars.
@@ -113,17 +119,17 @@ $$\text{smallTargetWeight} = \text{clamp}_{0..1}\!\left(\frac{3.6 - \log_{10}(\t
 Compare two shipboard radars with a `50 km` clear-weather detection range tracking a low-altitude target fully below the cloud deck in `16 mm/hr` rain:
 
 1. **S-Band search radar (`AN/SPY-1` / `AN/SPS-48` class):**
-   - $\gamma_R = 0.0004 \times 16^{1.0} = \mathbf{0.0064\text{ dB/km}}$
+   - $`\gamma_R = 0.0004 \times 16^{1.0} = \mathbf{0.0064\text{ dB/km}}`$
    - $a = (\ln 10 / 20) \times 0.0064 = 0.00074\text{ km}^{-1}$
-   - Solving $R_{\text{eff}} e^{0.00074 R_{\text{eff}}} = 50$ gives **$R_{\text{eff}} = 48.25\text{ km}$** (**96.5%** of clear-air range — barely touched!).
+   - Solving $`R_{\text{eff}} e^{0.00074 R_{\text{eff}}} = 50`$ gives **$`R_{\text{eff}} = 48.25\text{ km}`$** (**96.5%** of clear-air range — barely touched!).
 2. **X-Band fire-control / surface radar (`AN/SPG-62` / fighter radar class):**
-   - $\gamma_R = 0.0101 \times 16^{1.276} = \mathbf{0.3474\text{ dB/km}}$ — **~54× stronger** attenuation per kilometer than S-band!
+   - $`\gamma_R = 0.0101 \times 16^{1.276} = \mathbf{0.3474\text{ dB/km}}`$ — **~54× stronger** attenuation per kilometer than S-band!
    - $a = (\ln 10 / 20) \times 0.3474 = 0.03999\text{ km}^{-1}$
-   - Solving $R_{\text{eff}} e^{0.03999 R_{\text{eff}}} = 50$ gives **$R_{\text{eff}} = 21.32\text{ km}$** (**42.6%** of clear-air range — heavy storm cuts range more than in half!).
+   - Solving $`R_{\text{eff}} e^{0.03999 R_{\text{eff}}} = 50`$ gives **$`R_{\text{eff}} = 21.32\text{ km}`$** (**42.6%** of clear-air range — heavy storm cuts range more than in half!).
 
 ### Worked Example B — Knox Frigate vs. Maritime Patrol Aircraft vs. Periscope at Sea State 4
 
-At **Sea State 4** ($H_s = 1.85\text{ m}$, $\text{seaNorm} = 4/8 = 0.50$), a raised periscope (`RCS ≈ 1.0 m²`, exposed mast `1.5 m`) gives `smallTargetWeight = (3.6 - 0) / 3.8 = 0.947` and `H_s / mast = 1.233`:
+At **Sea State 4** ($`H_s = 1.85\text{ m}`$, $\text{seaNorm} = 4/8 = 0.50$), a raised periscope (`RCS ≈ 1.0 m²`, exposed mast `1.5 m`) gives `smallTargetWeight = (3.6 - 0) / 3.8 = 0.947` and `H_s / mast = 1.233`:
 
 | Radar Platform | Band & Class | Grazing | Clutter Loss | Range Factor | Wave Mask | Final Range Multiplier |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -187,9 +193,9 @@ Drop a `radar_profiles.ini` (or `radar/*.ini`) file into any mod folder with `[R
 
 | Sea State | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Significant Wave Height $H_s$ (m)** | `0.00` | `0.10` | `0.30` | `0.85` | `1.85` | `3.25` | `5.00` | `7.50` | `11.50` | `14.00` |
-| **RMS Roughness $\sigma_h$ (m)** | `0.00` | `0.025` | `0.075` | `0.21` | `0.46` | `0.81` | `1.25` | `1.88` | `2.88` | `3.50` |
-| **Wave Period $T_p$ (s)** | `2.0` | `3.0` | `3.8` | `4.8` | `6.2` | `7.8` | `9.2` | `11.0` | `13.0` | `14.5` |
+| **Significant Wave Height $`H_s`$ (m)** | `0.00` | `0.10` | `0.30` | `0.85` | `1.85` | `3.25` | `5.00` | `7.50` | `11.50` | `14.00` |
+| **RMS Roughness $`\sigma_h`$ (m)** | `0.00` | `0.025` | `0.075` | `0.21` | `0.46` | `0.81` | `1.25` | `1.88` | `2.88` | `3.50` |
+| **Wave Period $`T_p`$ (s)** | `2.0` | `3.0` | `3.8` | `4.8` | `6.2` | `7.8` | `9.2` | `11.0` | `13.0` | `14.5` |
 
 ---
 

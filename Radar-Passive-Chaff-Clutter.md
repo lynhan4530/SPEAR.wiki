@@ -33,7 +33,9 @@ Parameters marked **`[Gameplay Estimate]`** are calibrated to open-source naval 
 
 Backscatter clutter compares the target's radial velocity against the **live wind-drifting cloud velocity**:
 
-$$\Delta v_r = \left|v_{r,\text{target}} - v_{r,\text{cloud}}\right|$$
+```math
+\Delta v_r = \left|v_{r,\text{target}} - v_{r,\text{cloud}}\right|
+```
 
 - **Non-Coherent Pulse:** `1.00×` clutter (no Doppler rejection — heavily degraded in sector).
 - **MTI:** `~0.30×` outside `±30 kt` of cloud drift; full clutter inside.
@@ -44,15 +46,17 @@ $$\Delta v_r = \left|v_{r,\text{target}} - v_{r,\text{cloud}}\right|$$
 
 Passive chaff combines additively into the radar noise/clutter/jamming power sum alongside two-way physical path loss (`atten_2way,dB`):
 
-$$R_{\text{with chaff}} = R_{\text{ncj}} \cdot \left(1 + \frac{C_{\text{chaff}}}{N}\right)^{-1/4} \cdot 10^{-\text{atten}_{\text{2way,dB}} / 40}$$
+```math
+R_{\text{with chaff}} = R_{\text{ncj}} \cdot \left(1 + \frac{C_{\text{chaff}}}{N}\right)^{-1/4} \cdot 10^{-\text{atten}_{\text{2way,dB}} / 40}
+```
 
 - **STC Near-Range Taper:** Applies a realistic cubic Sensitivity Time Control standoff rolloff so nearby low-band escorts (e.g., UHF radar at `~1.2 km`) lose `< 4%` instead of suffering infinite `1/R^4` self-blinding.
 - **One-Way CW Illuminator Path Loss:** Evaluates exact 3D chord intersection along the `illuminator → target` beam (`0.3–1.0 dB` one-way through a single sparse bloom; `2–5+ dB` through fresh dense salvos `[Gameplay Estimate]`), paired with a `3.0 s` soft-drop hysteresis so marginal beams do not snap-drop on a single frame.
 
 ### Worked Example: Own-Ship Mast vs. Escort Elevation Cone
 Suppose a ship with a `25 m` radar mast fires SRBOC chaff blooming at `h_c = 80 m` altitude (`r_v = 40 m`, cloud top `120 m`):
-- **Own-ship (`100 m` away):** Top angle is $\arctan\!\left(\frac{120 - 25}{100}\right) = \mathbf{43.5^\circ}$. An aircraft at `10,000 m` altitude and `15 km` range sits at $\mathbf{33.6^\circ}$ elevation—squarely **inside** the bloom's vertical cone, causing X-band illuminator shadowing (`Illum -X.XdB`).
-- **Escort (`2,000 m` away):** Top angle collapses to $\arctan\!\left(\frac{120 - 25}{2000}\right) = \mathbf{2.7^\circ}$. The high-altitude aircraft at `33.6°` clears completely overhead, while a sea-skimming missile along the same bearing still crosses the cloud!
+- **Own-ship (`100 m` away):** Top angle is $`\arctan\!\left(\frac{120 - 25}{100}\right) = \mathbf{43.5^\circ}`$. An aircraft at `10,000 m` altitude and `15 km` range sits at $\mathbf{33.6^\circ}$ elevation—squarely **inside** the bloom's vertical cone, causing X-band illuminator shadowing (`Illum -X.XdB`).
+- **Escort (`2,000 m` away):** Top angle collapses to $`\arctan\!\left(\frac{120 - 25}{2000}\right) = \mathbf{2.7^\circ}`$. The high-altitude aircraft at `33.6°` clears completely overhead, while a sea-skimming missile along the same bearing still crosses the cloud!
 
 ## What to Expect In-Game
 

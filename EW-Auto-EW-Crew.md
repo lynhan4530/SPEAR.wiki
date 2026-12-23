@@ -22,9 +22,13 @@ Crucially, crews only touch hardware their platform actually carries, obey stric
 
 Every crew scales its review interval by **Crew Skill Tier** (`0 = Green`, `1 = Trained`, `2 = Seasoned`, `3 = Veterans`, `4 = Ultra`) and any active C2/OODA reaction **`Delay`** multiplier *(Gameplay Estimate)*:
 
-$$\text{Normal Review (s)} = (30 - 4 \times \text{tier} \pm 1.5) \times \text{Delay}$$
+```math
+\text{Normal Review (s)} = (30 - 4 \times \text{tier} \pm 1.5) \times \text{Delay}
+```
 
-$$\text{Urgent Safety Loop (s)} = (8 - \text{tier}) \times \text{Delay}$$
+```math
+\text{Urgent Safety Loop (s)} = (8 - \text{tier}) \times \text{Delay}
+```
 
 | Crew Skill (`tier`) | Routine CIC Review *(no C2 jam)* | Urgent Safety Reaction *(no C2 jam)* |
 | --- | ---: | ---: |

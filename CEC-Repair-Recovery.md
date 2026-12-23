@@ -21,7 +21,9 @@ SPEAR tracks each air-search radar slot's **damage state** independently of its 
 2. **Instant route & relay refresh:** Any change to `Factor = Intact / Total` immediately clears the datalink route cache and notifies the 1-hop relay manager.
 3. **Leaving `Offline`:** When a ship steps up from `0/Total` (`Offline`) to a positive intact count, its stale track history resets so incoming tracks reacquire cleanly under the new band's delay (`+12 s`, `+4 s`, or `+0 s`).
 4. **Pending timer speedup:** If a newly spotted track is already waiting inside a longer delay timer and a repair moves the ship to a faster band, the new threshold applies **immediately**:
-   $$\text{elapsed} \ge \text{delay}_{\text{new}} \implies \text{track displays immediately}$$
+   ```math
+   \text{elapsed} \ge \text{delay}_{\text{new}} \implies \text{track displays immediately}
+   ```
 5. **Full restoration:** Reaching `Intact == Total` removes all added delay (**`+0 s`**), restores full configured tier, returns range scaling to **`1.0×`** (including infinite healthy SATCOM where applicable), and restores full **`1.0×`** EW jam load and C2 resilience.
 
 ### Worked Example: `0/3 → 1/3 → 2/3 → 3/3` Recovery Ladder

@@ -28,7 +28,9 @@ The base detection scale constant (`44.0 nmi`) and sensitivity ratings are calib
 
 Known Workshop IRST/FLIR systems authored as `Type=Visual` are automatically promoted to infrared sensors (**laser designators/rangefinders are excluded**). Their maximum sensor range cap is lifted smoothly from **`50 nmi`** to **`88 nmi`** based on sensor sensitivity:
 
-$$\text{Cap}_{\text{NM}} = \text{Lerp}\!\left(50,\; 88,\; \text{Clamp01}\!\left(\frac{\text{sens} - 0.50}{0.55}\right)\right)$$
+```math
+\text{Cap}_{\text{NM}} = \text{Lerp}\!\left(50, 88, \text{Clamp01}\!\left(\frac{\text{sens} - 0.50}{0.55}\right)\right)
+```
 
 Dedicated missile approach warning sensors (`AAR-54` / `MAWS`) keep an appropriate minimum cap floor of **`30 nmi`**.
 
@@ -47,7 +49,9 @@ Dedicated missile approach warning sensors (`AAR-54` / `MAWS`) keep an appropria
 
 Detection range grows with the **square root** of the band-weighted target intensity (reflecting inverse-square radiometric falloff):
 
-$$\text{rangeNM} = 44.0 \cdot \text{sens} \cdot \sqrt{W_{\text{MWIR}} \cdot I_{\text{MWIR}} + W_{\text{LWIR}} \cdot I_{\text{LWIR}}} \cdot \text{atmoFactor} \cdot \text{envFactor}$$
+```math
+\text{rangeNM} = 44.0 \cdot \text{sens} \cdot \sqrt{W_{\text{MWIR}} \cdot I_{\text{MWIR}} + W_{\text{LWIR}} \cdot I_{\text{LWIR}}} \cdot \text{atmoFactor} \cdot \text{envFactor}
+```
 
 - **Atmospheric factor (`atmoFactor`):** Smoothly scales from **`0.76`** at sea level to **`1.02`** at `9,000 m` (~`29,500 ft`) mean altitude and above, rewarding high-altitude air-to-air intercepts.
 - **Clamped range:** `[0.35, 95.0] nmi` (and subject to line-of-sight / radar horizon geometry and the lifted sensor cap).
@@ -56,8 +60,8 @@ $$\text{rangeNM} = 44.0 \cdot \text{sens} \cdot \sqrt{W_{\text{MWIR}} \cdot I_{\
 ### Worked Example: `OLS-27` vs. `OLS-35` & `EOTS` on a Cold Front-Aspect Target
 
 Suppose a fighter approaches head-on in dry cruise with relatively low engine glow and moderate skin heat:
-- $I_{\text{MWIR}} = 0.20$
-- $I_{\text{LWIR}} = 0.45$
+- $`I_{\text{MWIR}} = 0.20`$
+- $`I_{\text{LWIR}} = 0.45`$
 - High-altitude clear air (`atmoFactor = 1.00`, `envFactor = 1.00`)
 
 | Sensor | Band Mix | `sens` | Weighted Signal | $\sqrt{\text{Signal}}$ | Detection Range |

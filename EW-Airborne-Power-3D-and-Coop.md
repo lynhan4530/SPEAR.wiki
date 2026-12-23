@@ -57,7 +57,9 @@ All power, drag, and cooling curves are calibrated **Gameplay Estimate** tuning 
 
 In **`Auto Split`** mode, a **`MultiBeamAESA`** pod can divide its transmitter across up to **3** simultaneous beams (`M`). Power per beam scales by:
 
-$$\text{powerPerBeam} = M^{-1.4}$$
+```math
+\text{powerPerBeam} = M^{-1.4}
+```
 
 | Active Beams (`M`) | Power per Beam | Fraction of Single-Beam Peak |
 | ---: | ---: | ---: |
@@ -76,8 +78,8 @@ $$\text{powerPerBeam} = M^{-1.4}$$
 **A. `MultiBeamAESA` power splitting (`1` vs `2` vs `3` beams):**
 
 - Pointing all energy down **1** corridor delivers **`100%`** peak jamming power per target.
-- Splitting across **2** threats drops each beam to $2^{-1.4} \approx \mathbf{37.9\%}$ (still strong, while leaving 1 beam free).
-- Splitting across **3** threats drops each beam to $3^{-1.4} \approx \mathbf{21.5\%}$—useful for wide suppression against legacy radars, but much weaker against modern AESAs.
+- Splitting across **2** threats drops each beam to $`2^{-1.4} \approx \mathbf{37.9\%}`$ (still strong, while leaving 1 beam free).
+- Splitting across **3** threats drops each beam to $`3^{-1.4} \approx \mathbf{21.5\%}`$—useful for wide suppression against legacy radars, but much weaker against modern AESAs.
 
 **B. `EA-18G` Growler at `200 kt` vs. `360 kt`:**
 

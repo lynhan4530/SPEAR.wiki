@@ -22,7 +22,9 @@ Infrared tracking splits into two primary atmospheric windows, and real aircraft
 - **MWIR (3–5 µm, Mid-Wave Infrared):** Dominated by very hot combustion gas and exposed engine metal — turbine blades, exhaust pipes, and afterburner plumes. Because hot metal is recessed inside the aircraft, MWIR is strongly aspect-dependent (dimmest from the nose, brightest from the tail) and can be heavily suppressed with curved **S-duct intakes**, cooled nozzles, and **dorsal (top-mounted) exhausts**.
 - **LWIR (8–12 µm, Long-Wave Infrared):** Dominated by warm surfaces closer to ambient temperature — the aircraft skin, leading edges, and exhaust-heated rear fuselage. At supersonic speeds, air compresses and heats the entire airframe through **aerodynamic stagnation heating**, which scales with the square of Mach number:
 
-$$T_{\text{aw}} \propto T_\infty \left(1 + 0.2 \, r \, M^2\right)$$
+```math
+T_{\text{aw}} \propto T_\infty \left(1 + 0.2 \, r \, M^2\right)
+```
 
 Nozzle shaping and stealth coatings can hide an engine from the front at Mach 0.8, but **nothing can hide kinetic skin heating above Mach 1.5**. That is why supercruising stealth fighters still light up modern dual-band LWIR sensors.
 
@@ -36,7 +38,9 @@ All scaling constants below are calibrated **Gameplay Estimates** designed to pr
 
 Every aircraft smoothly tracks three separate thermal states using first-order exponential lag each simulation tick:
 
-$$\alpha = 1 - e^{-\Delta t / \tau}, \qquad X_{\text{new}} = X_{\text{old}} + (X_{\text{target}} - X_{\text{old}}) \cdot \alpha$$
+```math
+\alpha = 1 - e^{-\Delta t / \tau}, \qquad X_{\text{new}} = X_{\text{old}} + (X_{\text{target}} - X_{\text{old}}) \cdot \alpha
+```
 
 | Thermal State | Heating / Spool-Up $\tau$ | Cooling / Cutoff $\tau$ | Physical Meaning |
 | --- | --- | --- | --- |
@@ -48,27 +52,39 @@ $$\alpha = 1 - e^{-\Delta t / \tau}, \qquad X_{\text{new}} = X_{\text{old}} + (X
 
 Engine scale normalizes total dry thrust across one or more engines (multiplied by `0.35×` for turboprop/piston aircraft, which have no afterburner):
 
-$$\text{EngineScale} = \text{Clamp}\!\left(\left(\frac{N_{\text{engines}} \cdot T_{\text{maxDry,N}}}{130{,}000}\right)^{0.75},\; 0.15,\; 3.50\right)$$
+```math
+\text{EngineScale} = \text{Clamp}\!\left(\left(\frac{N_{\text{engines}} \cdot T_{\text{maxDry,N}}}{130{,}000}\right)^{0.75}, 0.15, 3.50\right)
+```
 
 Dry load rises nonlinearly with throttle (floored at `0.15` when the engine is idling, or `0.04` when shut down):
 
-$$\text{dryLoad} = \text{Clamp}(\text{thrustPct},\; 0.15,\; 1.0)^{1.6}$$
+```math
+\text{dryLoad} = \text{Clamp}(\text{thrustPct}, 0.15, 1.0)^{1.6}
+```
 
 Total MWIR combines the dry turbine/exhaust aspect curve (base nose `0.16`, beam `0.42`, tail `1.00`), the active afterburner plume, and residual glowing-nozzle heat:
 
-$$\text{MWIR} = \text{dryMwir} + \text{abMwir} + \text{residualMwir}$$
+```math
+\text{MWIR} = \text{dryMwir} + \text{abMwir} + \text{residualMwir}
+```
 
 ### 3. LWIR Skin & Mach² Aerodynamic Heating
 
 Above Mach `0.55`, aerodynamic heating rises sharply with speed and fades gradually in thin upper air — staying strictly positive above 120,000 ft with a `0.15` floor:
 
-$$\text{altSkinFactor} = \text{Clamp}\!\left(\frac{1}{1 + \frac{\max(0,\; \text{alt}_m - 18{,}000)}{25{,}000}},\; 0.15,\; 1.0\right)$$
+```math
+\text{altSkinFactor} = \text{Clamp}\!\left(\frac{1}{1 + \frac{\max(0, \text{alt}_m - 18{,}000)}{25{,}000}}, 0.15, 1.0\right)
+```
 
-$$\text{aeroHeat} = 0.72 \cdot \text{SizeFactor} \cdot \text{aeroEmissivity} \cdot \max(0,\; M - 0.55)^{2.2} \cdot \text{altSkinFactor}$$
+```math
+\text{aeroHeat} = 0.72 \cdot \text{SizeFactor} \cdot \text{aeroEmissivity} \cdot \max(0, M - 0.55)^{2.2} \cdot \text{altSkinFactor}
+```
 
 Above Mach `1.0`, low-observable skin emissivity smoothly blends toward `0.90` by Mach `1.6` because hot stagnation air heats every airframe regardless of paint. Total LWIR then combines base skin glow, kinetic heating, and rear-fuselage soak from the engine:
 
-$$\text{LWIR} = 0.18 \cdot \text{SizeFactor} \cdot \text{SkinEmissivity} + \text{aeroHeat} + 0.28 \cdot \text{MWIR}$$
+```math
+\text{LWIR} = 0.18 \cdot \text{SizeFactor} \cdot \text{SkinEmissivity} + \text{aeroHeat} + 0.28 \cdot \text{MWIR}
+```
 
 ### 4. Aircraft Stealth Tiers
 
@@ -100,12 +116,14 @@ Notice the tactical takeaway: **1.5 seconds after cutting afterburner**, the gas
 
 ### Worked Example 2: Subsonic Mach 0.8 vs. Supersonic Mach 1.8 Skin Heating
 
-Compare only the Mach excess term $\max(0,\; M - 0.55)^{2.2}$ at the same altitude and airframe size:
+Compare only the Mach excess term $`\max(0, M - 0.55)^{2.2}`$ at the same altitude and airframe size:
 
 - **Mach 0.8 (subsonic cruise):** $(0.80 - 0.55)^{2.2} = 0.25^{2.2} = \mathbf{0.0474}$
 - **Mach 1.8 (supersonic dash):** $(1.80 - 0.55)^{2.2} = 1.25^{2.2} = \mathbf{1.6338}$
 
-$$\frac{1.6338}{0.0474} \approx \mathbf{34.5\times}$$
+```math
+\frac{1.6338}{0.0474} \approx \mathbf{34.5\times}
+```
 
 Even with zero afterburner (supercruise) and a stealth S-duct hiding the intake, accelerating from Mach `0.8` to Mach `1.8` increases aerodynamic skin heating by roughly **35×** — turning the entire airframe into a bright LWIR target.
 

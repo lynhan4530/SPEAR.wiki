@@ -38,7 +38,9 @@ Tactical datalinks live inside the physics of the radio spectrum:
 
 When picking the best candidate hub `R` between units `A` and `B`, SPEAR chooses the **lowest score** *(Gameplay Estimate)*:
 
-$$\text{score} = \max(\text{load}_{AR},\; \text{load}_{RB}) + \text{bias} + 0.0005 \times \text{distNm}$$
+```math
+\text{score} = \max(\text{load}_{AR}, \text{load}_{RB}) + \text{bias} + 0.0005 \times \text{distNm}
+```
 
 *(Lower link load wins first; `bias` favors cleaner dedicated gateways; `0.0005 × distNm` breaks ties toward shorter paths.)*
 
@@ -49,7 +51,9 @@ $$\text{score} = \max(\text{load}_{AR},\; \text{load}_{RB}) + \text{bias} + 0.00
 
 While an idle relay (`0/10` or `0/6`) produces zero signature, an **active** relay (`≥ 1` link) is detectable by digital ESM *(Gameplay Estimate)*:
 
-$$\text{detectNm} = \text{baseNm} \times \sqrt{\frac{\text{clamp}(\text{txPowerKw},\; 0.15,\; 0.60)}{0.25}} \times \text{lookThrough}$$
+```math
+\text{detectNm} = \text{baseNm} \times \sqrt{\frac{\text{clamp}(\text{txPowerKw}, 0.15, 0.60)}{0.25}} \times \text{lookThrough}
+```
 
 | Enemy ESM Receiver Tier | `baseNm` | Typical Range *(normal transmit)* |
 | --- | ---: | ---: |
