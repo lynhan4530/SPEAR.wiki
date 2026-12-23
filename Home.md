@@ -63,6 +63,7 @@ Every feature below has its own dedicated guide covering **what vanilla *Sea Pow
 
 ## Repository & Technical Reference
 
+- **[SPEAR on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861854208)**
 - [SPEAR GitHub Repository](https://github.com/lynhan4530/SPEAR) (GPLv3 open source & full development roadmap)
 - [Changelog](https://github.com/lynhan4530/SPEAR/blob/main/CHANGELOG.md)
 - [Internal Developer Docs](https://github.com/lynhan4530/SPEAR/blob/main/docs/README.md) — Architecture, specs, QA matrices, and contributor notes

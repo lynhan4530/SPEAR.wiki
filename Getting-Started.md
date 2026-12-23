@@ -11,7 +11,7 @@ SPEAR is a code mod for *Sea Power: Naval Combat in the Missile Age* and require
 
 ### Option A — Steam Workshop (Recommended)
 1. Ensure **BepInEx**, **Harmony**, and **Keel** are installed and enabled.
-2. Subscribe to **SPEAR** on the Steam Workshop and enable it in *Sea Power*'s in-game Mod Manager.
+2. Subscribe to **[SPEAR on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861854208)** and enable it in *Sea Power*'s in-game Mod Manager.
 3. If you previously used any of the four legacy standalone mods (*SP_DynamicRCS*, *DynamicIR*, *CEC_mod*, *DynamicEW*), **unsubscribe or disable them**—all four are now **deprecated** and superseded by SPEAR.
 4. **Restart *Sea Power* completely** after changing mod enablement or load order.
 
@@ -32,7 +32,7 @@ SPEAR is a code mod for *Sea Power: Naval Combat in the Missile Age* and require
 - Modders can ship optional `cec_profiles.ini`, `ew_profiles.ini`, `radar_profiles.ini`, or `seeker_profiles.ini` override files (templates are included in the SPEAR mod folder).
 
 ### Dynamic Campaign Mod (DCM), Pacific 2027 & Ninesix's BDC Tweaks
-- **Compatible out of the box.** SPEAR automatically detects active DCM battle sessions (`[EW.Compatibility] YieldJammerControlToDcm = true`) and yields macro jammer positioning, `"Jammer"` station waypoints, and ON/OFF strike holds to DCM on DCM-managed units—preventing friendly-cone or strike-hold conflicts while keeping SPEAR's directional EW physics, Surge, C2 Attack, and passive ESM/ELINT active.
+- **Not yet fully supported:** Full cross-module SPEAR compatibility with DCM and DCM forks is still planned. An `SPEAR.EW` jammer coexistence guard (`[EW.Compatibility] YieldJammerControlToDcm = true`) is already in place to yield macro jammer positioning and ON/OFF holds on DCM-managed units, while deeper cross-pillar integration is upcoming.
 
 ### ExtendedGuidance
 - **Not supported** for SPEAR's Radar, Seeker, CIC, and newer EW systems. Do not run *ExtendedGuidance* alongside SPEAR's full suite.
