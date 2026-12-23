@@ -12,7 +12,7 @@ SPEAR is a code mod for *Sea Power: Naval Combat in the Missile Age* and require
 ### Option A — Steam Workshop (Recommended)
 1. Ensure **BepInEx**, **Harmony**, and **Keel** are installed and enabled.
 2. Subscribe to **SPEAR** on the Steam Workshop and enable it in *Sea Power*'s in-game Mod Manager.
-3. If you previously used any of the four standalone mods (*SP_DynamicRCS*, *DynamicIR*, *CEC_mod*, *DynamicEW*), **disable them** so SPEAR runs all seven modules together.
+3. If you previously used any of the four legacy standalone mods (*SP_DynamicRCS*, *DynamicIR*, *CEC_mod*, *DynamicEW*), **unsubscribe or disable them**—all four are now **deprecated** and superseded by SPEAR.
 4. **Restart *Sea Power* completely** after changing mod enablement or load order.
 
 ### Option B — Local / Manual Build
@@ -22,9 +22,10 @@ SPEAR is a code mod for *Sea Power: Naval Combat in the Missile Age* and require
 
 ## Mod Compatibility
 
-### Standalone Mods (Automatic Migration & Yielding)
-- **Recommended:** Disable standalone *SP_DynamicRCS*, *DynamicIR*, *CEC_mod*, and *DynamicEW*. SPEAR automatically migrates your existing tuning settings from those standalone `.cfg` files on first launch.
-- **Mixed mode:** If you leave any standalone mod enabled, SPEAR detects it at startup and cleanly yields that pillar to the standalone version to avoid conflicts.
+### Legacy Standalone Mods (Deprecated — Automatic Migration)
+- **Deprecated & superseded:** *SP_DynamicRCS*, *DynamicIR*, *CEC_mod*, and *DynamicEW* are now **deprecated** and no longer receive standalone updates—all active development and bug fixes happen in SPEAR.
+- **Recommended upgrade:** Unsubscribe/disable all four legacy standalones. SPEAR automatically migrates your existing tuning settings from those standalone `.cfg` files on first launch.
+- **Safety net:** If a legacy standalone is accidentally left enabled, SPEAR detects it at startup and cleanly yields that pillar to prevent double-patching.
 
 ### Workshop Unit & Weapon Packs
 - SPEAR makes **zero `.ini` file edits**. New Workshop ships, aircraft, radars, jammers, and missiles are auto-classified at runtime.
