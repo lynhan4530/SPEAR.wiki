@@ -63,11 +63,7 @@ For a cooperative **Launch-on-Remote (LOR)** shot without local radar sight:
 2. **Active radar homing (ARH) / non-SARH:** Allowed blind OTH or in EMCON if any compatible `Tier1` cooperator tracks the target.
 3. **SARH / TVM missiles:** Require one of two valid terminal illumination paths:
    - **Forward Pass:** A compatible `Tier1` consort holds a matching CW illuminator family, a free guidance channel, and current line-of-sight (LOS) to the target.
-   - **Own-Ship Terminal LOR:** SPEAR checks whether the firing ship's **own** compatible CW illuminator will have predicted LOS both at terminal start and at intercept:
-     ```math
-     t_{\text{illumStart}} = t_{\text{intercept}} - t_{\text{termWindow}}
-     ```
-     where $`t_{\text{termWindow}}`$ is clamped to **8–20 s** (default **12 s**).
+   - **Own-Ship Terminal LOR:** SPEAR checks whether the firing ship's **own** compatible CW illuminator will have predicted LOS both at terminal start and at intercept: $`t_{\text{illumStart}} = t_{\text{intercept}} - t_{\text{termWindow}}`$, where $`t_{\text{termWindow}}`$ is clamped to **8–20 s** (default **12 s**).
 
 ### Polling & Channel Tuning Constants
 

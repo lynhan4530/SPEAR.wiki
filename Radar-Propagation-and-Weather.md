@@ -67,7 +67,7 @@ Each radar is assigned one of four signal-processing generations *(calibrated tu
 Define normalized radial speed $`u = |V_r| / W_{\text{notch}}`$, where $`V_r`$ is target radial closing velocity and $`W_{\text{notch}}`$ is the radar's notch half-width from the table above. The raised-cosine notch depth is:
 
 - **$u \le 0.35$:** Full notch (`1.0` — drops range all the way to the clutter-appropriate notch floor).
-- **$`0.35 < u < 1.35`$:** Smooth raised-cosine taper from `1.0` down to `0.0`.
+- **$`0.35 \lt u \lt 1.35`$:** Smooth raised-cosine taper from `1.0` down to `0.0`.
 - **$u \ge 1.35$:** Outside the notch (`0.0` — zero velocity penalty).
 
 ### Exact S / (N + C + J) Power-Sum Combining

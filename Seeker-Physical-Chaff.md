@@ -61,7 +61,7 @@ S_{\text{cloud}} = \frac{\sigma_{\text{cloud}} \cdot D \cdot F_{\text{disc}} \cd
 - **Same Resolution Cell:**
   - Immediate **`[DECOY]` / `[CHAFF]`** capture if $`S_{\text{cloud}} \ge 1.60\, S_{\text{target}}`$ **and** the cloud is an active repeater *or* heavy EW pull is active (`pull > 0.55`).
   - Smooth **`[CENTROID]`** pull if $`S_{\text{cloud}} \ge 0.45\, S_{\text{target}}`$, blending aim weight $`w = \text{clamp}\!\big(\frac{S_{\text{cloud}}}{S_{\text{cloud}} + S_{\text{target}}}, 0.20, 0.85\big)`$.
-- **Separated Cells:** Strongest return wins outright ($`S_{\text{cloud}} > S_{\text{target}}`$).
+- **Separated Cells:** Strongest return wins outright ($`S_{\text{cloud}} \gt S_{\text{target}}`$).
 - **Honest Passive HOJ:** A missile homing passively on jammer emissions completely ignores non-emitting passive chaff; **active repeaters still compete**.
 
 ### Worked Example: `SS-N-2` vs. `RGM-84D` Against a Destroyer

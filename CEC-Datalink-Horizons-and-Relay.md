@@ -51,10 +51,8 @@ Every eligible relay is ranked by a composite score (**lowest wins**):
 Imagine two destroyers with **100 ft** masts separated by **45 nmi**, both equipped with `USG-2/3`, `Link 16`, and `Link 11`. An **E-2D** cruises midway at **25,000 ft** (horizontal leg `22.5 nmi` to each ship), alongside an idle picket ship and a helicopter at the same midpoint (`45 nmi` total path, all experiencing equal `worstHopLoad = 0.20`):
 
 1. **Direct ship-to-ship LOS:**
-   ```math
-   d_{\text{LOS}} \approx 1.23 \cdot (\sqrt{100} + \sqrt{100}) = 1.23 \cdot 20 = 24.6\text{ nmi}
-   ```
-   Since $`45 > 24.6\text{ nmi}`$, direct `USG-2/3` and `Link 16` **drop**.
+   - Formula: $`d_{\text{LOS}} \approx 1.23 \cdot (\sqrt{100} + \sqrt{100}) = 1.23 \cdot 20 = 24.6\text{ nmi}`$
+   - Since $`45 \gt 24.6\text{ nmi}`$, direct `USG-2/3` and `Link 16` **drop**.
 2. **Without a relay:**
    Direct `Link 11` HF groundwave survives ($45 \le 250\text{ nmi}$), keeping **`Tier3_TrackRelay`** tracks only.
 3. **With air/surface relay candidates:**

@@ -40,15 +40,8 @@ Bands are evaluated using exact integer counts **before** rounding for UI displa
 ### Range, Jamming & C2 Resilience Scaling
 
 - **Peer link range:** Scales by the **lower** endpoint fraction: $`\min(\text{Factor}_A, \text{Factor}_B)`$. Degraded SATCOM links switch from infinite reach to a **300 nmi** finite base; terrestrial caps stay **150 nmi** (ship-to-ship) and **300 nmi** (air/helo).
-- **EW jam load on a degraded peer:** Divides by `Factor`:
-  ```math
-  \text{JamLoad}_{\text{eff}} = \frac{\text{JamLoad}_{\text{base}}}{\text{Factor}}
-  ```
-  A ship at `2/3` intact suffers **`1.5×`** effective jam load!
-- **C2 attack resilience:** Multiplies by:
-  ```math
-  \text{Resilience}_{\text{C2}} = 0.5 + 0.5 \times \text{Factor}
-  ```
+- **EW jam load on a degraded peer:** Divides by `Factor`: $`\text{JamLoad}_{\text{eff}} = \frac{\text{JamLoad}_{\text{base}}}{\text{Factor}}`$. A ship at `2/3` intact suffers **`1.5×`** effective jam load!
+- **C2 attack resilience:** Multiplies by $`\text{Resilience}_{\text{C2}} = 0.5 + 0.5 \times \text{Factor}`$.
 
 ### Worked Example: `Tier1` Cruiser With 3 Air-Search Radars
 
@@ -61,7 +54,7 @@ Watch how a `Tier1` warship with **3** air-search radars degrades step by step (
 | **1 / 3** | `0.33` | **`Receive-Only`** | **+12 s** | **83 nmi** | **100 nmi** | **3.00×** | **0.67×** |
 | **0 / 3** | `0.00` | **`Offline`** | — | **0 nmi** | **0 nmi** | — | — |
 
-(Note: $`2/3 > 50\%`$ triggers the `+4 s` step-down band; $`1/3 \le 50\%`$ triggers the `+12 s` `Receive-Only` band.)
+(Note: $`2/3 \gt 50\%`$ triggers the `+4 s` step-down band; $`1/3 \le 50\%`$ triggers the `+12 s` `Receive-Only` band.)
 
 ## What to Expect In-Game
 

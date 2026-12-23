@@ -51,7 +51,7 @@ Each leg (`designator → target` and `target → seeker`) computes atmospheric 
 ### Worked Example: LGB Release in Fog vs. Clear Air
 Consider a `GBU-12` released `4.0 km` (`2.16 nmi`) from a target while the laser pod orbits `5.0 km` (`2.70 nmi`) away below the cloud base:
 - **Clear air ($\beta \approx 0.040\text{/km}$):** $`T_1 = e^{-0.20} = 0.82`$, $`T_2 = e^{-0.16} = 0.85`$, combined $`T_1 T_2 = \mathbf{0.70} \gg 0.08`$ → crisp laser lock.
-- **Dense Fog ($\beta \approx 0.38\text{/km}$):** $`T_1 = e^{-1.90} = 0.15`$ (barely above `0.14`), $`T_2 = e^{-1.52} = 0.22`$, combined $`T_1 T_2 = \mathbf{0.033} < 0.08`$ → seeker loses the reflected laser spot (`[WEATHER/HAZE]`) and enters a `5.0 s` blind ballistic coast unless the designator moves closer!
+- **Dense Fog ($\beta \approx 0.38\text{/km}$):** $`T_1 = e^{-1.90} = 0.15`$ (barely above `0.14`), $`T_2 = e^{-1.52} = 0.22`$, combined $`T_1 T_2 = \mathbf{0.033} \lt 0.08`$ → seeker loses the reflected laser spot (`[WEATHER/HAZE]`) and enters a `5.0 s` blind ballistic coast unless the designator moves closer!
 
 ## What to Expect In-Game
 

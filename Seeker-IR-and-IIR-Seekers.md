@@ -35,7 +35,7 @@ Parameters marked **`[Gameplay Estimate]`** are calibrated to open-source air-to
 
 ### 2. Zero-Dice Centroid Pull & Capture Ratio
 
-Inside the seeker's track IFOV, effective decoy power $`P_{D,\text{eff}}`$ is penalized by spectral color mismatch ($`k_{\text{color}}`$), sudden ignition spike ($`k_{\text{rise}}`$), and drag/velocity separation ($`k_{\text{kin}}`$ when $`|\vec{v}_D - \vec{v}_T| > 40\text{ m/s}`$). The centroid pull weight is:
+Inside the seeker's track IFOV, effective decoy power $`P_{D,\text{eff}}`$ is penalized by spectral color mismatch ($`k_{\text{color}}`$), sudden ignition spike ($`k_{\text{rise}}`$), and drag/velocity separation ($`k_{\text{kin}}`$ when $`|\vec{v}_D - \vec{v}_T| \gt 40\text{ m/s}`$). The centroid pull weight is:
 
 ```math
 w = \frac{\sum P_{D,\text{eff}}}{P_T + \sum P_{D,\text{eff}}}

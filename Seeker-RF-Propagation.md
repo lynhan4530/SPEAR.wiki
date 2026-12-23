@@ -76,7 +76,7 @@ The Rayleigh surface roughness parameter and specular reflection coefficient are
 g = \frac{4\pi \, \sigma_h \, \sin\psi}{\lambda}, \qquad \rho_s = e^{-0.5\, g^2}
 ```
 
-Lloyd's mirror path-length phase interference uses sensor height $`h_s`$, target height $`h_t`$, wavelength $\lambda$, and horizontal range $d$: $`\phi = \frac{4\pi h_s h_t}{\lambda d} + \pi`$. For rough seas (`SS ≥ 3`), grazing angle $`\psi < 3.5^\circ`$, and target altitude below the wave-shadow ceiling:
+Lloyd's mirror path-length phase interference uses sensor height $`h_s`$, target height $`h_t`$, wavelength $\lambda$, and horizontal range $d$: $`\phi = \frac{4\pi h_s h_t}{\lambda d} + \pi`$. For rough seas (`SS ≥ 3`), grazing angle $`\psi \lt 3.5^\circ`$, and target altitude below the wave-shadow ceiling:
 
 ```math
 h_{\text{ceil}} = 2.5 \, H_s + 2.0\text{ m}

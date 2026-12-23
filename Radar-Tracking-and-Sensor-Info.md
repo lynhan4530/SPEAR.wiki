@@ -78,7 +78,7 @@ The in-mission **Sensor Info** window plots a **251-point** live SPEAR Signal Ex
 \text{SE (dB)} = 40 \log_{10}\!\left(\frac{R_{\text{final}}}{r}\right), \qquad \text{clamped to } [-60, +60]\text{ dB}
 ```
 
-Any range where $`\text{SE} < 0\text{ dB}`$ falls below detection — letting you see overhead zenith blind cones, multipath dips, rough-sea clutter, and rain attenuation directly in the native UI.
+Any range where $`\text{SE} \lt 0\text{ dB}`$ falls below detection — letting you see overhead zenith blind cones, multipath dips, rough-sea clutter, and rain attenuation directly in the native UI.
 
 ### Worked Example — `Mech2D` Search Radar at Detection Edge vs. Close-In
 

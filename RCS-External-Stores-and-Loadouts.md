@@ -107,14 +107,14 @@ The final external base takes `Max(emptyPylonFloor, loadedStores)` and blends fr
 Suppose an F-35C (clean `0.001 m²` nose / `0.015 m²` broadside) flies nose-on with four external LO cruise missiles (using illustrative midpoint values `0.15 / 0.50 / 0.23 m²` from the `0.14–0.16 / 0.45–0.55 / 0.22–0.24` range):
 
 1. **Per-store floor check:**
-   - Nose: $`\max(0.15, 0.23 \times 0.45) = \max(0.15, 0.1035) = 0.150\ \text{m}^2`$
-   - Broadside: $`\max(0.50, 0.23 \times 0.90) = \max(0.50, 0.207) = 0.500\ \text{m}^2`$
+   - Nose: $`\max(0.15, 0.23 \times 0.45) = \max(0.15, 0.1035) = 0.150\text{ m}^2`$
+   - Broadside: $`\max(0.50, 0.23 \times 0.90) = \max(0.50, 0.207) = 0.500\text{ m}^2`$
 2. **Apply packing weights for 4 stores:**
-   - Nose sum: $`0.150 \times (1.0 + 1.0 + 0.85 + 0.85) = 0.555\ \text{m}^2`$
-   - Broadside sum: $`0.500 \times (1.00 + 0.25 + 0.55 + 0.20) = 1.000\ \text{m}^2`$
+   - Nose sum: $`0.150 \times (1.0 + 1.0 + 0.85 + 0.85) = 0.555\text{ m}^2`$
+   - Broadside sum: $`0.500 \times (1.00 + 0.25 + 0.55 + 0.20) = 1.000\text{ m}^2`$
 3. **Add clean F-35C baseline:**
-   - Nose total: $`0.001 + 0.555 = 0.556\ \text{m}^2`$
-   - Broadside total: $`0.015 + 1.000 = 1.015\ \text{m}^2`$
+   - Nose total: $`0.001 + 0.555 = 0.556\text{ m}^2`$
+   - Broadside total: $`0.015 + 1.000 = 1.015\text{ m}^2`$
 4. **Detection range jump (fourth-root law):**
    - Nose-on: $(0.556 / 0.001)^{0.25} = 556^{0.25} \approx \mathbf{4.86\times}$ **longer detection range**
    - Broadside: $(1.015 / 0.015)^{0.25} = 67.67^{0.25} \approx \mathbf{2.87\times}$ **longer detection range**
