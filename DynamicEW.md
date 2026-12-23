@@ -1,6 +1,6 @@
-# DynamicEW — Electronic Warfare & ELINT
+# DynamicEW — Electronic Warfare, RWR & ELINT
 
-DynamicEW replaces *Sea Power*'s flat, omnidirectional jamming bubbles with directional RF beams, era-accurate radar and missile resistance, airborne power and 3D cone geometry, anti-ARM survival doctrine, human-paced crew automation, C2 attack, anti-jam relaying, and live passive ELINT.
+DynamicEW replaces *Sea Power*'s flat, omnidirectional jamming bubbles and truth-leaking warnings with directional RF beams, era-accurate radar and missile resistance, airborne power and 3D cone geometry, realistic RWR/ESM/MAWS threat warnings, anti-ARM survival doctrine, human-paced crew automation, C2 attack, anti-jam relaying, and live passive ELINT.
 
 Everything in DynamicEW runs symmetrically for both player and AI forces using observable physics—no hidden peeking at enemy unit data.
 
@@ -14,6 +14,7 @@ Everything in DynamicEW runs symmetrically for both player and AI forces using o
 - **Compass Call C2 attack** — Specialized aircraft trade radar jamming for enemy command-and-control disruption, slowing reaction loops, blocking remote cueing, and breaking SAM coordination. → [Compass Call C2 Attack](EW-Compass-Call)
 - **Anti-jam comms & 1-hop datalink relay** — Per-standard datalink horizons, airborne and warship 1-hop OTH/anti-jam relaying, covert radar-silent forwarding, Compass Call isolation relief, and huntable relay ELINT. → [Anti-Jam Comms & Relay](EW-Comms-Relay)
 - **Passive ESM & Live ELINT panel** — Progressive passive classification, Live/History intercept tables, warning filters, player notes, multi-platform triangulation, and Look-through listening modes. → [Live ELINT & Passive ESM](EW-ELINT-and-ESM)
+- **RWR & Missile Launch Warnings (MAWS)** — Physically gated `LOCK`, `LAUNCH`, `PITBULL`, and equipment-gated `MAWS` warnings with crisp 2D tactical map cones, coarse-receiver error arcs, procedural selected-unit RWR tones, fixed alert cadences, and full AI parity. → [RWR & Missile Launch Warnings](EW-RWR-and-Missile-Warnings)
 
 ## Quick Controls
 
@@ -21,6 +22,7 @@ Everything in DynamicEW runs symmetrically for both player and AI forces using o
 - **Racetrack Orbit:** Right-click a friendly EW aircraft → **Racetrack Orbit ▸**.
 - **Map EW Overlay:** Click the bottom-right **`EW`** button (turns amber **`EW !`** on tight-formation ship EMI) or press **`Alt+E`**.
 - **Diagnostics & Settings:** Press **`Ctrl+Shift+F12`** (or open **`F10 → Dynamic EW`**) for EW diagnostics, and **`Ctrl+Shift+F8`** (or **`F10 → SPEAR`**) for the main SPEAR menu.
+- **DCM / Pacific 2027 Coexistence:** Automatically yields macro jammer positioning and ON/OFF holds on DCM-managed units (`[EW.Compatibility] YieldJammerControlToDcm = true`) while keeping all SPEAR EW physics, Surge, C2 Attack, and ELINT active.
 
 ---
 

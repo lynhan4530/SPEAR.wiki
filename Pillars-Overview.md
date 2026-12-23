@@ -1,16 +1,17 @@
 # SPEAR Pillars Overview
 
-SPEAR integrates its realism systems into one unified package. Active subsystems can be inspected from **F10 → SPEAR** (**Ctrl+Shift+F8**).
+SPEAR integrates seven active realism systems into one unified package with zero `.ini` overrides. Active subsystems can be inspected or toggled from **F10 → SPEAR** (**Ctrl+Shift+F8**).
 
-| Pillar | Summary | Full Feature List |
+| Pillar | Summary | Full Guide |
 | --- | --- | --- |
-| **DynamicRCS** | Aspect- and loadout-dependent Radar Cross Section signatures | [DynamicRCS Guide](DynamicRCS) |
-| **DynamicIR** | Dual-band MWIR/LWIR thermal signatures, seekers, and DIRCM | [DynamicIR Guide](DynamicIR) |
-| **CEC** | 4-tier datalink sharing, realistic horizons, 1-hop relay, and battle-damage degradation | [CEC Guide](CEC) |
-| **DynamicEW** | Directional jamming, anti-jam comms relay, counter-ARM, Auto-EW Crew, passive ESM, and live ELINT | [DynamicEW Guide](DynamicEW) |
-| **Seeker** | RF look-down clutter, Doppler notch, multipath, blind 3D INS coast, and physical chaff & active RF decoys | [Seeker Guide](Seeker) |
-| **Radar** | Look-down clutter, Doppler notch, multipath, weather, FCR coast memory, array scan loss, scan cadence, and cone of silence | [Radar Guide](Radar) |
+| **DynamicRCS** | Live 3D aspect RCS, external stores, weapon-bay blooms, missile plumes, stealth warships, and battle-damage spikes | [DynamicRCS Guide](DynamicRCS) |
+| **DynamicIR** | Dual-band MWIR/LWIR target thermal signatures, afterburner inertia, ship propulsion & fire beacons, sunlit sea glint, and extended IRST/FLIR | [DynamicIR Guide](DynamicIR) |
+| **CEC** | 4-tier networked datalink sharing, per-standard horizons, 1-hop OTH relay, progressive radar battle-damage degradation, and repair recovery | [CEC Guide](CEC) |
+| **DynamicEW** | Directional jamming, finite band power, terminal burn-through & deception, RWR/ESM/MAWS warning overhaul (2D map cones + tones), Counter-ARM, Auto-EW Crew, Compass Call C2 attack, comms relay, and live ELINT | [DynamicEW Guide](DynamicEW) |
+| **Radar** | 1,254 pre-classified radars; look-down & sea clutter, Doppler notch, multipath, weather, FCR coast memory, planar array scan loss, scan cadence, zenith blind cones, track uncertainty, true 2D altitude blindness, live Sensor Info, and 3D passive chaff clutter | [Radar Guide](Radar) |
+| **Seeker** | Unified zero-dice **RF**, **Optical (TV/EO & Laser)**, and **IR/IIR** missile seekers, blind 3D INS coast, physical chaff/flares/Nulka, and active closed-loop laser DIRCM | [Seeker Guide](Seeker) |
+| **CIC** | Honest OODA loop tied to live CEC tier & damage, observable threat perception (no psychic seeker peeking), CPA priority sorting, separate non-air surface/subsurface orient lane, live OODA board badges, and save/load persistence | [CIC Guide](CIC) |
 
 ---
 
-[← Back to Docs Index](Home) · [Getting Started](Getting-Started)
+[← Back to Wiki Home](Home) · [Getting Started](Getting-Started)

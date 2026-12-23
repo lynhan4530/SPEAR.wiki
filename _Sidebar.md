@@ -15,7 +15,7 @@
 - [Afterburner & Thermal Inertia](IR-Afterburner-and-Thermal-Inertia)
 - [Warships, Fires & Helicopters](IR-Warships-Fires-and-Helicopters)
 - [Extended IRST & FLIR](IR-Extended-IRST-and-FLIR)
-- [Seekers, Flares & DIRCM](IR-Seekers-Flares-and-DIRCM)
+- [Thermal Feed & DIRCM Hardware](IR-Seekers-Flares-and-DIRCM)
 - [Weather, Glint & Sun](IR-Weather-Sea-Glint-and-Sun)
 
 **[CEC](CEC)**
@@ -34,18 +34,27 @@
 - [Compass Call](EW-Compass-Call)
 - [Comms Relay](EW-Comms-Relay)
 - [ELINT & ESM](EW-ELINT-and-ESM)
-
-**[Seeker](Seeker)**
-- [RF Propagation](Seeker-RF-Propagation)
-- [Kinematics, INS & BOL](Seeker-Kinematics-INS-and-BOL)
-- [Physical Chaff](Seeker-Physical-Chaff)
+- [RWR & Missile Warnings](EW-RWR-and-Missile-Warnings)
 
 **[Radar](Radar)**
 - [Propagation & Weather](Radar-Propagation-and-Weather)
 - [Antenna & Scan](Radar-Antenna-and-Scan)
 - [Tracking & Sensor Info](Radar-Tracking-and-Sensor-Info)
+- [Passive Chaff Clutter](Radar-Passive-Chaff-Clutter)
+
+**[Seeker](Seeker)**
+- [RF Propagation](Seeker-RF-Propagation)
+- [Kinematics, INS & BOL](Seeker-Kinematics-INS-and-BOL)
+- [Physical Chaff](Seeker-Physical-Chaff)
+- [Optical (TV/EO & Laser)](Seeker-Optical-TV-and-Laser)
+- [IR/IIR Seekers & DIRCM](Seeker-IR-and-IIR-Seekers)
+
+**[CIC](CIC)**
+- [Datalink Tiers & Damage](CIC-Datalink-Tiers-and-Battle-Damage)
+- [Threats & Surface Lane](CIC-Threat-Perception-and-Surface-Lane)
+- [Save/Load & OODA Board](CIC-Save-Load-and-OODA-Board)
 
 ---
-- [GitHub Repo](https://github.com/lynhan4530/SPEAR)
+- [GitHub Repo & Roadmap](https://github.com/lynhan4530/SPEAR)
 - [Changelog](https://github.com/lynhan4530/SPEAR/blob/main/CHANGELOG.md)
 - [Internal Docs](https://github.com/lynhan4530/SPEAR/blob/main/docs/README.md)
