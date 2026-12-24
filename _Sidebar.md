@@ -26,7 +26,11 @@
 - [Equipment Diagnostics](CEC-Equipment-Diagnostics)
 
 **[DynamicEW](DynamicEW)**
-- [EW Panel & Racetrack Guide](EW-Panel-Guide)
+- [EW Panel User Manual](EW-Panel-Guide)
+  - [Ch. 1: Radar & Emitters](EW-Panel-Radar-and-Emitters)
+  - [Ch. 2: Focused Band & Surge](EW-Panel-Focused-Band-and-Surge)
+  - [Ch. 3: Racetrack Orbits](EW-Panel-Racetrack-Orbits)
+  - [Ch. 4: Tools & Coordination](EW-Panel-Tools-and-Coordination)
 - [Directional Jamming & Eras](EW-Directional-Jamming-and-Eras)
 - [Terminal Defense & Escorts](EW-Terminal-Defense-and-Escorts)
 - [Airborne Power, 3D & Coop](EW-Airborne-Power-3D-and-Coop)

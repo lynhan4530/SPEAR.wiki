@@ -6,7 +6,11 @@ Everything in DynamicEW runs symmetrically for both player and AI forces using o
 
 ## Features
 
-- **Electronic Warfare panel & racetrack controls** — Full walkthrough of the EW tab: Task Group/Airborne rosters, Emitter Power, Radar Posture, Focused Band power splits, Pod Strategy, Surge, Racetrack Orbit patterns & anchor modes, Map Layers, and the right-click Racetrack menu. → [EW Panel & Racetrack Guide](EW-Panel-Guide)
+- **Electronic Warfare panel user manual** — Illustrated walkthrough of the EW tab and all controls (`EMCON`, `Stealth`/`Balanced`/`Burn-Through`, `Focused Band`, `Pod Strategy`, `SURGE`, `Racetrack Orbit`, `ELINT`, `3D Profile`, `Shot Caller`, and `Counter-ARM`). → [EW Panel User Manual](EW-Panel-Guide)
+  - [Ch. 1 — Emitter Power, Radar Posture & Map Overlay](EW-Panel-Radar-and-Emitters)
+  - [Ch. 2 — Jammer Power Split, Focused Band & Surge](EW-Panel-Focused-Band-and-Surge)
+  - [Ch. 3 — Racetrack Orbit Patterns & Anchor Modes](EW-Panel-Racetrack-Orbits)
+  - [Ch. 4 — 3D Profile, ELINT, Map Layers & Coordination](EW-Panel-Tools-and-Coordination)
 - **Directional jamming & era separation** — Focused mainlobe/sidelobe beams, finite transmitter power split across bands, friendly co-band EMI, LPI/Balanced/Burn-Through radar postures, and Cold War vs. AESA resistance. → [Directional Jamming & Eras](EW-Directional-Jamming-and-Eras)
 - **Terminal missile defense & escort bubbles** — Continuous burn-through, wide-miss soft-kills, unified jammer + chaff seduction, escort cover bubbles, thermal Jammer Surge, and multi-salvo channel saturation. → [Terminal Defense & Escorts](EW-Terminal-Defense-and-Escorts)
 - **Airborne power, 3D cones & cooperative EW** — Ram-air turbine speed scaling, fuel drag, shared fighter electrical buses, overhead cones of silence, bank masking, multi-beam AESA splits, Racetrack Orbits, and Shot Caller coordination. → [Airborne Power, 3D & Co-op](EW-Airborne-Power-3D-and-Coop)

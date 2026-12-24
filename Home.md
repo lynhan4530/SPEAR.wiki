@@ -9,7 +9,7 @@ Every feature below has its own dedicated guide covering **what vanilla *Sea Pow
 - [Getting Started](Getting-Started) — Installation, load order, mod compatibility (Standalones & DCM), hotkeys, and settings
 - [Pillars Overview](Pillars-Overview) — Quick summary of all 7 active SPEAR modules
 
-## All Feature Guides (40 Pages Across 7 Modules + Unit Reference)
+## All Feature Guides (44 Pages Across 7 Modules + Unit Reference)
 
 ### [DynamicRCS](DynamicRCS) — Radar Signatures (5)
 - [External Stores & Loadouts](RCS-External-Stores-and-Loadouts)
@@ -32,8 +32,12 @@ Every feature below has its own dedicated guide covering **what vanilla *Sea Pow
 - [Repair Recovery](CEC-Repair-Recovery)
 - [Equipment Diagnostics Panel](CEC-Equipment-Diagnostics)
 
-### [DynamicEW](DynamicEW) — Electronic Warfare, RWR & ELINT (10)
-- [Using the Electronic Warfare Panel & Racetrack Controls](EW-Panel-Guide)
+### [DynamicEW](DynamicEW) — Electronic Warfare, RWR & ELINT (14)
+- [EW Panel User Manual (Illustrated Hub)](EW-Panel-Guide)
+  - [Ch. 1 — Emitter Power, Radar Posture & Map Overlay](EW-Panel-Radar-and-Emitters)
+  - [Ch. 2 — Jammer Power Split, Focused Band & Surge](EW-Panel-Focused-Band-and-Surge)
+  - [Ch. 3 — Racetrack Orbit Patterns & Anchor Modes](EW-Panel-Racetrack-Orbits)
+  - [Ch. 4 — 3D Profile, ELINT, Map Layers & Coordination](EW-Panel-Tools-and-Coordination)
 - [Directional Jamming & Era Separation](EW-Directional-Jamming-and-Eras)
 - [Terminal Missile Defense & Escort Bubbles](EW-Terminal-Defense-and-Escorts)
 - [Airborne Power, 3D Cones & Cooperative EW](EW-Airborne-Power-3D-and-Coop)
