@@ -26,6 +26,7 @@
 - [Equipment Diagnostics](CEC-Equipment-Diagnostics)
 
 **[DynamicEW](DynamicEW)**
+- [EW Panel & Racetrack Guide](EW-Panel-Guide)
 - [Directional Jamming & Eras](EW-Directional-Jamming-and-Eras)
 - [Terminal Defense & Escorts](EW-Terminal-Defense-and-Escorts)
 - [Airborne Power, 3D & Coop](EW-Airborne-Power-3D-and-Coop)

@@ -9,7 +9,7 @@ Every feature below has its own dedicated guide covering **what vanilla *Sea Pow
 - [Getting Started](Getting-Started) — Installation, load order, mod compatibility (Standalones & DCM), hotkeys, and settings
 - [Pillars Overview](Pillars-Overview) — Quick summary of all 7 active SPEAR modules
 
-## All Feature Guides (39 Pages Across 7 Modules + Unit Reference)
+## All Feature Guides (40 Pages Across 7 Modules + Unit Reference)
 
 ### [DynamicRCS](DynamicRCS) — Radar Signatures (5)
 - [External Stores & Loadouts](RCS-External-Stores-and-Loadouts)
@@ -32,7 +32,8 @@ Every feature below has its own dedicated guide covering **what vanilla *Sea Pow
 - [Repair Recovery](CEC-Repair-Recovery)
 - [Equipment Diagnostics Panel](CEC-Equipment-Diagnostics)
 
-### [DynamicEW](DynamicEW) — Electronic Warfare, RWR & ELINT (9)
+### [DynamicEW](DynamicEW) — Electronic Warfare, RWR & ELINT (10)
+- [Using the Electronic Warfare Panel & Racetrack Controls](EW-Panel-Guide)
 - [Directional Jamming & Era Separation](EW-Directional-Jamming-and-Eras)
 - [Terminal Missile Defense & Escort Bubbles](EW-Terminal-Defense-and-Escorts)
 - [Airborne Power, 3D Cones & Cooperative EW](EW-Airborne-Power-3D-and-Coop)
