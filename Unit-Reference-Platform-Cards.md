@@ -23,7 +23,11 @@ Real-world naval reference books (such as *Jane's Fighting Ships* and *All the W
 SPEAR reads the same live catalogs used during combat rather than inventing separate reference numbers:
 
 - **Aircraft RCS (`m²`):** Starts from the airframe's clean nose and broadside baseline (`m²`) and adds external store deltas (`Nose` and `Beam`) for every resolved external store in the selected loadout:
-  $$\text{RCS}_{\text{loaded}} = \text{RCS}_{\text{clean}} + \sum_{i} \text{StoreRCS}_i \times \text{Qty}_i$$
+
+  ```math
+  \text{RCS}_{\text{loaded}} = \text{RCS}_{\text{clean}} + \sum_{i} \text{StoreRCS}_i \times \text{Qty}_i
+  ```
+
   For stealth airframes carrying internal-bay ordnance, only external tanks and pods are added to the clean baseline.
 - **Surface vessel & submarine RCS (`m²`):** Shows broadside beam RCS and bow RCS (applying SPEAR's curated bow-to-beam ratio when hull areas are missing or unrealistically equal in vanilla data).
 - **Capability tiers:**
