@@ -9,7 +9,7 @@ Every feature below has its own dedicated guide covering **what vanilla *Sea Pow
 - [Getting Started](Getting-Started) — Installation, load order, mod compatibility (Standalones & DCM), hotkeys, and settings
 - [Pillars Overview](Pillars-Overview) — Quick summary of all 7 active SPEAR modules
 
-## All Feature Guides (36 Pages Across 7 Modules)
+## All Feature Guides (39 Pages Across 7 Modules + Unit Reference)
 
 ### [DynamicRCS](DynamicRCS) — Radar Signatures (5)
 - [External Stores & Loadouts](RCS-External-Stores-and-Loadouts)
@@ -60,6 +60,11 @@ Every feature below has its own dedicated guide covering **what vanilla *Sea Pow
 - [Datalink Tiers, Battle Damage & EW Disruption](CIC-Datalink-Tiers-and-Battle-Damage)
 - [Observable Threat Perception & Surface Orient Lane](CIC-Threat-Perception-and-Surface-Lane)
 - [Save/Load Persistence & Live OODA Board](CIC-Save-Load-and-OODA-Board)
+
+### [Unit Reference](Unit-Reference) — Native Encyclopedia & Sensor Info Stat Cards (3)
+- [Platform Stat Cards & Loadout-Reactive Signatures](Unit-Reference-Platform-Cards)
+- [Weapon & Missile Guidance Templates](Unit-Reference-Weapon-Templates)
+- [Sensor Reference & Live In-Mission Sensor Info](Unit-Reference-Sensor-Info)
 
 ## Repository & Technical Reference
 

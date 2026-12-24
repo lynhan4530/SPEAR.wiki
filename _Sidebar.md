@@ -54,6 +54,11 @@
 - [Threats & Surface Lane](CIC-Threat-Perception-and-Surface-Lane)
 - [Save/Load & OODA Board](CIC-Save-Load-and-OODA-Board)
 
+**[Unit Reference](Unit-Reference)**
+- [Platform Stat Cards](Unit-Reference-Platform-Cards)
+- [Weapon Templates](Unit-Reference-Weapon-Templates)
+- [Sensor Reference & Info](Unit-Reference-Sensor-Info)
+
 ---
 - [GitHub Repo & Roadmap](https://github.com/lynhan4530/SPEAR)
 - [Changelog](https://github.com/lynhan4530/SPEAR/blob/main/CHANGELOG.md)

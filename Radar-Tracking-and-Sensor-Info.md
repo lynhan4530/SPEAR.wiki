@@ -123,7 +123,7 @@ Consider a classic `Mech2D` air-search radar ($`\text{BW}_{\text{eff}} = 1.8^\ci
 ### Scope Limits & Roadmap Notes
 
 - Realistic uncertainty never blocks valid fire orders — ships and AI engage cleanly whenever they hold a valid radar track, while tighter sensors and FCR locks reward you with cleaner tracks and sharper missile uplinks.
-- Full encyclopedia stat cards inside *Sea Power*'s **Unit Reference** tab (unifying Radar, CEC, RCS, IR/DIRCM, EW, and Seeker cards) are planned for **Stage 4** of SPEAR.
+- Full encyclopedia stat cards inside *Sea Power*'s **Unit Reference**, **Sensor Reference**, and **Weapon Reference** popups (unifying Radar, CEC, RCS, IR/DIRCM, EW, Seeker, and CIC cards) are now live — see the **[Unit Reference Guide](Unit-Reference)**.
 
 ## In-Game Screenshots
 
