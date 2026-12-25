@@ -36,7 +36,8 @@ Each active RF missile seeker falls into one of four calibrated tiers *(Gameplay
 
 - **Active envelope:** Starts at **4.8 nmi** for ships (**4.0 nmi** for aircraft).
 - **Burn-through floor:** **0.35 nmi** standard (**0.245 nmi** for AESA jammers).
-- **Wide-miss deflection:** **215–440 m** miss distance on ships (**115–320 m** on aircraft) with no magic loop-back re-attacks.
+- **Wide-miss deflection:** **215–440 m** miss distance on ships (**115–320 m** on aircraft) with no magic loop-back re-attacks, distributed across both flanks with natural per-missile spread (`0.85×–1.35×`) and range-scaled pull duration (`3.2 s` outside `2.2 nmi`, `1.4 s` close-in).
+- **Passive HOJ isolation & surface wander:** Dual-mode anti-ship missiles homing passively on a jammer pause active-radar gate pull-off until burn-through and ride the jammer bearing smoothly (surface lateral wander `0.18 rad/s`) instead of S-turning outside their turning radius.
 - **Defensive EMCON shutoff delay:** After the last inbound threat clears, defensive ECM stays energized for **6.0 s** before cleanly shutting down.
 - **Solo soft-kill benchmarks** *(4.8 nmi, no chaff, **Gameplay Estimate**)*:
 
@@ -74,7 +75,7 @@ DynamicEW couples directly with **[Seeker — Physical Chaff](Seeker-Physical-Ch
 | **Spot / Deceptive** | 45 s | 35 s | **2** |
 | **AESA** | 65 s | 22 s | **4–6** |
 
-- **Salvo saturation factor:** $`\min(1, \text{channels} / \text{missiles})`$.
+- **Salvo saturation factor:** $`\min(1, \text{channels} / \text{missiles})`$ (tracks massed saturation raids well past 16 missiles without capping; modern suites like Type 055's `RJZ-XXX_DECM` model 6 simultaneous Multi-Beam AESA channels).
 
 ### Worked Example — 8-Missile Salvo vs. a 2-Channel Ship
 
