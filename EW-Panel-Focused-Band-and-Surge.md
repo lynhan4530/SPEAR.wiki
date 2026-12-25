@@ -54,36 +54,36 @@ For a jammer covering `totalActiveBands` bands with `effSim` simultaneous transm
 
 ## What to Expect In-Game
 
-### 1. `EA MISSION MODE` *(Compass Call / C2 Attack Aircraft Only)*
-- **`C2 Attack`** *(amber)* — 100% power against enemy command-and-control/datalinks (radar jamming inactive).
-- **`Hybrid`** — Splits power between C2 disruption and radar jamming.
-- **`Radar EA`** — Standard radar jamming across all bands.
+### 1. `EA Mode` *(Compass Call / C2 Attack Aircraft Only)*
+- **`C2`** *(purple)* — 100% power against enemy command-and-control/datalinks (radar jamming inactive).
+- **`MIX`** — Splits power between C2 disruption and radar jamming.
+- **`RDR`** — Standard radar jamming across all bands.
 - See [Compass Call C2 Attack](EW-Compass-Call) for full details.
 
 ### 2. Pod Strategy *(Airborne Offensive Jammers & Multi-Beam AESA)*
-- **`Auto Split`** *(cyan)* — Assigns spare pods or virtual AESA beams to off-axis SAM/FCR threats (up to **3** beams on AESA pods: `100%` / `38%` / `22%` per beam).
-- **`Full Corridor`** *(purple)* — Locks every pod/beam onto the primary bearing for max burn-through suppression.
-- **`Eco Loiter`** *(teal, aircraft only)* — Throttles jammer to **65%** (`+3%` fuel drag, quieter ESM) for long patrols.
+- **`SPLIT`** *(cyan)* — Assigns spare pods or virtual AESA beams to off-axis SAM/FCR threats (up to **3** beams on AESA pods: `100%` / `38%` / `22%` per beam).
+- **`CORR`** *(purple)* — Locks every pod/beam onto the primary bearing for max burn-through suppression.
+- **`ECO`** *(teal, aircraft only)* — Throttles jammer to **65%** (`+3%` fuel drag, quieter ESM) for long patrols.
 
-### 3. `Wide Coverage` vs. `Focused Band`
-- Click **`Focused Band`** to reveal the 4 **`Priority Band:`** buttons:
-  - **`Auto`** — Automatically senses enemy radars painting your package (SAM Fire Control & Seekers first, then Search).
-  - **`Search`** — VHF / UHF / L / S early-warning and air-search radars.
-  - **`Fire Ctrl`** — C / X ship and SAM fire-control tracking radars.
-  - **`Seekers`** — X / Ku / K / Ka active radar missile seekers.
-- The 3 live bars (**`Air Search (Low/Mid)`**, **`Fire Control (High)`**, **`Missile Seekers (Ku/X)`**) immediately reflect your split.
+### 3. `WIDE` vs. `SPOT`
+- Click **`SPOT`** to activate the 4 priority-band buttons:
+  - **`AUTO`** — Automatically senses enemy radars painting your package (SAM Fire Control & Seekers first, then Search).
+  - **`AIR`** — VHF / UHF / L / S early-warning and air-search radars.
+  - **`FC`** — C / X ship and SAM fire-control tracking radars.
+  - **`SEEK`** — X / Ku / K / Ka active radar missile seekers.
+- The 3 live bars (**`AIR`**, **`FC`**, **`SEEK`**) immediately reflect your split.
 
-### 4. `SURGE` & `Thermal Load`
-- Requires an active offensive/universal jam order *(otherwise button reads `SURGE (JAM FIRST)`)*.
-- Click **`SURGE: OFF`** → turns amber **`SURGING!`**. Toggle off early before **`Thermal Load`** hits **100%** to avoid the red **`COOLING`** lockout (clears at **35%** heat).
+### 4. `SURGE` & `HEAT` Bar
+- Requires an active offensive/universal jam order *(disabled until jamming is active)*.
+- Click **`SURGE`** to overdrive output. Toggle off early before **`HEAT`** hits **100%** to avoid the red **`COOL`** lockout (clears at **35%** heat).
 
-### 5. Live Telemetry & DECM Channels
-- **Offensive/Universal jammers** show active pod splits (`Corridor` vs `Auto-Secondary`), **`Active Beams: X/3`** (Multi-Beam AESA), **`Escort Bubble`** range & screened friendlies, **`Active Threat Bands`**, and airborne **`RAT % | Fuel +% | Alt Cool | Bus | Bank`** *(hover for breakdown)*.
-- **Defensive ECM units** show deception %, bands, and live **`DECM Channels: X / Y`** saturation.
+### 5. Live Telemetry & `DECM` Channels
+- **Offensive/Universal jammers** show active pod splits (`POD X/Y | COR X`), **`ESC`** escort bubble range & screened friendlies, and airborne **`RAT % | QUIET BUS | LVL | THR`** *(hover pills for breakdown)*.
+- **Defensive ECM units** show deception %, **`0/Y RDY`** ready channels, and saturation %.
 
 ## In-Game Screenshots
 
-*This chapter includes the live `EA-37B` Compass Call crop inside `Figure 4`. Future update: add a live `Focused Band → Fire Ctrl` + active amber `SURGING!` screenshot.*
+*This chapter includes the live `EA-37B` Compass Call crop inside `Figure 4`. For a live view of the new docked **`EW`** console, see [EW Panel User Manual](EW-Panel-Guide).*
 <!-- Future screenshot: ew-panel-focused-band-surging.png -->
 
 ---

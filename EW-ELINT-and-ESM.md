@@ -65,8 +65,11 @@ And if two friendly ships sit **`40 nmi`** apart catching that jammer at a **`30
 
 ## What to Expect In-Game
 
-- **Passive Intercepts Card** *(select friendly unit → **Radio Routine → Electronic Warfare**)*: Shows your receiver tier, active emitter count, warning counts, and look-through state (or **`Receiver inactive`** if receivers are off/damaged).
-- **Live `ELINT` Window** *(click **`ELINT`** beside **`3D Profile`**)*:
+- **Open via the right-edge `ELINT` rail tab** *(or **Radio Routine → ELINT Intercepts**, or click the `ESM N →` pill inside the **`EW`** drawer)*. Click **`POP OUT`** to float **`ELINT`** as a native draggable/resizable *Sea Power* window, or **`DOCK`** to return it to the rail.
+
+![Docked ELINT Drawer — Live 14-Row Intercept Table](images/ew/ew-drawer-elint-live.png)
+
+*Live `ELINT` right-edge drawer on `VAQ-138` showing `LIVE | HIST | ALL | ALRT`, receiver summary pill, 4-bar signal meters, and `POP OUT`.*
 
 | Column | What It Shows |
 | --- | --- |
@@ -77,10 +80,10 @@ And if two friendly ships sit **`40 nmi`** apart catching that jammer at a **`30
 | **Position** | Bearing-only strobe or shared triangulated fix. |
 
 - **Filters, Journal & Notes:**
-  - Switch between **`Live`**, **`History`** *(frozen silent snapshots—never updated by hidden world changes)*, and **`All`**.
-  - Click **`Warnings only`** to isolate **`LOCK`** and **`LAUNCH`** threats (`Show all` restores everything).
-  - Click any row to open its timeline, **`Pin / Unpin`** priority emitters, and add a **`Personal label`** or **`My note`** (e.g., *"Likely Slava main radar"*).
-  - Drag the lower-right corner to resize (**double-click** to reset); **`ELINT`** and **`3D Profile`** automatically tile side-by-side.
+  - Switch between **`LIVE`**, **`HIST`** *(frozen silent snapshots—never updated by hidden world changes)*, and **`ALL`**.
+  - Click **`ALRT`** to isolate **`LOCK`**, **`LAUNCH`**, **`PITBULL`**, and **`MAWS`** threats.
+  - Click any row to open its timeline, **`Pin / Unpin`** priority emitters, and add a **`Personal label`** or **`My note`** (e.g., *"Likely Slava main radar"* — game hotkeys automatically mute while typing).
+  - Click **`POP OUT`** to drag and resize **`ELINT`** freely alongside **`EW`** or **`3D`**, and **`DOCK`** (or click the highlighted **`ELINT`** rail tab) to return it to the right scroll rail.
 - **Look-through mode:** **`Continuous`** *(default)* never interrupts jamming; **`Auto`** pauses non-Wideband jamming for **`1.5 s`** every **`12 s`** so your unit listens cleanly through self-interference.
 - **Edge cases:** Idle relays (`0` active links) and analog receivers against relays stay completely silent.
 

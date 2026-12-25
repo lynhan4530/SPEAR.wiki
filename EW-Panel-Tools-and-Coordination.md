@@ -1,6 +1,6 @@
 # EW Panel Ch. 4 — 3D Profile, ELINT, Map Layers & Coordination
 
-How to use the pop-out **`ELINT`** and **`3D EW Elevation Profile`** windows, **`Passive intercepts`**, **`TACTICAL MAP LAYERS`**, **`COOPERATIVE SHOT CALLER`**, **`COUNTER-ARM DOCTRINE`**, and the **`Fleet Default`** footer.
+How to use the dockable **`3D`** and **`ELINT`** rail tabs (each pop-outable into a native resizable *Sea Power* window), **`DEFENSE & ESM`**, **`MAP OVERLAY`**, and the **`⚙` Gear Hub** (Fleet Policy, Group Quick Actions, Auto-EW Crew, Cooperative Shot Caller, and Task Group roster).
 
 *← [Ch. 3 — Racetrack Orbits](EW-Panel-Racetrack-Orbits) · [EW Panel User Manual](EW-Panel-Guide)*
 
@@ -22,47 +22,53 @@ Vanilla *Sea Power* gives instant omniscient radar names with zero passive class
 - **Shot Caller deconfliction `[Gameplay Estimate]`:** Splits uncovered threat bearings separated by **`≥ 15°`**, and separates bands when shipboard backlobe EMI occurs within **`≤ 3.5 nmi`**.
 - **Counter-ARM 2-site Blinking:** Partners must be **`0.25–8 nmi`** apart; swaps transmit/dark cycles every **`14–18 s`** (with **`4–10 s`** human CIC reaction delay on Auto-Shutoff).
 
-![Pop-Out EW Tools — Live ELINT Window & 3D EW Elevation Profile](images/ew/ew-tools-elint-3d-annotated.png)
+![Docked ELINT Drawer — Live 14-Row Intercept Table](images/ew/ew-drawer-elint-live.png)
 
-*Figure 7 — Live `VAQ-138` pop-out tools: **`ELINT`** window (**①–③**) and **`3D EW Elevation Profile`** (**④–⑥**).*
+*Figure 9 — Live **`ELINT`** right-edge drawer on `VAQ-138` showing `LIVE | HIST | ALL | ALRT`, receiver summary pill, 4-bar signal strength meters, and **`POP OUT`**.*
+
+![Popped-Out 3D Elevation Profile — EA-6B VAQ-138 Belly Cone of Silence](images/ew/ew-drawer-3d-pinned.png)
+
+*Figure 10 — **`3D`** popped out as a native draggable/resizable *Sea Power* window (`DOCK` returns it to the rail), displaying `VAQ-138`'s green Belly Cone of Silence (`3.9 nm Ground Radius, 0% EMI`).*
+
+![Docked 3D Elevation Profile — CG-47 Ticonderoga Horizon Curve](images/ew/ew-drawer-3d-docked.png)
+
+*Figure 11 — Docked **`3D`** drawer on `CG-47 Ticonderoga` showing the 4/3 Earth radar horizon curve, **`AUTO`** + `RANGE` slider (`25–300 nm`), and 3-cell telemetry strip.*
 
 ---
 
 ## What to Expect In-Game
 
-### 1. `ELINT` Window *(Header → `ELINT`)*
-- **① Filters:** **`Live`** (active emitters), **`History`** (mission log), **`All`**, and **`Warnings only`** (`LOCK` / `LAUNCH`).
-- **② Receiver Header:** Receiver tier, live **`Look-through %`**, active emitter count, and live warning counts.
-- **③ Progressive Classification Table:** Advances from `Unknown radar (12% → 77%)` to `Known` (e.g., *Top Steer*, *Top Pair*) with `Bearing`, `Band`, `State`, `Strength`, and triangulation status. Click any row for its timeline and custom pins, labels, or notes. See [ELINT & ESM](EW-ELINT-and-ESM).
+### 1. `ELINT` Rail Tab *(or `Radio Routine → ELINT Intercepts`)*
+- Default **`740 px`** wide (min `520 px` with horizontal scrolling), **`460 px`** tall when docked. Click **`POP OUT`** to detach into a native resizable window; **`DOCK`** returns it to the rail.
+- **Filters:** **`LIVE`** (active emitters), **`HIST`** (silent mission log), **`ALL`**, and **`ALRT`** (`LOCK` / `LAUNCH` / `PITBULL` / `MAWS` threats only).
+- **7-Column Table:** `Emitter | ID | Brg | Bnd | St | Sig | Fix` with 4-bar signal meters, tone-coded state pills, and a green target icon on triangulated fixes.
+- **Timeline & Notes:** Click any row to expand its event timeline, **`Pin / Unpin`**, **`Personal label`**, and **`My note`** (game hotkeys are automatically muted while typing). See [ELINT & ESM](EW-ELINT-and-ESM).
 
-### 2. `3D EW Elevation Profile` *(Header → `3D Profile`)*
-- **④ Escort Screen Bubble:** Side-view vertical slice (**`ENEMY`** left, **`FRIENDLY`** right) showing up to 3 active beams when jamming.
-- **⑤ Belly Cone of Silence:** Green cone beneath the aircraft showing exact ground radius with **`0% EMI`**.
-- **⑥ `Auto` / Manual Range Slider:** Zooms between close escort bubbles and long standoff corridors.
+### 2. `3D` Rail Tab *(or `Radio Routine → 3D Elevation Profile`)*
+- Default **`648 px`** wide, auto-fitted height. Click **`POP OUT`** to float **`3D`** alongside **`EW`** or **`ELINT`**.
+- Shows **`HOSTILE`** (left) vs. **`OWN`** (right), 4/3 Earth radar horizon, active radar/jammer beams, belly cones of silence (`0% EMI`), **`AUTO`** / manual range slider (`25–300 nm`), and 3 summary cells (**`STATUS`**, **`ENVELOPE`**, **`GEOMETRY`**).
+- Strictly friendly-only: selecting a hostile unit shows a clean placeholder without exposing enemy equipment.
 
-### 3. `Passive intercepts` Card *(Left Column)*
-- Displays receiver tier, lowest look-through across monitored bands, and up to **4** platform groups (live first).
-- **`Look-through`** toggles **Continuous** (uninterrupted jamming) vs. **Auto** (briefly pauses jamming to listen).
-- **`Intercept details`** expands individual jammer observation progress percentages.
+### 3. `DEFENSE & ESM` Section *(Inside `EW` Drawer)*
+- **Counter-ARM Row** *(eligible land SAMs & ground radars)*: **`GRP`** toggle (applies to allied sites within `8 nmi`) + icon segmented **Off / Auto-Shutoff / Blinking**. See [Counter-ARM](EW-Counter-ARM).
+- **ESM Row:** Clickable live threat pill (e.g., **`ESM 14 →`** jumps straight to the **`ELINT`** tab!) + **`LT`** look-through toggle (**Continuous** vs. **Auto**).
 
-### 4. `TACTICAL MAP LAYERS` Card *(Right Column)*
-Toggle any of the 4 map layers individually:
-- **`Effective Radar Coverage`** · **`Enemy ESM Exposure Ring`** · **`Active Jammer Beams & Halo`** · **`Escort Cover Bubbles`**
-- **`Map Overlay Scope:`** **`Ship`** *(selected unit only)* · **`Group`** *(this task group)* · **`Fleet`** *(up to 16 friendly units)*.
+### 4. `MAP OVERLAY` Section *(Inside `EW` Drawer)*
+- **`MAP: ON/OFF`** + scope toggle (**`SHIP`** / **`GRP`** / **`FLT`**).
+- Layer chips: **`RDR`** (Radar Envelope & Burn-Through) · **`ESM`** (Enemy ESM Exposure) · **`JAM`** (Active Jammer Beams) · **`ESC`** (Escort Cover Bubbles) · **`FIX`** (Triangulation Strobes).
 
-### 5. Conditional Doctrine Cards
-- **`COOPERATIVE SHOT CALLER`** *(eligible EW flights & ship groups)* — Top-right **`Coord: ON/OFF`**, live member roster (`Lead`, `Flank Cover`, `Band Split`, `Outer Picket`, `Close Escort`, plus `▲ Tight Backlobe EMI` warnings), and **`Return Unit to Auto`** / **`Return Group to Auto`** buttons to clear `[MANUAL]` overrides.
-- **`COUNTER-ARM DOCTRINE`** *(land SAMs & ground radars)* — **`Off`**, **`Auto-Shutoff`**, or **`Blinking`**, plus **`Apply Nearby`** (applies to eligible allied sites within `8 nmi`). See [Counter-ARM](EW-Counter-ARM).
-
-### 6. Docked `Fleet Default` Footer
-Sets the global baseline for every friendly unit without a custom override:
-- **`Fleet Default:`** **`Stealth`** · **`Balanced`** · **`Burn-Through`**
-- **`Fleet Jammer:`** **`Wide`** · **`Focused`**
+### 5. `⚙` Gear Hub *(Header Icon Inside `EW` Drawer)*
+Click **`⚙`** in the **`EW`** header to toggle all fleet, group, and automation controls without cluttering the main console:
+- **Fleet Default Policy:** **`Stealth`** / **`Balanced`** / **`Burn-Through`**, **`Wide`** / **`Spot`**, and **Reset Fleet Policy**.
+- **Group Quick Actions:** **`EMCON`**, **`Stealth`**, **`Balanced`**, **`Burn`**.
+- **Auto-EW Crew:** Per-unit toggle, **`Apply Grp`**, and **`Unlock`**.
+- **Cooperative Shot Caller:** **`Coord: ON/OFF`**, **`Return Unit to Auto`** / **`Return Group to Auto`**, member role chips (`Lead`, `Flank Cover`, `Band Split`, `Outer Picket`, `Close Escort`, plus tight-formation EMI alerts).
+- **Task Group & Airborne EW Roster:** Click any friendly ship or EW aircraft chip to select it directly.
 
 ## In-Game Screenshots
 
-*This chapter includes annotated live captures of the `ELINT` and `3D EW Elevation Profile` windows (`Figure 7`). Future update: add a live `COOPERATIVE SHOT CALLER` + `COUNTER-ARM` card capture.*
-<!-- Future screenshot: ew-panel-shot-caller-counter-arm.png -->
+*This chapter includes live captures of **`ELINT`** (`Figure 9`), popped-out **`3D`** (`Figure 10`), and docked **`3D`** (`Figure 11`). Future update: add a live screenshot of the expanded **`⚙` Gear Hub** and **`ELINT`** row Timeline & Notes editor.*
+<!-- Future screenshot: ew-drawer-gear-hub.png -->
 
 ---
 

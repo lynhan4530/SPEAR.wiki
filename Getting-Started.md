@@ -51,7 +51,7 @@ SPEAR is a code mod for *Sea Power: Naval Combat in the Missile Age* and require
 | **Ctrl+Shift+F11** | Thermal / IRST Inspector |
 | **Ctrl+Shift+F12** | EW Diagnostics |
 | **Alt+E** (or bottom-right **EW** button) | Tactical Map EW Overlay |
-| **Radio Routine → Electronic Warfare** | Per-unit EW controls, Auto-EW Crew, 3D Profile & Live ELINT |
+| **Right-edge `EW · 3D · ELINT · ORBIT` rail** *(or Radio Routine → Electronic Warfare)* | Dockable EW console (`⚙` Gear hub), 3D Elevation Profile, Live ELINT, and aircraft Racetrack Orbits (`POP OUT` / `DOCK`) |
 
 ---
 

@@ -6,7 +6,7 @@ Everything in DynamicEW runs symmetrically for both player and AI forces using o
 
 ## Features
 
-- **Electronic Warfare panel user manual** — Illustrated walkthrough of the EW tab and all controls (`EMCON`, `Stealth`/`Balanced`/`Burn-Through`, `Focused Band`, `Pod Strategy`, `SURGE`, `Racetrack Orbit`, `ELINT`, `3D Profile`, `Shot Caller`, and `Counter-ARM`). → [EW Panel User Manual](EW-Panel-Guide)
+- **Electronic Warfare drawer user manual** — Illustrated walkthrough of the 4-tab right-edge rail (**`EW` · `3D` · `ELINT` · `ORBIT`**) and all controls (`EMCON`, `LPI`/`BAL`/`BURN`, `WIDE`/`SPOT`, `SPLIT`/`CORR`/`ECO`, `SURGE`, `ORBIT`, `ELINT`, `3D`, `Shot Caller`, and `Counter-ARM`). → [EW Panel User Manual](EW-Panel-Guide)
   - [Ch. 1 — Emitter Power, Radar Posture & Map Overlay](EW-Panel-Radar-and-Emitters)
   - [Ch. 2 — Jammer Power Split, Focused Band & Surge](EW-Panel-Focused-Band-and-Surge)
   - [Ch. 3 — Racetrack Orbit Patterns & Anchor Modes](EW-Panel-Racetrack-Orbits)
@@ -23,8 +23,9 @@ Everything in DynamicEW runs symmetrically for both player and AI forces using o
 
 ## Quick Controls
 
-- **Unit EW Controls:** Select a friendly unit → **Radio Routine → Electronic Warfare** (header buttons: **`Auto-EW`**, **`Apply Grp`**, **`Unlock`**, **`3D Profile`**, **`ELINT`**, and **`Map Overlay`**).
-- **Racetrack Orbit:** Right-click a friendly EW aircraft → **Racetrack Orbit ▸**.
+- **Unit EW Controls:** Click the right-edge **`EW`** rail tab (or **Radio Routine → Electronic Warfare**). Open **`⚙`** in the header for Fleet Default, Group Quick Actions, **Auto-EW** (`Apply Grp` / `Unlock`), **Shot Caller**, and Task Group roster.
+- **3D Profile & Live ELINT:** Click **`3D`** or **`ELINT`** on the right-edge rail (click **`POP OUT`** on any tab to float it as a draggable, resizable window; **`DOCK`** returns it to the rail).
+- **Racetrack Orbit:** Select any friendly aircraft and click **`ORBIT`** on the right-edge rail (or right-click → **Racetrack Orbit ▸**).
 - **Map EW Overlay:** Click the bottom-right **`EW`** button (turns amber **`EW !`** on tight-formation ship EMI) or press **`Alt+E`**.
 - **Diagnostics & Settings:** Press **`Ctrl+Shift+F12`** (or open **`F10 → Dynamic EW`**) for EW diagnostics, and **`Ctrl+Shift+F8`** (or **`F10 → SPEAR`**) for the main SPEAR menu.
 - **DCM / Pacific 2027 Coexistence:** Automatically yields macro jammer positioning and ON/OFF holds on DCM-managed units (`[EW.Compatibility] YieldJammerControlToDcm = true`) while keeping all SPEAR EW physics, Surge, C2 Attack, and ELINT active.

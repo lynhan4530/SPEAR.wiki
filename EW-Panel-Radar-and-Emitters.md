@@ -39,25 +39,23 @@ Modern phased-array (**PESA / AESA / LPI**) crews trade **detection range**, **o
 
 ## What to Expect In-Game
 
-### 1. Quick-Roster Bar (Top of Panel)
-- **Vessels (2+ ships):** Click any ship card to switch without hunting on the map. Each mini-card shows a status dot (green = clear, red = jammed, amber = EMCON), active mode (`EMCON` / `FIXED` / `STEALTH` / `BAL` / `BURN`), and **`A S J`** indicators (Air radar, Surface radar, Jammer). Use **`Group:`** (**`EMCON`**, **`Stealth`**, **`Balanced`**, **`Burn`**) to command the entire task group at once.
-- **Aircraft / Helicopters:** Shows your offensive EW aircraft (`JAM` / `ECO` / `CORR` / `EMCON` / `STBY` + live airspeed in **`kt`**).
+### 1. Task Group Quick-Roster & Group Actions *(Inside `⚙` Gear Hub)*
+- Click **`⚙`** in the **`EW`** drawer header to jump between friendly ships or offensive EW aircraft without hunting on the map, or command the entire task group at once with **`Group:`** (**`EMCON`**, **`Stealth`**, **`Balanced`**, **`Burn`**).
 
-### 2. `EMITTER POWER` Card
-- **`EMCON`** — Turns all radars and jammers OFF (also mutes `Relay`).
-- **`Air: ON/OFF`** & **`Surf: ON/OFF`** — Toggles all air-search or surface-search radars together.
-- **`Relay: ON (links/max)`** *(relay-capable units only)* — Works even while radar-silent! See [Comms Relay](EW-Comms-Relay).
-- **Individual Emitter Chips** — Click any chip (`Air`, `Surf`, `OECM`, `SSJ/DECM`, `DECM`) to flip just that single sensor or jammer ON/OFF.
+### 2. `RADAR & EMCON` Controls
+- **`EMCON`** — Turns all radars and jammers OFF (also mutes `RLY`).
+- **`AIR`** & **`SRF`** — Toggles all air-search or surface-search radars together.
+- **`RLY`** *(relay-capable units only; shows **`RLY EMC`** when silent)* — Works even while radar-silent! See [Comms Relay](EW-Comms-Relay).
+- **Individual Emitter Chips** — Click any chip (`[AIR]`, `[SRF]`, `[OECM]`, `[SSJ]`, `[DECM]`) to flip just that single sensor or jammer ON/OFF.
 
-### 3. `RADAR EMISSION POSTURE` & `Live Radar & Signature Impact`
-- Click **`Stealth`**, **`Balanced`**, or **`Burn-Through`** *(greyed out on mechanical rotating dishes, and `Burn-Through` locks out on fighters sharing a single electrical bus with an active jammer)*.
-- The 3 bars underneath (**`Jammed Corridor Detection`**, **`Off-Axis Flank Search`**, **`Enemy Passive ESM Risk`**) update instantly in nautical miles.
+### 3. Radar Posture & Live Impact Bars
+- Click **`LPI`**, **`BAL`**, or **`BURN`** *(greyed out on mechanical rotating dishes, and `BURN` locks out on fighters sharing a single electrical bus with an active jammer)*.
+- The 3 bars above (**`CORR`**, **`FLANK`**, **`ESM`**) update instantly in nautical miles.
 
-### 4. `Incoming Spectrum Picture`
-- Top-right badge: **`SPECTRUM CLEAR`** (green), **`JAMMED @ BBB°`** (red), or **`EMI @ BBB°`** (amber).
-- Shows hostile bearing & range loss (plus **`Sea-Level Look-Under`** when an airborne jammer is `≥ 3°` high), **Friendly Interference**, and **`Datalink / CEC`** status.
-- **Hover over `Datalink / CEC`** to see exact per-peer **Direct Clear**, **Relayed (1-Hop)**, and **Disrupted** lists!
-- Under enemy [Compass Call](EW-Compass-Call) jamming, a C2 disruption badge also appears here.
+### 4. Jamming Loss & `DL` Peer Datalink Pill
+- Top-right badge: **`CLEAR`** (green), live jamming loss % (red), or friendly EMI warning.
+- **Hover over the `DL` pill** to see exact per-peer **Direct Clear**, **Relayed (1-Hop)**, and **Disrupted** lists!
+- Under enemy [Compass Call](EW-Compass-Call) jamming, a C2 disruption badge also appears.
 
 ### 5. Reading the Tactical Map EW Overlay (`Alt+E` or Bottom-Right `EW`)
 
