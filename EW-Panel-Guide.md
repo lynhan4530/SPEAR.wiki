@@ -44,26 +44,28 @@ The old Unit Status EW tab and separate pop-up windows have been replaced by one
 
 ### Color Key
 
+All active switches and selected mode trays use one unified **vanilla *Sea Power* Sand** highlight so nothing competes for attention. Semantic colors are reserved strictly for live status and alerts:
+
 | Color | Meaning |
 | --- | --- |
-| **Light Ivory / Sand** | Selected mode or active toggle (`BAL`, `WIDE`, `EMCON`, `MAP: ON`, `WP`) |
-| **Cyan / Teal** | Active strategy / anchor / filter (`SPLIT`, `MAP`, `TRAIL`, `AUTO`, `SHIP`) |
-| **Green** | Healthy / active status (`CLEAR`, `ACTIVE`, `QUIET BUS`, 4-bar strong signal) |
-| **Amber** | Warning / armed / standby notice (`Radars OFF / EMCON`, `ECO`, `SURGING!`) |
-| **Red** | Overheat `COOLING`, hostile jamming badge, `LOCK` / `LAUNCH` / `PITBULL` alert, or `⏻` cancel |
-| **Purple** | Active `DECM` / `JAM` layer / `CORR` corridor / `C2` attack mode |
+| **Sand / Ivory** | Selected mode or active toggle (`WIDE`, `SPLIT`, `EMCON`, `AIR`, `SURF`, `BAL`, `RDR`, `POP OUT` popovers) |
+| **Green** | Healthy / active status (`● CLEAR`, `QUIET BUS`, `AUTO-EW`, `Tracked`, 4-bar strong signal) |
+| **Amber** | Caution / EMCON / armed notice (`● EMCON`, `● SURGING`, low `RAT`, bank masking) |
+| **Red** | Overheat `COOLING`, hostile jamming (`● JAM -X%`), `LOCK` / `LAUNCH` / `PITBULL` / `MAWS` alert |
+| **Purple** | Active offensive jamming readout / `THR` bands / jammer emitter LED pip |
 
 ---
 
-## EW Drawer Section Quick Reference
+## Drawer Header & Section Quick Reference
 
-All explanatory text lives inside **hover tooltips**—hover any button, chip, or pill for exact numbers and trade-offs.
+All explanatory text lives inside **hover tooltips**—hover any button, switch, or readout for exact numbers and trade-offs.
 
-- **Header **`⚙`** Gear Hub** — Fleet Default Policy (`Stealth / Balanced / Burn-Through`, `Wide / Spot`, Reset), Group Quick Actions (`EMCON / Stealth / Balanced / Burn`), **Auto-EW Crew** (`Auto-EW`, `Apply Grp`, `Unlock`), **Cooperative Shot Caller** (`Coord`, `Return Unit/Group to Auto`, member roles + EMI alerts), and clickable **Task Group / Airborne EW** quick-jump roster. → [Chapter 4](EW-Panel-Tools-and-Coordination)
-- **`JAMMERS / EA`** — `HEAT %` bar, **`WIDE | SPOT`**, **`SURGE`**, `AIR / FC / SEEK` power bars, airborne **`SPLIT | CORR | ECO`**, `POD` / `COR` / `ESC` / `RAT %` / `QUIET BUS` telemetry, `EA Mode` (`RDR | C2 | MIX` on C2 aircraft), and `DECM` salvo channels. → [Chapter 2](EW-Panel-Focused-Band-and-Surge)
-- **`RADAR & EMCON`** — `CLEAR` / live jamming loss pill, hoverable **`DL`** peer datalink pill, **`CORR / FLANK / ESM`** impact bars, **`EMCON | AIR | SRF | RLY`** (`RLY EMC` when eligible), **`LPI | BAL | BURN`** + `AUTO/MAN`, and individual emitter chips. → [Chapter 1](EW-Panel-Radar-and-Emitters)
-- **`DEFENSE & ESM`** — **Counter-ARM** (`GRP`, Off / Shutoff / Blink on eligible ground units), clickable **`ESM N →`** threat badge (jumps straight to **`ELINT`**), and **`LT`** look-through toggle. → [Chapter 4](EW-Panel-Tools-and-Coordination)
-- **`MAP OVERLAY`** — **`MAP: ON/OFF`**, scope **`SHIP | GRP | FLT`**, and **`RDR | ESM | JAM | ESC | FIX`** layer toggles. → [Chapter 4](EW-Panel-Tools-and-Coordination)
+- **Shared Header `Layers` (`ON`/`OFF`) Popover** — Available on **all 4 tabs**. Opens `SCOPE` (**`SHIP | GROUP | FLEET`**) and 5 LED push-keys (**`RDR | ESM | JAM | ESC | FIX`**) plus the **`OVERLAYS: ON/OFF`** master toggle. → [Chapter 4](EW-Panel-Tools-and-Coordination)
+- **Header **`⚙`** Gear Hub** *(on `EW` tab)* — Fleet Default Policy (`LPI / BAL / BURN`, `WIDE / SPOT`, `RESET`), Group Quick Actions, **Auto-EW Crew** (`AUTO: ON/OFF`, `Apply Grp`, `Unlock`), **Cooperative Shot Caller** (`COORD: ON/OFF`, `Unit Auto`, `Grp Auto`, member roles + EMI alerts), and clickable **Task Group / Airborne EW** quick-jump roster. → [Chapter 4](EW-Panel-Tools-and-Coordination)
+- **`JAMMERS / EA`** — Recessed **`MODE`** (`WIDE | SPOT`) and **`PODS`** (`SPLIT | CORR | ECO`), vertical **`SURGE`** push-key w/ `HEAT %`, contextual **`FOCUS`** & **`EA MODE`** (`RDR | C2 | MIX`), `AIR / FC / SEEK` bars, flat LCD telemetry strip (hides dormant placeholders like `POD 0/0` on defensive-only ships), and **split jammer emitter switches** (`#1/#2/#3` deduplicated). → [Chapter 2](EW-Panel-Focused-Band-and-Surge)
+- **`RADAR & EMCON`** — Borderless `● CLEAR` / `JAM -X%` + `DL N` status, 4 square LED push-keys (**`EMCON | AIR | SURF | RELAY`**), recessed **`POSTURE`** (`LPI | BAL | BURN`, labeled **`FIXED`** on mechanically scanned radars), `CORR / FLANK / ESM RISK` bars, and **split radar emitter switches**. → [Chapter 1](EW-Panel-Radar-and-Emitters)
+- **`COUNTER-ARM DEFENSE`** *(eligible ground/SAM sites only)* — Recessed **`DOCTRINE`** (`OFF | SHUTOFF | BLINK`) and `GRP` button. → [Chapter 4](EW-Panel-Tools-and-Coordination)
+- **Inline `ESM` Shortcut Strip** — Compact one-line **`ESM · N LIVE  OPEN ELINT ▸`** button (+ **`LT: AUTO/CONT`** look-through toggle when applicable). → [Chapter 4](EW-Panel-Tools-and-Coordination)
 
 ---
 

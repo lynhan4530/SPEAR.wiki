@@ -24,7 +24,7 @@ Vanilla *Sea Power* gives instant omniscient radar names with zero passive class
 
 ![Docked ELINT Drawer — Live 14-Row Intercept Table](images/ew/ew-drawer-elint-live.png)
 
-*Figure 9 — Live **`ELINT`** right-edge drawer on `VAQ-138` showing `LIVE | HIST | ALL | ALRT`, receiver summary pill, 4-bar signal strength meters, and **`POP OUT`**.*
+*Figure 9 — Live **`ELINT`** right-edge drawer on `VAQ-138` showing `LIVE | HIST | ALL | ALRT`, flat receiver summary line, pinned rows (`7002` / `7001`) at the top, Tactical Display track IDs, `Tracked` fix badges, 4-bar signal meters, and shared header `Layers` / **`POP OUT`**.*
 
 ![Popped-Out 3D Elevation Profile — EA-6B VAQ-138 Belly Cone of Silence](images/ew/ew-drawer-3d-pinned.png)
 
@@ -41,21 +41,23 @@ Vanilla *Sea Power* gives instant omniscient radar names with zero passive class
 ### 1. `ELINT` Rail Tab *(or `Radio Routine → ELINT Intercepts`)*
 - Default **`740 px`** wide (min `520 px` with horizontal scrolling), **`460 px`** tall when docked. Click **`POP OUT`** to detach into a native resizable window; **`DOCK`** returns it to the rail.
 - **Filters:** **`LIVE`** (active emitters), **`HIST`** (silent mission log), **`ALL`**, and **`ALRT`** (`LOCK` / `LAUNCH` / `PITBULL` / `MAWS` threats only).
-- **7-Column Table:** `Emitter | ID | Brg | Bnd | St | Sig | Fix` with 4-bar signal meters, tone-coded state pills, and a green target icon on triangulated fixes.
-- **Timeline & Notes:** Click any row to expand its event timeline, **`Pin / Unpin`**, **`Personal label`**, and **`My note`** (game hotkeys are automatically muted while typing). See [ELINT & ESM](EW-ELINT-and-ESM).
+- **7-Column Table:** `Emitter | ID | Brg | Bnd | St | Sig | Fix` — `ID` displays the Tactical Display track number (`7001`, `7002`) when correlated to a localized plotting-table contact (`Known` otherwise); `Fix` distinguishes **`Tracked`**, **`Shared fix`**, and **`Bearing only`**.
+- **Double-Click Minimap Jump:** Double-clicking any `Tracked` or `Shared fix` row pans the Tactical Display minimap to that estimated position **without** changing your selected unit.
+- **Timeline, Pinning & Notes:** Click any row to expand its event timeline, **`Pin / Unpin`** (pinned rows float to the top across `LIVE`, `HIST`, and `ALL`), **`Personal label`**, and **`My note`** (game hotkeys automatically mute while typing). See [ELINT & ESM](EW-ELINT-and-ESM).
 
 ### 2. `3D` Rail Tab *(or `Radio Routine → 3D Elevation Profile`)*
 - Default **`648 px`** wide, auto-fitted height. Click **`POP OUT`** to float **`3D`** alongside **`EW`** or **`ELINT`**.
 - Shows **`HOSTILE`** (left) vs. **`OWN`** (right), 4/3 Earth radar horizon, active radar/jammer beams, belly cones of silence (`0% EMI`), **`AUTO`** / manual range slider (`25–300 nm`), and 3 summary cells (**`STATUS`**, **`ENVELOPE`**, **`GEOMETRY`**).
 - Strictly friendly-only: selecting a hostile unit shows a clean placeholder without exposing enemy equipment.
 
-### 3. `DEFENSE & ESM` Section *(Inside `EW` Drawer)*
-- **Counter-ARM Row** *(eligible land SAMs & ground radars)*: **`GRP`** toggle (applies to allied sites within `8 nmi`) + icon segmented **Off / Auto-Shutoff / Blinking**. See [Counter-ARM](EW-Counter-ARM).
-- **ESM Row:** Clickable live threat pill (e.g., **`ESM 14 →`** jumps straight to the **`ELINT`** tab!) + **`LT`** look-through toggle (**Continuous** vs. **Auto**).
+### 3. `COUNTER-ARM DEFENSE` & Inline `ESM` Strip *(Inside `EW` Drawer)*
+- **`COUNTER-ARM DEFENSE`** *(eligible land SAMs & ground radars only)*: **`DOCTRINE`** recessed tray (**`OFF | SHUTOFF | BLINK`**) + **`GRP`** toggle (applies to allied sites within `8 nmi`). See [Counter-ARM](EW-Counter-ARM).
+- **Inline `ESM` Strip:** Compact one-line **`ESM · N LIVE  OPEN ELINT ▸`** button (+ **`LT: AUTO/CONT`** look-through toggle when applicable).
 
-### 4. `MAP OVERLAY` Section *(Inside `EW` Drawer)*
-- **`MAP: ON/OFF`** + scope toggle (**`SHIP`** / **`GRP`** / **`FLT`**).
-- Layer chips: **`RDR`** (Radar Envelope & Burn-Through) · **`ESM`** (Enemy ESM Exposure) · **`JAM`** (Active Jammer Beams) · **`ESC`** (Escort Cover Bubbles) · **`FIX`** (Triangulation Strobes).
+### 4. Shared Header `Layers` (`ON`/`OFF`) Popover *(All 4 Tabs)*
+Click the **`Layers`** button in the drawer header on any tab (`EW`, `3D`, `ELINT`, `ORBIT`) to toggle tactical map overlays:
+- **`OVERLAYS: ON/OFF`** master switch + **`SCOPE`** tray (**`SHIP | GROUP | FLEET`**).
+- 5 LED push-keys: **`RDR`** (Radar Envelope & Burn-Through) · **`ESM`** (Enemy ESM Exposure) · **`JAM`** (Active Jammer Beams) · **`ESC`** (Escort Cover Bubbles) · **`FIX`** (Triangulation Strobes).
 
 ### 5. `⚙` Gear Hub *(Header Icon Inside `EW` Drawer)*
 Click **`⚙`** in the **`EW`** header to toggle all fleet, group, and automation controls without cluttering the main console:

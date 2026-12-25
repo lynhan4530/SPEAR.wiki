@@ -43,18 +43,18 @@ Modern phased-array (**PESA / AESA / LPI**) crews trade **detection range**, **o
 - Click **`⚙`** in the **`EW`** drawer header to jump between friendly ships or offensive EW aircraft without hunting on the map, or command the entire task group at once with **`Group:`** (**`EMCON`**, **`Stealth`**, **`Balanced`**, **`Burn`**).
 
 ### 2. `RADAR & EMCON` Controls
-- **`EMCON`** — Turns all radars and jammers OFF (also mutes `RLY`).
-- **`AIR`** & **`SRF`** — Toggles all air-search or surface-search radars together.
-- **`RLY`** *(relay-capable units only; shows **`RLY EMC`** when silent)* — Works even while radar-silent! See [Comms Relay](EW-Comms-Relay).
-- **Individual Emitter Chips** — Click any chip (`[AIR]`, `[SRF]`, `[OECM]`, `[SSJ]`, `[DECM]`) to flip just that single sensor or jammer ON/OFF.
+- **`EMCON`** — Turns all radars and jammers OFF (also mutes `RELAY`).
+- **`AIR`** & **`SURF`** — Toggles all air-search or surface-search radars together.
+- **`RELAY`** *(relay-capable units only; shows **`EMC`** when silent)* — Works even while radar-silent! See [Comms Relay](EW-Comms-Relay).
+- **Split Radar Emitter Switches** — Individual search radars sit at the bottom of `RADAR & EMCON` (deduplicated `#1/#2/#3`); jammer pods sit at the bottom of `JAMMERS / EA`. Clicking an individual radar or pod wakes **only** that emitter without snapping back to `EMCON`.
 
 ### 3. Radar Posture & Live Impact Bars
-- Click **`LPI`**, **`BAL`**, or **`BURN`** *(greyed out on mechanical rotating dishes, and `BURN` locks out on fighters sharing a single electrical bus with an active jammer)*.
-- The 3 bars above (**`CORR`**, **`FLANK`**, **`ESM`**) update instantly in nautical miles.
+- Click **`LPI`**, **`BAL`**, or **`BURN`** inside the recessed **`POSTURE`** tray *(mechanically scanned radars display **`FIXED`** and lock out `LPI`/`BURN`; fighters sharing one electrical bus with an active jammer also lock out `BURN`)*.
+- The 3 bars below (**`CORR`**, **`FLANK`**, **`ESM RISK`**) update instantly in nautical miles.
 
-### 4. Jamming Loss & `DL` Peer Datalink Pill
-- Top-right badge: **`CLEAR`** (green), live jamming loss % (red), or friendly EMI warning.
-- **Hover over the `DL` pill** to see exact per-peer **Direct Clear**, **Relayed (1-Hop)**, and **Disrupted** lists!
+### 4. Jamming Loss & `DL` Peer Datalink Status
+- Top-right borderless status: **`● CLEAR`** (green), **`● JAM -X%`** (red), or **`● EMI -X%`** (amber).
+- **Hover over `DL N`** to see exact per-peer **Direct Clear**, **Relayed (1-Hop)**, and **Disrupted** lists!
 - Under enemy [Compass Call](EW-Compass-Call) jamming, a C2 disruption badge also appears.
 
 ### 5. Reading the Tactical Map EW Overlay (`Alt+E` or Bottom-Right `EW`)

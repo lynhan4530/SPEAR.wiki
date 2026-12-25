@@ -69,20 +69,21 @@ And if two friendly ships sit **`40 nmi`** apart catching that jammer at a **`30
 
 ![Docked ELINT Drawer — Live 14-Row Intercept Table](images/ew/ew-drawer-elint-live.png)
 
-*Live `ELINT` right-edge drawer on `VAQ-138` showing `LIVE | HIST | ALL | ALRT`, receiver summary pill, 4-bar signal meters, and `POP OUT`.*
+*Live `ELINT` right-edge drawer on `VAQ-138` showing `LIVE | HIST | ALL | ALRT`, flat receiver summary line, pinned rows (`7002` / `7001`) floated to the top, Tactical Display track IDs, `Tracked` fix badges, 4-bar signal meters, and shared header `Layers` / `POP OUT`.*
 
 | Column | What It Shows |
 | --- | --- |
-| **Emitter & ID** | **`Unknown`** while classifying, then emitter name once confirmed (`RWR`-only rows show warnings without ID progress). |
+| **Emitter & ID** | **`Unknown`** (`%` progress) while classifying, then emitter name once confirmed. The **`ID`** column displays the **Tactical Display track number** (e.g., `7001`, `7002`) when correlated to a plotting-table contact with a position estimate, **`Known`** when classified without a localized track yet, or **`RWR`** / **`MAWS`** for warning-only rows. |
 | **Bearing & Band** | Rounded bearing (`000°–359°`) and confirmed frequency band (or `—` if unknown). |
 | **State** | `SEARCH`, `TRACK`, `LOCK`, `LAUNCH`, `JAM`, or **`RELAY`** *(active hostile datalink relay; see [Anti-Jam Comms & Relay](EW-Comms-Relay))*. |
 | **Strength** | `Weak`, `Medium`, or `Strong` relative to receiver sensitivity. |
-| **Position** | Bearing-only strobe or shared triangulated fix. |
+| **Fix** | **`Tracked`** (correlated plotting-table track), **`Shared fix`** (triangulated cross-bearing fix), or **`Bearing only`**. |
 
-- **Filters, Journal & Notes:**
+- **Filters, Journal, Pinning & Minimap Jump:**
   - Switch between **`LIVE`**, **`HIST`** *(frozen silent snapshots—never updated by hidden world changes)*, and **`ALL`**.
   - Click **`ALRT`** to isolate **`LOCK`**, **`LAUNCH`**, **`PITBULL`**, and **`MAWS`** threats.
-  - Click any row to open its timeline, **`Pin / Unpin`** priority emitters, and add a **`Personal label`** or **`My note`** (e.g., *"Likely Slava main radar"* — game hotkeys automatically mute while typing).
+  - **Double-click any `Tracked` or `Shared fix` row** to pan the Tactical Display minimap directly to that estimated position **without** changing your currently selected unit. *(Bearing-only rows never leak unlocalized enemy positions.)*
+  - Click any row to open its timeline, **`Pin / Unpin`** priority emitters (**pinned rows float to the top across `LIVE`, `HIST`, and `ALL`** and are protected from eviction), and add a **`Personal label`** or **`My note`** (game hotkeys automatically mute while typing).
   - Click **`POP OUT`** to drag and resize **`ELINT`** freely alongside **`EW`** or **`3D`**, and **`DOCK`** (or click the highlighted **`ELINT`** rail tab) to return it to the right scroll rail.
 - **Look-through mode:** **`Continuous`** *(default)* never interrupts jamming; **`Auto`** pauses non-Wideband jamming for **`1.5 s`** every **`12 s`** so your unit listens cleanly through self-interference.
 - **Edge cases:** Idle relays (`0` active links) and analog receivers against relays stay completely silent.
