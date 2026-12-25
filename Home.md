@@ -71,6 +71,14 @@ Every feature below has its own dedicated guide covering **what vanilla *Sea Pow
 - [Weapon & Missile Guidance Templates](Unit-Reference-Weapon-Templates)
 - [Sensor Reference & Live In-Mission Sensor Info](Unit-Reference-Sensor-Info)
 
+## For Modders
+
+- **[Custom `.ini` Profile Guides](For-Modders)** — Zero-code, zero-DLL external profiles for Workshop ships, aircraft, radars, jammers, missiles, and decoys
+  - [CEC Profiles (`cec_profiles.ini`)](Modders-CEC-Profiles)
+  - [EW Profiles (`ew_profiles.ini`)](Modders-EW-Profiles)
+  - [Radar Profiles (`radar_profiles.ini`)](Modders-Radar-Profiles)
+  - [Seeker Profiles (`seeker_profiles.ini`)](Modders-Seeker-Profiles)
+
 ## Repository & Technical Reference
 
 - **[SPEAR on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861854208)**

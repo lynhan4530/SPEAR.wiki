@@ -64,6 +64,12 @@
 - [Weapon Templates](Unit-Reference-Weapon-Templates)
 - [Sensor Reference & Info](Unit-Reference-Sensor-Info)
 
+**[For Modders](For-Modders)**
+- [CEC (`cec_profiles.ini`)](Modders-CEC-Profiles)
+- [EW (`ew_profiles.ini`)](Modders-EW-Profiles)
+- [Radar (`radar_profiles.ini`)](Modders-Radar-Profiles)
+- [Seeker (`seeker_profiles.ini`)](Modders-Seeker-Profiles)
+
 ---
 - [GitHub Repo & Roadmap](https://github.com/lynhan4530/SPEAR)
 - [Changelog](https://github.com/lynhan4530/SPEAR/blob/main/CHANGELOG.md)

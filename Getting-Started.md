@@ -29,7 +29,7 @@ SPEAR is a code mod for *Sea Power: Naval Combat in the Missile Age* and require
 
 ### Workshop Unit & Weapon Packs
 - SPEAR makes **zero `.ini` file edits**. New Workshop ships, aircraft, radars, jammers, and missiles are auto-classified at runtime.
-- Modders can ship optional `cec_profiles.ini`, `ew_profiles.ini`, `radar_profiles.ini`, or `seeker_profiles.ini` override files (templates are included in the SPEAR mod folder).
+- Modders can ship optional `cec_profiles.ini`, `ew_profiles.ini`, `radar_profiles.ini`, or `seeker_profiles.ini` override files (templates are included in the SPEAR mod folder). See **[For Modders](For-Modders)**.
 
 ### Dynamic Campaign Mod (DCM), Pacific 2027 & Ninesix's BDC Tweaks
 - **Not yet fully supported:** Full cross-module SPEAR compatibility with DCM and DCM forks is still planned. An `SPEAR.EW` jammer coexistence guard (`[EW.Compatibility] YieldJammerControlToDcm = true`) is already in place to yield macro jammer positioning and ON/OFF holds on DCM-managed units, while deeper cross-pillar integration is upcoming.
