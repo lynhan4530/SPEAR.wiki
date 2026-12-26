@@ -9,7 +9,7 @@ Every feature below has its own dedicated guide covering **what vanilla *Sea Pow
 - [Getting Started](Getting-Started) — Installation, load order, mod compatibility (Standalones & DCM), hotkeys, and settings
 - [Pillars Overview](Pillars-Overview) — Quick summary of all 7 active SPEAR modules
 
-## All Feature Guides (44 Pages Across 7 Modules + Unit Reference)
+## All Feature Guides (45 Pages Across 7 Modules + Unit Reference)
 
 ### [DynamicRCS](DynamicRCS) — Radar Signatures (5)
 - [External Stores & Loadouts](RCS-External-Stores-and-Loadouts)
@@ -25,8 +25,9 @@ Every feature below has its own dedicated guide covering **what vanilla *Sea Pow
 - [Thermal Feed for Seekers, Flares & DIRCM](IR-Seekers-Flares-and-DIRCM)
 - [Weather, Sea Glint & Chase the Sun](IR-Weather-Sea-Glint-and-Sun)
 
-### [CEC](CEC) — Network Datalink (5)
+### [CEC](CEC) — Network Datalink (6)
 - [4-Tier Datalink Sharing](CEC-4-Tier-Datalink-Sharing)
+- [Aegis Terminal Illumination Time-Sharing](CEC-Aegis-Time-Sharing)
 - [Realistic Datalink Horizons & 1-Hop Relay](CEC-Datalink-Horizons-and-Relay)
 - [Progressive Radar Damage](CEC-Progressive-Radar-Damage)
 - [Repair Recovery](CEC-Repair-Recovery)

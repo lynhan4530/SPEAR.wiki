@@ -5,6 +5,7 @@ Cooperative Engagement Capability (CEC) brings real-world networked warfare to *
 ## Features
 
 - **4-tier datalink sharing** — Doctrinal networks, pairwise compatibility rules, Launch-on-Remote, Forward Pass, and own-ship terminal illumination gating. → [4-Tier Datalink Sharing](CEC-4-Tier-Datalink-Sharing)
+- **Aegis illumination time-sharing** — Own-ship `SPY-1`/`SPY-6`/`SPY-7` mid-course datalink handoff to per-dish `SPG-62` X-band CW terminal illumination, salvo sharing, late RWR warnings, EMCON launch, and realistic saturation limits. → [Aegis Time-Sharing](CEC-Aegis-Time-Sharing)
 - **Realistic datalink horizons & 1-hop relay** — Per-standard line-of-sight vs. HF groundwave reach, SATCOM cue-only fallback, and airborne/surface-ship OTH relay scoring. → [Datalink Horizons & Relay](CEC-Datalink-Horizons-and-Relay)
 - **Progressive radar damage** — Damaged air-search radars step down sharing tier, range, EW resistance, and track refresh speed without false EMCON penalties. → [Progressive Radar Damage](CEC-Progressive-Radar-Damage)
 - **Repair recovery** — Restored air-search hardware immediately recovers network capacity, speeds up pending tracks, and keeps emission control in your hands. → [Repair Recovery](CEC-Repair-Recovery)

@@ -20,6 +20,7 @@
 
 **[CEC](CEC)**
 - [4-Tier Datalink Sharing](CEC-4-Tier-Datalink-Sharing)
+- [Aegis Time-Sharing](CEC-Aegis-Time-Sharing)
 - [Horizons & 1-Hop Relay](CEC-Datalink-Horizons-and-Relay)
 - [Progressive Radar Damage](CEC-Progressive-Radar-Damage)
 - [Repair Recovery](CEC-Repair-Recovery)
